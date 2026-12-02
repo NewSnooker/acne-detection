@@ -100,14 +100,8 @@ export function AdminTrendChart({ data }: AdminTrendChartProps) {
       width: 3,
     },
     fill: {
-      type: "gradient",
-      gradient: {
-        shadeIntensity: 1,
-        inverseColors: false,
-        opacityFrom: 0.5,
-        opacityTo: 0.1,
-        stops: [0, 90, 100],
-      },
+      type: "solid",
+      opacity: 0.12,
     },
     yaxis: {
       title: {

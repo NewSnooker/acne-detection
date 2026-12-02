@@ -201,7 +201,7 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
+        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-xl border p-5 shadow-sm">
           <div className="absolute top-4 right-4 opacity-10">
             <ScanFace className="text-primary h-12 w-12" />
           </div>
@@ -220,7 +220,7 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
           <p className="text-muted-foreground mt-1 text-xs">{dateSuffix}</p>
         </div>
 
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
+        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-xl border p-5 shadow-sm">
           <div className="absolute top-4 right-4 opacity-10">
             <Sparkles className="h-12 w-12 text-emerald-500" />
           </div>
@@ -241,7 +241,7 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
           </p>
         </div>
 
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
+        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-xl border p-5 shadow-sm">
           <div className="absolute top-4 right-4 opacity-10">
             <Activity className="text-primary h-12 w-12" />
           </div>
@@ -267,7 +267,7 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
       {/* Grid Layout Row 1 (3 columns total) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Main Chart (Spans 2 columns) */}
-        <div className="bg-card flex flex-col rounded-2xl border p-6 shadow-sm lg:col-span-2">
+        <div className="bg-card flex flex-col rounded-xl border p-6 shadow-sm lg:col-span-2">
           <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
             <div>
               <h2 className="flex items-center gap-2 text-xl font-semibold">
@@ -294,7 +294,7 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
         </div>
 
         {/* Combined Severity & Types Chart (Spans 1 column) */}
-        <div className="bg-card flex flex-col rounded-2xl border p-6 shadow-sm lg:col-span-1">
+        <div className="bg-card flex flex-col rounded-xl border p-6 shadow-sm lg:col-span-1">
           <div className="flex flex-col gap-3">
             <div>
               <h2 className="flex items-center gap-2 text-xl font-semibold">

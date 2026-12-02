@@ -15,7 +15,7 @@ export function ModelMetrics({ model }: { model: ActiveModelMetrics | null }) {
           return (
             <div
               key={key}
-              className="bg-card flex flex-col gap-1 rounded-2xl border p-5 shadow-sm"
+              className="bg-card flex flex-col gap-1 rounded-xl border p-5 shadow-sm"
             >
               <span className="text-muted-foreground text-sm font-medium">
                 {label}

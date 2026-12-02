@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from "react";
 
-// สีหลักของธีมที่ใช้อยู่ (ตาม data-palette และโหมดมืด/สว่าง) เป็น hex
+// สีหลักของธีมที่ใช้อยู่ (ตามโหมดมืด/สว่าง) เป็น hex
 // ใช้กับกราฟ ApexCharts ที่ต้องการสีเป็นค่า ไม่ใช่ CSS variable
-const FALLBACK = "#1f6fd1";
+const FALLBACK = "#1858b8";
 
 function readPrimary(): string {
   const probe = document.createElement("span");
@@ -33,11 +33,11 @@ function subscribe(onChange: () => void) {
     }
   };
   update();
-  // เปลี่ยนธีมสี (data-palette) หรือโหมด (class="dark") ที่ <html>
+  // เปลี่ยนโหมด (class="dark") ที่ <html>
   const observer = new MutationObserver(update);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class", "data-palette", "style"],
+    attributeFilter: ["class", "style"],
   });
   return () => observer.disconnect();
 }

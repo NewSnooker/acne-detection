@@ -101,7 +101,7 @@ export function AnalysisResultPanel({
   const [showCriteria, setShowCriteria] = useState(false);
   const explanation = result ? explainSeverity(result.counts) : null;
   return (
-    <div className="bg-card relative overflow-hidden rounded-3xl border p-6 shadow-sm">
+    <div className="bg-card relative overflow-hidden rounded-xl border p-6 shadow-sm">
       <h2 className="mb-4 text-lg font-bold">สถานะการวิเคราะห์</h2>
 
       <AnimatePresence mode="wait">
@@ -179,23 +179,12 @@ export function AnalysisResultPanel({
                 )}
                 disabled={loading}
               >
-                {/* Gradient Progress Bar inside Button */}
+                {/* แถบความคืบหน้าในปุ่ม (สีทึบ ไม่ไล่เฉด) */}
                 {loading && (
                   <div
-                    className="from-primary/60 to-primary absolute top-0 bottom-0 left-0 overflow-hidden bg-gradient-to-r transition-all duration-300 ease-out"
+                    className="bg-primary absolute top-0 bottom-0 left-0 overflow-hidden transition-all duration-300 ease-out"
                     style={{ width: `${progress}%` }}
-                  >
-                    {/* Continuous Shimmer Animation */}
-                    <motion.div
-                      className="absolute inset-0 w-[200%] -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                      animate={{ x: ["-100%", "100%"] }}
-                      transition={{
-                        repeat: Infinity,
-                        duration: 1.2,
-                        ease: "linear",
-                      }}
-                    />
-                  </div>
+                  ></div>
                 )}
 
                 <div

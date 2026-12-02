@@ -96,7 +96,7 @@ export function AdminStatisticsDashboard({
 
       {/* Row 1: Overview Cards (1|1|1) */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
+        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-xl border p-5 shadow-sm">
           <div className="absolute top-4 right-4 opacity-10">
             <Users className="text-primary h-12 w-12" />
           </div>
@@ -119,7 +119,7 @@ export function AdminStatisticsDashboard({
           </p>
         </div>
 
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
+        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-xl border p-5 shadow-sm">
           <div className="absolute top-4 right-4 opacity-10">
             <ScanFace className="text-primary h-12 w-12" />
           </div>
@@ -142,7 +142,7 @@ export function AdminStatisticsDashboard({
           </p>
         </div>
 
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
+        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-xl border p-5 shadow-sm">
           <div className="absolute top-4 right-4 opacity-10">
             <BrainCircuit className="text-primary h-12 w-12" />
           </div>

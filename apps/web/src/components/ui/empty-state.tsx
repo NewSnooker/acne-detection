@@ -24,7 +24,7 @@ export function EmptyState({
         className,
       )}
     >
-      <div className="bg-primary/10 text-primary flex h-14 w-14 items-center justify-center rounded-2xl">
+      <div className="bg-primary/10 text-primary flex h-14 w-14 items-center justify-center rounded-xl">
         <Icon className="h-6 w-6" aria-hidden="true" />
       </div>
       <p className="text-foreground font-semibold">{title}</p>

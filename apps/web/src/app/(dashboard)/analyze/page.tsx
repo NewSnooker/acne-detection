@@ -35,11 +35,7 @@ export default async function AnalyzePage() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6 pb-8">
-      <section className="from-primary/10 via-card to-card relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 sm:p-6">
-        <div
-          aria-hidden="true"
-          className="bg-primary/10 pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-3xl"
-        />
+      <section className="bg-card relative overflow-hidden rounded-xl border p-5 sm:p-6">
         <div className="relative flex flex-col gap-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex max-w-2xl flex-col gap-1">

@@ -41,8 +41,8 @@ export function SidebarContent({
   const isAdmin = role === "ADMIN";
 
   return (
-    // sidebar-theme: เมนูข้างสีธีมโทนเข้ม (ค่าสีอยู่ใน globals.css)
-    <div className="sidebar-theme flex h-full flex-col">
+    // เมนูข้างพื้นขาว เส้นขอบบาง เมนูที่เลือก = ฟ้าอ่อน + แถบสีหลักด้านซ้าย
+    <div className="bg-card flex h-full flex-col border-r">
       {/* Logo */}
       <div className="border-b px-6 py-5">
         <Link
@@ -66,10 +66,10 @@ export function SidebarContent({
               href={item.href}
               onClick={onNavigate}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                "flex items-center gap-3 rounded-md border-l-[3px] px-3 py-2.5 text-sm font-medium transition-colors",
                 active
-                  ? "bg-accent text-accent-foreground font-semibold"
-                  : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+                  ? "bg-accent text-accent-foreground border-primary font-semibold"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground border-transparent",
               )}
             >
               <Icon className="h-4 w-4" />
@@ -93,10 +93,10 @@ export function SidebarContent({
                   href={item.href}
                   onClick={onNavigate}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                    "flex items-center gap-3 rounded-md border-l-[3px] px-3 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-accent text-accent-foreground font-semibold"
-                      : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+                      ? "bg-accent text-accent-foreground border-primary font-semibold"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground border-transparent",
                   )}
                 >
                   <Icon className="h-4 w-4" />

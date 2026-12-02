@@ -13,7 +13,7 @@ export function HolisticCare() {
         return (
           <article
             key={tip.key}
-            className="bg-card flex flex-col gap-4 rounded-2xl border p-6 shadow-sm"
+            className="bg-card flex flex-col gap-4 rounded-xl border p-6 shadow-sm"
           >
             <span className="bg-primary/10 text-primary flex h-12 w-12 items-center justify-center rounded-xl">
               <Icon className="h-6 w-6" aria-hidden="true" />

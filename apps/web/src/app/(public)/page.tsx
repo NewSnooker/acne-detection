@@ -146,11 +146,7 @@ export default async function HomePage() {
 
         {/* ตัวอย่างหน้าจอผลวิเคราะห์ */}
         <figure className="relative mx-auto w-full max-w-sm lg:mr-0">
-          <div
-            aria-hidden="true"
-            className="bg-primary/15 absolute -inset-4 -z-10 rounded-[2.5rem] blur-2xl"
-          />
-          <div className="bg-card overflow-hidden rounded-3xl border shadow-xl">
+          <div className="bg-card overflow-hidden rounded-xl border shadow-xl">
             <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
               <div className="flex items-center gap-2">
                 <span className="flex gap-1.5" aria-hidden="true">
@@ -191,7 +187,7 @@ export default async function HomePage() {
             title="วิเคราะห์จริงในไม่กี่วินาที"
             desc="ตั้งแต่อัปโหลดรูป จนได้ผลแยกชนิดสิว ระดับความรุนแรง และคำแนะนำ"
           />
-          <div className="bg-card rounded-3xl border p-2 shadow-sm md:p-3">
+          <div className="bg-card rounded-xl border p-2 shadow-sm md:p-3">
             <DemoVideo
               video={siteConfig.demoVideo}
               label="วิดีโอสาธิตการวิเคราะห์สิวด้วย AcneAI"
@@ -211,7 +207,7 @@ export default async function HomePage() {
             {STEPS.map((step, i) => (
               <li
                 key={step.title}
-                className="bg-background flex flex-col gap-3 rounded-2xl border p-6"
+                className="bg-background flex flex-col gap-3 rounded-xl border p-6"
               >
                 <div className="flex items-center gap-3">
                   <span className="bg-primary/10 text-primary flex h-11 w-11 items-center justify-center rounded-xl">
@@ -313,7 +309,7 @@ export default async function HomePage() {
       {/* เมื่อไรควรพบแพทย์ */}
       <section className="bg-accent/40 border-y">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-14 md:flex-row md:items-start md:gap-10">
-          <span className="bg-primary text-primary-foreground flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl">
+          <span className="bg-primary text-primary-foreground flex h-14 w-14 shrink-0 items-center justify-center rounded-xl">
             <Stethoscope className="h-7 w-7" aria-hidden="true" />
           </span>
           <div className="flex flex-col gap-3">
@@ -338,7 +334,7 @@ export default async function HomePage() {
             <details
               key={item.q}
               open={i === 0}
-              className="group bg-card rounded-2xl border px-5 py-4"
+              className="group bg-card rounded-xl border px-5 py-4"
             >
               <summary className="cursor-pointer list-none text-lg font-semibold marker:hidden">
                 <span className="flex items-center justify-between gap-4">

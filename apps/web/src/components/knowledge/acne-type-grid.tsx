@@ -15,7 +15,7 @@ export function AcneTypeGrid({ detailed = false }: { detailed?: boolean }) {
           return (
             <article
               key={type}
-              className="bg-card overflow-hidden rounded-2xl border shadow-sm"
+              className="bg-card overflow-hidden rounded-xl border shadow-sm"
             >
               <SampleImage
                 src={sample.src}

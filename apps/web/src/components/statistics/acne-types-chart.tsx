@@ -123,16 +123,8 @@ export function AcneTypesChart({
       width: 3,
     },
     fill: {
-      type: "gradient",
-      gradient: {
-        shade: isDark ? "dark" : "light",
-        type: "vertical",
-        shadeIntensity: 0.5,
-        inverseColors: true,
-        opacityFrom: 1,
-        opacityTo: 0.8,
-        stops: [0, 100],
-      },
+      type: "solid",
+      opacity: 1,
     },
     dataLabels: {
       enabled: true,

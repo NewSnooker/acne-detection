@@ -72,7 +72,7 @@ export function HistoryGridView({
             key={item.id}
             type="button"
             onClick={() => onSelect(index)}
-            className="group bg-card hover:border-primary/40 focus-visible:ring-ring flex cursor-pointer flex-col overflow-hidden rounded-2xl border text-left shadow-sm transition-[box-shadow,border-color,transform] duration-300 outline-none hover:-translate-y-0.5 hover:shadow-lg focus-visible:ring-2"
+            className="group bg-card hover:border-primary/40 focus-visible:ring-ring flex cursor-pointer flex-col overflow-hidden rounded-xl border text-left shadow-sm transition-[box-shadow,border-color,transform] duration-300 outline-none hover:-translate-y-0.5 hover:shadow-lg focus-visible:ring-2"
           >
             <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden">
               <HistoryThumb src={imageUrl} />

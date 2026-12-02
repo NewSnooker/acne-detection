@@ -66,7 +66,7 @@ export function HistoryModal({
       </button>
 
       <div
-        className="bg-card animate-in zoom-in-95 slide-in-from-bottom-8 relative flex h-[90vh] max-h-[800px] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border shadow-2xl duration-300 ease-out md:h-full"
+        className="bg-card animate-in zoom-in-95 slide-in-from-bottom-8 relative flex h-[90vh] max-h-[800px] w-full max-w-6xl flex-col overflow-hidden rounded-xl border shadow-2xl duration-300 ease-out md:h-full"
         onClick={(e) => e.stopPropagation()} // Prevent clicks inside modal from closing it
       >
         {/* Header */}

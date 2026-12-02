@@ -11,7 +11,7 @@ export function StartCta({
   desc?: string;
 }) {
   return (
-    <div className="bg-primary text-primary-foreground flex flex-wrap items-center justify-between gap-6 rounded-3xl px-8 py-10 md:px-12">
+    <div className="bg-primary text-primary-foreground flex flex-wrap items-center justify-between gap-6 rounded-xl px-8 py-10 md:px-12">
       <div className="flex max-w-xl flex-col gap-2">
         <h2 className="text-2xl md:text-3xl">{title}</h2>
         {desc && <p className="text-primary-foreground/80">{desc}</p>}

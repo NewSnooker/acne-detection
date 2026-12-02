@@ -74,16 +74,8 @@ export function AdminGrowthChart({ data }: AdminGrowthChartProps) {
       curve: seriesData.length > 2 ? "smooth" : "straight",
     },
     fill: {
-      opacity: 0.25,
-      type: "gradient",
-      gradient: {
-        inverseColors: false,
-        shade: "light",
-        type: "vertical",
-        opacityFrom: 0.5,
-        opacityTo: 0.05,
-        stops: [0, 100, 100, 100],
-      },
+      type: "solid",
+      opacity: 0.12,
     },
     markers: {
       size: 4,
