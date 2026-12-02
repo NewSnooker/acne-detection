@@ -5,6 +5,7 @@ import { RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AnalysisResult, ACNE_COLORS, ACNE_LABELS } from "@/types/analyze";
 import { AcneGroupId, groupOfType } from "@/lib/acne-groups";
+import { layoutLabels } from "@/lib/label-layout";
 
 const LIGHT_LABEL_TYPES = new Set(["whitehead", "pustule"]);
 
@@ -74,37 +75,61 @@ export function ImagePreview({
     const fontSize = Math.max(11, loadedImage.naturalWidth / 70);
     const fontFamily = getComputedStyle(document.body).fontFamily;
 
+    const styleOf = (type: string) => {
+      const group = groupOfType(type);
+      return {
+        color: ACNE_COLORS[type] || "#3b82f6",
+        dimmed: hoveredGroup !== null && group !== hoveredGroup,
+        emphasized: hoveredGroup !== null && group === hoveredGroup,
+      };
+    };
+
+    // วาดกรอบทั้งหมดก่อน แล้วค่อยวางป้าย เพื่อไม่ให้กรอบทีหลังทับป้าย
     result.detections.forEach((det) => {
       const { x1, y1, x2, y2 } = det.bbox;
-      const color = ACNE_COLORS[det.type] || "#3b82f6";
-      const group = groupOfType(det.type);
-      const dimmed = hoveredGroup !== null && group !== hoveredGroup;
-      const emphasized = hoveredGroup !== null && group === hoveredGroup;
-
+      const { color, dimmed, emphasized } = styleOf(det.type);
       ctx.globalAlpha = dimmed ? 0.15 : 1;
       ctx.strokeStyle = color;
       ctx.lineWidth = emphasized ? baseLine * 1.6 : baseLine;
       ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+    });
 
-      // ป้ายชื่อชนิดสิวภาษาไทย ใช้ฟอนต์เดียวกับหน้าเว็บ (มีฟอนต์ไทย)
-      ctx.font = `600 ${fontSize}px ${fontFamily}`;
-      ctx.textBaseline = "middle";
+    // ป้ายชื่อชนิดสิวภาษาไทย ใช้ฟอนต์เดียวกับหน้าเว็บ (มีฟอนต์ไทย)
+    ctx.font = `600 ${fontSize}px ${fontFamily}`;
+    ctx.textBaseline = "middle";
+    const padX = fontSize * 0.4;
+    const labelH = fontSize * 1.5;
+    // ความมั่นใจสูงได้เลือกตำแหน่งก่อน
+    const ordered = [...result.detections].sort(
+      (a, b) => b.confidence - a.confidence,
+    );
+    const labels = ordered.map((det) => {
       // ผู้ใช้ไม่เห็น % ความมั่นใจ (ทำให้กังวลโดยไม่จำเป็น) แอดมินเปิดดูได้
-      const label = ACNE_LABELS[det.type] ?? det.type;
+      const name = ACNE_LABELS[det.type] ?? det.type;
       const text = showConfidence
-        ? `${label} ${Math.round(det.confidence * 100)}%`
-        : label;
-      const padX = fontSize * 0.4;
-      const labelH = fontSize * 1.5;
-      const textWidth = ctx.measureText(text).width;
-      // ป้ายอยู่เหนือกรอบ ถ้าชิดขอบบนให้ย้ายเข้าไปในกรอบแทน
-      const labelY = y1 - labelH >= 0 ? y1 - labelH : y1;
+        ? `${name} ${Math.round(det.confidence * 100)}%`
+        : name;
+      return { det, text, width: ctx.measureText(text).width + padX * 2 };
+    });
+    // จัดตำแหน่งป้ายไม่ให้ทับกัน (เหนือกรอบ → ในกรอบ → ใต้กรอบ)
+    const positions = layoutLabels(
+      labels.map(({ det, width }) => ({
+        box: det.bbox,
+        width,
+        height: labelH,
+      })),
+      canvas.width,
+      canvas.height,
+    );
+    labels.forEach(({ det, text }, i) => {
+      const pos = positions[i];
+      const { color, dimmed } = styleOf(det.type);
+      ctx.globalAlpha = dimmed ? 0.15 : 1;
       ctx.fillStyle = color;
-      ctx.fillRect(x1, labelY, textWidth + padX * 2, labelH);
-
+      ctx.fillRect(pos.x, pos.y, pos.w, pos.h);
       // สีอ่อน (สิวหัวขาว, หัวหนอง) ใช้ตัวอักษรเข้มจึงจะอ่านออก
       ctx.fillStyle = LIGHT_LABEL_TYPES.has(det.type) ? "#0f172a" : "#ffffff";
-      ctx.fillText(text, x1 + padX, labelY + labelH / 2);
+      ctx.fillText(text, pos.x + padX, pos.y + labelH / 2);
     });
     ctx.globalAlpha = 1;
   }, [result, loadedImage, hoveredGroup, showConfidence]);
