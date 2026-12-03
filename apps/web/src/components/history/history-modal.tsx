@@ -186,14 +186,14 @@ export function HistoryModal({
           </div>
         </div>
 
-        <div className="flex-1 overflow-x-hidden overflow-y-auto p-4 sm:p-6">
+        <div className="bg-background flex-1 overflow-x-hidden overflow-y-auto p-4 sm:p-6">
           {/* Use key={selectedItem.id} to re-trigger animations when changing pages */}
           <div
             key={selectedItem.id}
             className="animate-in fade-in slide-in-from-right-4 grid grid-cols-1 items-start gap-6 duration-500 lg:grid-cols-5 lg:gap-8"
           >
             {/* Left: Image Canvas */}
-            <div className="group animate-in fade-in fill-mode-backwards relative flex flex-col items-center justify-center gap-4 delay-100 duration-500 lg:sticky lg:top-0 lg:col-span-3 lg:min-h-[calc(min(90vh,800px)-8rem)]">
+            <div className="group animate-in fade-in fill-mode-backwards relative flex flex-col gap-4 delay-100 duration-500 lg:sticky lg:top-0 lg:col-span-3">
               {/* Mobile Navigation (Overlay on Image) */}
               <button
                 onClick={(e) => {
@@ -226,14 +226,14 @@ export function HistoryModal({
                     result={selectedItem as AnalysisResult}
                     loading={false}
                     readOnly={true}
-                    fit
                     hoveredGroup={hoveredGroup}
                     onHoverGroup={setHoveredGroup}
                     showConfidence={isAdminView} // แอดมินเห็น % บนกรอบเสมอ
                   />
                 );
               })()}
-              <MedicalDisclaimer className="w-full" />
+              {/* จอใหญ่: ข้อควรทราบใต้รูป / มือถือ: ย้ายไปท้ายสุด ให้ผลขึ้นมาก่อน */}
+              <MedicalDisclaimer className="hidden w-full lg:flex" />
             </div>
 
             {/* Right: Results Panel */}
@@ -258,6 +258,7 @@ export function HistoryModal({
                 );
               })()}
             </div>
+            <MedicalDisclaimer className="w-full lg:hidden" />
           </div>
         </div>
       </div>
