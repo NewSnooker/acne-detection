@@ -1,3 +1,4 @@
+import { Users } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { requireAdminPage } from "@/lib/auth/guards";
 import { getAllUsers } from "@/server/users";
@@ -15,6 +16,7 @@ export default async function AdminUsersPage() {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <PageHeader
+        icon={Users}
         title="จัดการผู้ใช้งาน (User Management)"
         description="จัดการข้อมูลผู้ใช้งาน สิทธิ์การเข้าถึง และสถานะบัญชีภายในระบบ"
       />

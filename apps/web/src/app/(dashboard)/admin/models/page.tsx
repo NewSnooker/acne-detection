@@ -1,3 +1,4 @@
+import { BrainCircuit } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { getAdminModels } from "@/server/models";
 import { requireAdminPage } from "@/lib/auth/guards";
@@ -16,6 +17,7 @@ export default async function AdminModelsPage() {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <PageHeader
+        icon={BrainCircuit}
         title="จัดการโมเดล AI (AI Model Management)"
         description="อัปโหลด จัดการ และกำหนดโมเดล AI ที่ใช้สำหรับตรวจจับและจำแนกชนิดสิว"
       >

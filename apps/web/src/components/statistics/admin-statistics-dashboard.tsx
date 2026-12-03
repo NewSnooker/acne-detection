@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Users, BrainCircuit, Trophy, ScanFace } from "lucide-react";
+import { Users, BrainCircuit, Trophy, ScanFace, Activity } from "lucide-react";
 import Image from "next/image";
 import { formatDistanceToNow } from "date-fns";
 import { th } from "date-fns/locale";
@@ -81,6 +81,7 @@ export function AdminStatisticsDashboard({
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
+        icon={Activity}
         title="ภาพรวมระบบ (System Overview)"
         description="แสดงสถิติการใช้งาน ข้อมูลผู้ใช้ และผลการวิเคราะห์โดยรวมของระบบ"
       >
@@ -88,7 +89,7 @@ export function AdminStatisticsDashboard({
       </PageHeader>
 
       {/* Row 1: การ์ดตัวเลข */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 sm:gap-4 md:grid-cols-3">
         <StatCard
           icon={Users}
           label="ผู้ใช้ใหม่"

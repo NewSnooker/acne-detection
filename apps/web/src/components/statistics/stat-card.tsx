@@ -18,8 +18,8 @@ export function StatCard({
   valueClassName?: string;
 }) {
   return (
-    <div className="bg-card flex h-[76px] items-center gap-3 rounded-xl border px-4">
-      <div className="bg-muted text-chart flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
+    <div className="bg-card flex h-14 items-center gap-3 rounded-xl border px-3 sm:h-[76px] sm:px-4">
+      <div className="bg-muted text-chart flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9">
         <Icon className="h-4 w-4" aria-hidden="true" />
       </div>
       <div className="min-w-0 flex-1">
