@@ -88,21 +88,18 @@ export function HistoryGridView({
               </span>
             </div>
 
-            <div className="flex flex-1 flex-col gap-3 p-4">
+            <div className="flex flex-1 flex-col gap-2 p-3">
               <p className="flex items-baseline gap-1.5">
-                <span className="text-3xl font-bold tabular-nums">
+                <span className="text-2xl font-bold tabular-nums">
                   {item.total}
                 </span>
                 <span className="text-muted-foreground text-sm">จุดที่พบ</span>
               </p>
 
               {found.length > 0 ? (
-                <ul className="flex flex-wrap gap-1.5">
+                <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
                   {found.map(([type, count]) => (
-                    <li
-                      key={type}
-                      className="bg-muted/60 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs"
-                    >
+                    <li key={type} className="inline-flex items-center gap-1.5">
                       <span
                         className="h-2 w-2 rounded-full"
                         style={{ backgroundColor: ACNE_COLORS[type] ?? "#888" }}
@@ -116,13 +113,13 @@ export function HistoryGridView({
                   ))}
                 </ul>
               ) : (
-                <p className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <p className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   ไม่พบสิว
                 </p>
               )}
 
-              <div className="text-muted-foreground mt-auto flex flex-col gap-1.5 border-t pt-3 text-xs">
+              <div className="text-muted-foreground mt-auto flex flex-col gap-1 border-t pt-2 text-xs">
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   {formatDate(item.createdAt)}
