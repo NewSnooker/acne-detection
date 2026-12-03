@@ -21,7 +21,7 @@ export function DetectionResultsChart({ data }: DetectionResultsChartProps) {
 
   if (!mounted) {
     return (
-      <div className="relative z-0 flex min-h-[300px] w-full items-center justify-center">
+      <div className="relative z-0 flex h-full min-h-[220px] w-full items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="border-primary/20 border-t-primary h-10 w-10 animate-spin rounded-full border-4" />
           <p className="text-muted-foreground animate-pulse text-sm">
@@ -54,14 +54,14 @@ export function DetectionResultsChart({ data }: DetectionResultsChartProps) {
         fontFamily: "inherit",
       },
       dropShadow: {
-        enabled: true,
+        enabled: false,
         opacity: 0.3,
       },
     },
     plotOptions: {
       pie: {
         donut: {
-          size: "65%",
+          size: "68%",
           labels: {
             show: true,
             name: {
@@ -100,7 +100,7 @@ export function DetectionResultsChart({ data }: DetectionResultsChartProps) {
     },
     stroke: {
       show: true,
-      colors: isDark ? ["#1f2937"] : ["#ffffff"],
+      colors: isDark ? ["#131a23"] : ["#ffffff"],
       width: 2,
     },
     tooltip: {
@@ -111,6 +111,8 @@ export function DetectionResultsChart({ data }: DetectionResultsChartProps) {
     },
     legend: {
       position: "bottom",
+      height: 48,
+      fontSize: "12px",
       horizontalAlign: "center",
       labels: {
         colors: isDark ? "#e5e7eb" : "#374151",
@@ -131,18 +133,20 @@ export function DetectionResultsChart({ data }: DetectionResultsChartProps) {
   const total = data.ACNE + data.CLEAR;
 
   if (total === 0) {
-    return <EmptyState title="ไม่มีข้อมูล" className="h-[350px]" />;
+    return <EmptyState title="ไม่มีข้อมูล" className="h-full min-h-[220px]" />;
   }
 
   return (
-    <div className="relative z-0 flex w-full items-center justify-center">
-      <Chart
-        options={options}
-        series={series}
-        type="donut"
-        height={320}
-        width="100%"
-      />
+    <div className="relative z-0 h-full min-h-[220px] w-full flex-1">
+      <div className="absolute inset-0">
+        <Chart
+          options={options}
+          series={series}
+          type="donut"
+          height="100%"
+          width="100%"
+        />
+      </div>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function BrandName({ className }: { className?: string }) {
   return (
     <span className={className}>
       {base}
-      {nameAccent && <span className="text-primary">{nameAccent}</span>}
+      {nameAccent && <span className="text-chart">{nameAccent}</span>}
     </span>
   );
 }

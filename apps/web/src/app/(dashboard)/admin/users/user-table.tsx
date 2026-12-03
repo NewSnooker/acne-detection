@@ -372,7 +372,7 @@ export function UserTable({ users, currentUserId }: UserTableProps) {
   );
 
   return (
-    <div className="flex h-[600px] flex-col space-y-4">
+    <div className="flex min-h-[420px] flex-1 flex-col gap-3">
       <DataGridToolbar
         searchValue={quickFilterText}
         onSearchChange={setQuickFilterText}

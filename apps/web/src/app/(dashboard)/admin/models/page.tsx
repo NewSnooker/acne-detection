@@ -13,21 +13,15 @@ export default async function AdminModelsPage() {
   const models = await getAdminModels();
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex shrink-0 flex-col items-center justify-between gap-4 sm:flex-row">
-        <div>
-          <h1 className="text-center text-2xl font-bold tracking-tight sm:text-start">
-            จัดการโมเดล AI <br className="sm:hidden" />
-            (AI Model Management)
-          </h1>
-          <p className="text-muted-foreground mt-1 text-center sm:text-start">
-            อัปโหลด จัดการ และกำหนดโมเดล AI ที่ใช้สำหรับตรวจจับและจำแนกชนิดสิว
-          </p>
-        </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <div className="flex shrink-0 items-center justify-between gap-3">
+        <p className="text-muted-foreground text-sm">
+          อัปโหลดและเลือกโมเดลที่ใช้ตรวจจับสิว (ใช้งานได้ทีละ 1 โมเดล)
+        </p>
         <UploadModelDialog maxUploadBytes={maxModelUploadBytes()} />
       </div>
 
-      <div className="min-h-[500px] flex-1">
+      <div className="flex min-h-0 flex-1 flex-col">
         <ModelTable models={models} />
       </div>
     </div>

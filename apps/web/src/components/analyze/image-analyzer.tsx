@@ -139,7 +139,7 @@ export function ImageAnalyzer({
 
   return (
     <motion.div
-      className="grid grid-cols-1 gap-6 lg:grid-cols-3"
+      className="grid grid-cols-1 gap-4 lg:grid-cols-5"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -155,7 +155,7 @@ export function ImageAnalyzer({
 
       {/* Left: Image / Uploader */}
       <motion.div
-        className="space-y-4 self-start lg:sticky lg:top-24 lg:col-span-2"
+        className="space-y-3 self-start lg:col-span-3"
         variants={itemVariants}
       >
         <AnimatePresence mode="wait">
@@ -192,11 +192,15 @@ export function ImageAnalyzer({
             </motion.div>
           )}
         </AnimatePresence>
-        {result && <MedicalDisclaimer />}
+        {/* ข้อควรทราบแสดงที่นี่ที่เดียว (ใต้รูป) */}
+        <MedicalDisclaimer />
       </motion.div>
 
       {/* Right: Actions & Results */}
-      <motion.div className="space-y-6" variants={itemVariants}>
+      <motion.div
+        className="scrollbar-thin space-y-4 lg:col-span-2 lg:max-h-[calc(100dvh-9.5rem)] lg:overflow-y-auto"
+        variants={itemVariants}
+      >
         <AnalysisResultPanel
           previewUrl={previewUrl}
           result={result}

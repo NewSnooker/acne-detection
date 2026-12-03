@@ -6,42 +6,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  /* ธีม "ขาวคลินิก" — สีทึบล้วน ไม่มีสีไล่เฉด (gradient) และไม่มีแสงฟุ้ง (blur glow)
-     พื้นหลัง = ขาวอมเทาเป็นกลาง   โครง = การ์ดขาว + เส้นขอบบาง + เงาอ่อน
-     สีหลัก (--brand-*) = ฟ้าเข้มสีเดียว ใช้กับปุ่มหลัก ลิงก์ เมนูที่เลือก โฟกัส เส้นกราฟ
+  /* ธีม "กรมท่า" — สีทึบล้วน ไม่มีสีไล่เฉด (gradient) และไม่มีแสงฟุ้ง (blur glow)
+     พื้นหลัง = เทาอ่อนเป็นกลาง   โครง = เมนูข้างสีกรมท่า + แถบบนขาว + การ์ดขาวเส้นขอบบาง
+     สีหลัก (--primary) = กรมท่า ใช้กับปุ่มหลัก   --chart = ฟ้า ใช้กับเส้นกราฟ ลิงก์ ตัวเลขขั้นตอน
      สีรอง (--tip) = กล่องคำแนะนำ   สีระดับความรุนแรง (เขียว/เหลือง/แดง) ใช้เฉพาะผลวิเคราะห์ ไม่ปนกับสีหลัก */
   :root {
-    --brand-h: 215;
-    --brand-s: 77%;
-    --brand-l: 41%;
-    --brand-l-dark: 62%;
-
-    --background: 210 20% 98%;
-    --foreground: 215 50% 12%;
+    --background: 214 24% 96%;
+    --foreground: 215 49% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 215 50% 12%;
+    --card-foreground: 215 49% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 50% 12%;
-    --primary: var(--brand-h) var(--brand-s) var(--brand-l);
+    --popover-foreground: 215 49% 11%;
+    --primary: 215 59% 16%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 20% 95%;
-    --secondary-foreground: 215 40% 16%;
-    --muted: 210 20% 96%;
-    --muted-foreground: 213 14% 40%;
-    /* เมนูที่เลือก/hover: ฟ้าอ่อนมาก พื้นที่เล็ก */
-    --accent: 216 65% 95.5%;
-    --accent-foreground: var(--brand-h) var(--brand-s) 34%;
+    --secondary: 214 24% 94%;
+    --secondary-foreground: 215 49% 14%;
+    --muted: 214 24% 95.5%;
+    --muted-foreground: 214 13% 38%;
+    --accent: 214 50% 94%;
+    --accent-foreground: 215 59% 20%;
     --destructive: 4 74% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: 213 22% 90%;
-    --input: 213 20% 84%;
-    --ring: var(--brand-h) var(--brand-s) var(--brand-l);
+    --border: 214 22% 89%;
+    --input: 214 22% 83%;
+    --ring: 215 72% 44%;
+    --chart: 215 72% 44%;
     --radius: 0.5rem;
 
     /* สีรอง: กล่องคำแนะนำ (ทราย) */
-    --tip: 40 55% 95%;
-    --tip-foreground: 32 40% 26%;
+    --tip: 40 70% 96%;
+    --tip-foreground: 38 64% 22%;
     --tip-icon: 36 85% 42%;
+
+    /* เมนูข้างสีกรมท่า (.sidebar-theme) */
+    --sidebar: 215 59% 16%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-muted: 214 33% 83%;
+    --sidebar-active: 215 55% 25%;
+    --sidebar-border: 215 50% 23%;
+    --sidebar-accent: 214 80% 75%;
 
     /* Acne severity colors */
     --mild: 142 76% 36%;
@@ -58,29 +61,34 @@
   }
 
   .dark {
-    --background: 216 20% 8%;
+    --background: 216 32% 7%;
     --foreground: 210 20% 95%;
-    --card: 216 18% 11.5%;
+    --card: 216 28% 10.5%;
     --card-foreground: 210 20% 95%;
-    --popover: 216 18% 13%;
+    --popover: 216 28% 12%;
     --popover-foreground: 210 20% 95%;
-    --primary: var(--brand-h) var(--brand-s) var(--brand-l-dark);
+    --primary: 213 75% 64%;
     --primary-foreground: 216 40% 8%;
-    --secondary: 216 14% 17%;
+    --secondary: 216 22% 16%;
     --secondary-foreground: 210 20% 95%;
-    --muted: 216 14% 15%;
-    --muted-foreground: 213 10% 66%;
-    --accent: 215 35% 19%;
-    --accent-foreground: 215 80% 82%;
+    --muted: 216 22% 14%;
+    --muted-foreground: 213 12% 66%;
+    --accent: 215 40% 18%;
+    --accent-foreground: 214 80% 84%;
     --destructive: 0 62.8% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 216 12% 20%;
-    --input: 216 12% 25%;
-    --ring: var(--brand-h) var(--brand-s) var(--brand-l-dark);
+    --border: 216 20% 18%;
+    --input: 216 20% 24%;
+    --ring: 213 75% 64%;
+    --chart: 213 75% 64%;
 
     --tip: 36 25% 15%;
     --tip-foreground: 38 45% 84%;
     --tip-icon: 38 85% 55%;
+
+    --sidebar: 216 40% 5%;
+    --sidebar-active: 215 40% 16%;
+    --sidebar-border: 216 30% 12%;
   }
 }
 
@@ -104,6 +112,7 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+  --color-chart: hsl(var(--chart));
   --color-tip: hsl(var(--tip));
   --color-tip-foreground: hsl(var(--tip-foreground));
   --color-tip-icon: hsl(var(--tip-icon));
@@ -147,5 +156,30 @@
   .scrollbar-thin::-webkit-scrollbar-thumb {
     background: hsl(var(--border));
     border-radius: 999px;
+  }
+}
+
+/* เมนูข้างสีกรมท่า: เปลี่ยนตัวแปรสีเฉพาะในเมนู ให้ text-muted-foreground, bg-accent, text-primary ฯลฯ ข้างในใช้สีชุดนี้ */
+@layer components {
+  .sidebar-theme {
+    --foreground: var(--sidebar-foreground);
+    --muted-foreground: var(--sidebar-muted);
+    --accent: var(--sidebar-active);
+    --accent-foreground: 0 0% 100%;
+    --primary: var(--sidebar-accent);
+    --border: var(--sidebar-border);
+    --muted: var(--sidebar-active);
+    --chart: var(--sidebar-accent);
+    /* utility ของ Tailwind อ่าน --color-* ซึ่งคำนวณไว้แล้วที่ :root ต้องตั้งใหม่ในนี้ด้วย */
+    --color-foreground: hsl(var(--foreground));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+    --color-primary: hsl(var(--primary));
+    --color-border: hsl(var(--border));
+    --color-muted: hsl(var(--muted));
+    --color-chart: hsl(var(--chart));
+    background-color: hsl(var(--sidebar));
+    color: hsl(var(--sidebar-foreground));
   }
 }

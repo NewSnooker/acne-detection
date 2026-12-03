@@ -37,19 +37,7 @@ export default async function HistoryPage({
   });
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex shrink-0 flex-col items-center justify-between gap-4 sm:flex-row">
-        <div>
-          <h1 className="text-center text-2xl font-bold tracking-tight sm:text-start">
-            ประวัติการวิเคราะห์ <br className="sm:hidden" />
-            (Analysis History)
-          </h1>
-          <p className="text-muted-foreground mt-1 text-center sm:text-start">
-            ดูประวัติการวิเคราะห์สิวที่ผ่านมา
-            พร้อมรายละเอียดและผลลัพธ์ของแต่ละครั้ง
-          </p>
-        </div>
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
       <HistoryGallery
         items={items}
         totalItems={total}

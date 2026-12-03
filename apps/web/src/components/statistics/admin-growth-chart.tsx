@@ -25,7 +25,7 @@ export function AdminGrowthChart({ data }: AdminGrowthChartProps) {
 
   if (!mounted) {
     return (
-      <div className="relative z-0 flex min-h-[350px] w-full items-center justify-center">
+      <div className="relative z-0 flex h-full min-h-[220px] w-full items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="border-primary/20 border-t-primary h-10 w-10 animate-spin rounded-full border-4" />
           <p className="text-muted-foreground animate-pulse text-sm">
@@ -56,7 +56,7 @@ export function AdminGrowthChart({ data }: AdminGrowthChartProps) {
   const options: ApexOptions = {
     chart: {
       stacked: false,
-      height: 350,
+      height: "100%",
       zoom: {
         type: "x",
         enabled: true,
@@ -172,20 +172,22 @@ export function AdminGrowthChart({ data }: AdminGrowthChartProps) {
     return (
       <EmptyState
         title="ไม่มีข้อมูลการเติบโตในช่วงเวลานี้"
-        className="h-[350px]"
+        className="h-full min-h-[220px]"
       />
     );
   }
 
   return (
-    <div className="relative z-0 mt-2 w-full">
-      <Chart
-        options={options}
-        series={series}
-        type="area"
-        height={350}
-        width="100%"
-      />
+    <div className="relative z-0 h-full min-h-[220px] w-full flex-1">
+      <div className="absolute inset-0">
+        <Chart
+          options={options}
+          series={series}
+          type="area"
+          height="100%"
+          width="100%"
+        />
+      </div>
     </div>
   );
 }

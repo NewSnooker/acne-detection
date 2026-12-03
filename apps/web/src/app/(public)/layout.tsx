@@ -17,7 +17,8 @@ export default async function PublicLayout({
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <header className="bg-background/90 sticky top-0 z-50 border-b backdrop-blur-md">
+      {/* แถบบนสีกรมท่า (ใช้ชุดสีเดียวกับเมนูข้างในแดชบอร์ด) */}
+      <header className="sidebar-theme sticky top-0 z-50 border-b">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <Link href="/" aria-label={`${siteConfig.name} หน้าแรก`}>
             <BrandLogo size="md" showTagline={false} />
@@ -26,7 +27,10 @@ export default async function PublicLayout({
           <div className="flex items-center gap-2">
             <ThemeControls />
             {/* ไม่มีปุ่ม "เข้าสู่ระบบ" แยก — "เริ่มวิเคราะห์ผิว" พาไปหน้า login อยู่แล้ว (ผู้ใช้ขอให้มีปุ่มเดียว) */}
-            <Button asChild className="rounded-full">
+            <Button
+              asChild
+              className="bg-card text-card-foreground hover:bg-card/90 rounded-lg"
+            >
               <Link href="/analyze">
                 {session ? "ไปที่แดชบอร์ด" : "เริ่มวิเคราะห์ผิว"}
               </Link>

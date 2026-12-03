@@ -25,7 +25,7 @@ export function SeverityDonutChart({
 
   if (!mounted) {
     return (
-      <div className="relative z-0 mt-4 flex min-h-[350px] w-full items-center justify-center">
+      <div className="relative z-0 flex h-full min-h-[220px] w-full items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="border-primary/20 border-t-primary h-10 w-10 animate-spin rounded-full border-4" />
           <p className="text-muted-foreground animate-pulse text-sm">
@@ -81,7 +81,7 @@ export function SeverityDonutChart({
         },
       },
       dropShadow: {
-        enabled: true,
+        enabled: false,
         color: "#000",
         top: 2,
         left: 3,
@@ -93,7 +93,7 @@ export function SeverityDonutChart({
     colors: colors,
     stroke: {
       show: true,
-      colors: isDark ? ["#020817"] : ["#ffffff"],
+      colors: isDark ? ["#131a23"] : ["#ffffff"],
       width: 3,
     },
     fill: {
@@ -110,7 +110,7 @@ export function SeverityDonutChart({
         colors: ["#ffffff"],
       },
       dropShadow: {
-        enabled: true,
+        enabled: false,
         top: 1,
         left: 1,
         blur: 1,
@@ -120,7 +120,7 @@ export function SeverityDonutChart({
     plotOptions: {
       pie: {
         donut: {
-          size: "70%",
+          size: "68%",
           labels: {
             show: true,
             name: {
@@ -157,6 +157,8 @@ export function SeverityDonutChart({
     },
     legend: {
       position: "bottom",
+      height: 48,
+      fontSize: "12px",
       labels: {
         colors: isDark ? "#e5e7eb" : "#374151",
       },
@@ -177,26 +179,34 @@ export function SeverityDonutChart({
     (preAggregated && Object.values(preAggregated).every((v) => v === 0))
   ) {
     return (
-      <EmptyState title="ยังไม่มีประวัติการวิเคราะห์" className="h-[350px]" />
+      <EmptyState
+        title="ยังไม่มีประวัติการวิเคราะห์"
+        className="h-full min-h-[220px]"
+      />
     );
   }
 
   // If all zeros, show empty
   if (series.every((val) => val === 0)) {
     return (
-      <EmptyState title="ไม่พบข้อมูลระดับความรุนแรง" className="h-[350px]" />
+      <EmptyState
+        title="ไม่พบข้อมูลระดับความรุนแรง"
+        className="h-full min-h-[220px]"
+      />
     );
   }
 
   return (
-    <div className="relative z-0 mt-4 flex h-[350px] w-full items-center justify-center">
-      <Chart
-        options={options}
-        series={series}
-        type="donut"
-        height={350}
-        width="100%"
-      />
+    <div className="relative z-0 h-full min-h-[220px] w-full flex-1">
+      <div className="absolute inset-0">
+        <Chart
+          options={options}
+          series={series}
+          type="donut"
+          height="100%"
+          width="100%"
+        />
+      </div>
     </div>
   );
 }

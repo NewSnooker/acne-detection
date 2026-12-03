@@ -98,7 +98,7 @@ export function FilterDropdown({
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "bg-card hover:bg-muted flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-1.5 text-sm shadow-sm transition-colors",
+          "bg-card hover:bg-muted flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm transition-colors",
           isFiltered && "border-primary/50 text-primary",
         )}
       >

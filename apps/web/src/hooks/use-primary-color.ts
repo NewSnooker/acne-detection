@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from "react";
 
-// สีหลักของธีมที่ใช้อยู่ (ตามโหมดมืด/สว่าง) เป็น hex
+// สีเส้นกราฟของธีม (--chart) (ตามโหมดมืด/สว่าง) เป็น hex
 // ใช้กับกราฟ ApexCharts ที่ต้องการสีเป็นค่า ไม่ใช่ CSS variable
-const FALLBACK = "#1858b8";
+const FALLBACK = "#1f5fbf";
 
 function readPrimary(): string {
   const probe = document.createElement("span");
-  probe.style.color = "hsl(var(--primary))";
+  probe.style.color = "hsl(var(--chart))";
   probe.style.display = "none";
   document.body.appendChild(probe);
   const rgb = getComputedStyle(probe).color;
