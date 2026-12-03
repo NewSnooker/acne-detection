@@ -17,7 +17,7 @@ export function PageHeader({
     <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       {/* มือถือ: ชื่อหน้าอยู่กลาง / จอใหญ่: ชิดซ้าย */}
       <div className="min-w-0 text-center sm:text-start">
-        <h1 className="flex items-center justify-center gap-2.5 text-xl font-bold tracking-tight sm:justify-start sm:text-2xl">
+        <h1 className="flex flex-col items-center justify-center gap-2 text-xl font-bold tracking-tight sm:flex-row sm:justify-start sm:gap-2.5 sm:text-2xl">
           {Icon && (
             <span className="bg-chart/10 text-chart flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
               <Icon className="h-5 w-5" aria-hidden="true" />
