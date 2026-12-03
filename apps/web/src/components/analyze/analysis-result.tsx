@@ -43,6 +43,13 @@ const DECISIVE_STYLE: Record<SeverityLevel, string> = {
   SEVERE: "bg-destructive/10",
 };
 
+// แถบสีซ้ายของกล่องสรุปตามระดับ
+const SEVERITY_BORDER: Record<SeverityLevel, string> = {
+  MILD: "border-emerald-500",
+  MODERATE: "border-amber-500",
+  SEVERE: "border-destructive",
+};
+
 const DECISIVE_DOT: Record<SeverityLevel, string> = {
   MILD: "bg-emerald-500",
   MODERATE: "bg-amber-500",
@@ -99,6 +106,7 @@ export function AnalysisResultPanel({
   onHoverGroup,
 }: AnalysisResultPanelProps) {
   const [showCriteria, setShowCriteria] = useState(false);
+  const [showFullAdvice, setShowFullAdvice] = useState(false);
   const explanation = result ? explainSeverity(result.counts) : null;
   return (
     <div className="bg-card relative overflow-hidden rounded-xl border p-6 shadow-sm">
@@ -218,28 +226,31 @@ export function AnalysisResultPanel({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="space-y-6"
+            className="space-y-4"
           >
-            {/* ระดับความรุนแรง + จำนวน + เหตุผล */}
+            {/* 1) สรุป: ระดับ + จำนวน + เหตุผล (แถบสีซ้ายตามระดับ) */}
             <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
+              initial={{ scale: 0.97, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.1, type: "spring" }}
               className={cn(
-                "space-y-2 rounded-xl p-4",
+                "rounded-lg border-l-4 px-4 py-3",
                 result.total === 0
-                  ? "bg-emerald-500/10"
-                  : SEVERITY_LABELS[result.severity]?.bg || "bg-muted",
+                  ? "border-emerald-500 bg-emerald-500/10"
+                  : cn(
+                      SEVERITY_BORDER[result.severity as SeverityLevel],
+                      SEVERITY_LABELS[result.severity]?.bg || "bg-muted",
+                    ),
               )}
             >
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-foreground/70 text-xs font-medium">
+                  <p className="text-muted-foreground text-xs">
                     ระดับความรุนแรง
                   </p>
                   <p
                     className={cn(
-                      "text-2xl font-bold",
+                      "text-2xl leading-tight font-bold",
                       result.total === 0
                         ? "text-emerald-600"
                         : SEVERITY_LABELS[result.severity]?.color ||
@@ -252,79 +263,51 @@ export function AnalysisResultPanel({
                         result.severity}
                   </p>
                 </div>
-                <div className="text-right">
-                  <p className="text-foreground/70 text-xs font-medium">
-                    พบทั้งหมด
-                  </p>
-                  <p className="text-2xl font-bold tabular-nums">
-                    {result.total}{" "}
-                    <span className="text-muted-foreground text-sm font-medium">
-                      จุด
-                    </span>
-                  </p>
-                </div>
+                <p className="text-2xl leading-tight font-bold tabular-nums">
+                  {result.total}
+                  <span className="text-muted-foreground ml-1 text-sm font-normal">
+                    จุด
+                  </span>
+                </p>
               </div>
               {result.total > 0 && explanation && (
-                <p className="text-foreground text-sm leading-relaxed">
+                <p className="text-muted-foreground mt-1 text-sm">
                   {explanation.reason}
                 </p>
               )}
-
-              {/* คำแนะนำการดูแลผิว อยู่ในกล่องเดียวกับระดับความรุนแรง */}
-              {result.total > 0 && (
-                <div className="border-foreground/10 mt-2 border-t pt-3">
-                  <h3 className="text-foreground mb-1.5 flex items-center gap-2 font-semibold">
-                    <Lightbulb
-                      className="text-tip-icon h-4 w-4"
-                      aria-hidden="true"
-                    />
-                    คำแนะนำการดูแลผิว
-                  </h3>
-                  <p className="text-foreground text-sm leading-relaxed">
-                    {ACNE_CARE_ADVICE[result.severity] ||
-                      "แนะนำให้ปรึกษาแพทย์ผู้เชี่ยวชาญด้านผิวหนัง"}
-                  </p>
-                </div>
+              {result.total === 0 && (
+                <p className="text-muted-foreground mt-1 text-sm">
+                  ตรวจครบทั้ง 6 ชนิด ไม่พบสิวในภาพนี้ ถ้าเห็นสิวแต่ระบบไม่พบ
+                  ลองถ่ายใหม่ในที่แสงสว่าง ไม่ย้อนแสง
+                </p>
               )}
             </motion.div>
 
-            {result.total === 0 && (
-              <div className="bg-muted/60 space-y-1 rounded-xl p-4">
-                <p className="font-semibold">
-                  ตรวจครบทั้ง 6 ชนิด ไม่พบสิวในภาพนี้
-                </p>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  ถ้าเห็นสิวแต่ระบบไม่พบ ลองถ่ายใหม่ในที่แสงสว่าง ไม่ย้อนแสง
-                  และให้บริเวณที่มีสิวเต็มภาพมากขึ้น
-                </p>
-              </div>
-            )}
-
+            {/* 2) แยกตามกลุ่มสิว: ตาราง 3 แถว ชนิดย่อยอยู่บรรทัดเดียว */}
             {explanation && (
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-semibold">แยกตามกลุ่มสิว</h3>
+                  <h3 className="text-sm font-semibold">แยกตามกลุ่มสิว</h3>
                   <button
                     type="button"
                     onClick={() => setShowCriteria((v) => !v)}
                     aria-expanded={showCriteria}
-                    className="text-primary hover:bg-primary/5 flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm"
+                    className="text-primary hover:bg-primary/5 flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs"
                   >
-                    <Info className="h-4 w-4" aria-hidden="true" />
+                    <Info className="h-3.5 w-3.5" aria-hidden="true" />
                     {showCriteria ? "ซ่อนเกณฑ์" : "ดูเกณฑ์ทั้งหมด"}
                   </button>
                 </div>
 
                 {showCriteria && (
-                  <div className="overflow-hidden rounded-xl border text-sm">
-                    <div className="bg-muted/50 text-muted-foreground grid grid-cols-[5.5rem_1fr] px-3 py-2 text-xs font-semibold">
-                      <span>ระดับ</span>
-                      <span>เกณฑ์</span>
-                    </div>
-                    {SEVERITY_CRITERIA.map((c) => (
+                  <div className="overflow-hidden rounded-lg border text-xs">
+                    {SEVERITY_CRITERIA.map((c, i) => (
                       <div
                         key={c.level}
-                        className="grid grid-cols-[5.5rem_1fr] border-t px-3 py-2"
+                        className={cn(
+                          "grid grid-cols-[4.5rem_1fr] px-3 py-1.5",
+                          i > 0 && "border-t",
+                        )}
                       >
                         <span
                           className={cn(
@@ -340,87 +323,107 @@ export function AnalysisResultPanel({
                   </div>
                 )}
 
-                <motion.div
+                <motion.ul
                   variants={listContainerVariants}
                   initial="hidden"
                   animate="show"
-                  className="space-y-2.5"
+                  className="divide-y overflow-hidden rounded-lg border"
                 >
-                  {explanation.groups.map((g) => (
-                    <motion.section
-                      key={g.id}
-                      variants={listItemVariants}
-                      onPointerEnter={() => onHoverGroup?.(g.id)}
-                      onPointerLeave={() => onHoverGroup?.(null)}
-                      className={cn(
-                        "space-y-3 rounded-xl px-4 py-3.5 transition-[opacity,background-color]",
-                        g.decisive ? DECISIVE_STYLE[g.level] : "bg-muted/40",
-                        hoveredGroup === g.id && !g.decisive && "bg-muted/80",
-                        hoveredGroup !== null &&
-                          hoveredGroup !== g.id &&
-                          "opacity-45",
-                      )}
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="flex flex-wrap items-center gap-x-2">
-                          <span
-                            className={cn(
-                              "h-2 w-2 shrink-0 rounded-full",
-                              g.decisive
-                                ? DECISIVE_DOT[g.level]
-                                : "bg-muted-foreground/30",
-                            )}
-                            aria-hidden="true"
-                          />
-                          <span className="font-bold">{g.name}</span>
-                          <span className="text-muted-foreground text-xs">
-                            (
-                            {g.types
-                              .map((t) =>
-                                (ACNE_LABELS[t.type] ?? t.type).replace(
-                                  /^สิว/,
-                                  "",
-                                ),
-                              )
-                              .join(" + ")}
-                            )
-                          </span>
-                        </p>
-                        <span className="shrink-0 text-lg font-bold tabular-nums">
+                  {explanation.groups.map((g) => {
+                    const found = g.types.filter((t) => t.count > 0);
+                    return (
+                      <motion.li
+                        key={g.id}
+                        variants={listItemVariants}
+                        onPointerEnter={() => onHoverGroup?.(g.id)}
+                        onPointerLeave={() => onHoverGroup?.(null)}
+                        className={cn(
+                          "flex items-center gap-3 px-3 py-2 transition-[opacity,background-color]",
+                          g.decisive && DECISIVE_STYLE[g.level],
+                          hoveredGroup === g.id && !g.decisive && "bg-muted/60",
+                          hoveredGroup !== null &&
+                            hoveredGroup !== g.id &&
+                            "opacity-45",
+                          g.count === 0 && "text-muted-foreground",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "h-2 w-2 shrink-0 rounded-full",
+                            g.decisive
+                              ? DECISIVE_DOT[g.level]
+                              : "bg-muted-foreground/30",
+                          )}
+                          aria-hidden="true"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-semibold">{g.name}</p>
+                          <p className="text-muted-foreground flex flex-wrap gap-x-2.5 text-xs">
+                            {found.length > 0
+                              ? found.map((t) => (
+                                  <span
+                                    key={t.type}
+                                    className="inline-flex items-center gap-1"
+                                  >
+                                    <span
+                                      className="h-1.5 w-1.5 rounded-full"
+                                      style={{
+                                        backgroundColor:
+                                          ACNE_COLORS[t.type] || "#3b82f6",
+                                      }}
+                                      aria-hidden="true"
+                                    />
+                                    {ACNE_LABELS[t.type] ?? t.type}{" "}
+                                    <span className="text-foreground font-semibold tabular-nums">
+                                      {t.count}
+                                    </span>
+                                  </span>
+                                ))
+                              : g.types
+                                  .map((t) => ACNE_LABELS[t.type] ?? t.type)
+                                  .join(" · ")}
+                          </p>
+                        </div>
+                        <span className="shrink-0 text-base font-bold tabular-nums">
                           {g.count}
                           <span className="text-muted-foreground ml-1 text-xs font-normal">
                             จุด
                           </span>
                         </span>
-                      </div>
-                      <div className="space-y-1.5 pl-4">
-                        {g.types.map((t) => (
-                          <div
-                            key={t.type}
-                            className={cn(
-                              "flex items-center justify-between gap-3 text-sm",
-                              t.count === 0 && "opacity-40",
-                            )}
-                          >
-                            <span className="flex min-w-0 items-center gap-2">
-                              <span
-                                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                                style={{
-                                  backgroundColor:
-                                    ACNE_COLORS[t.type] || "#3b82f6",
-                                }}
-                              />
-                              {ACNE_LABELS[t.type] ?? t.type}
-                            </span>
-                            <span className="font-semibold tabular-nums">
-                              {t.count}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </motion.section>
-                  ))}
-                </motion.div>
+                      </motion.li>
+                    );
+                  })}
+                </motion.ul>
+              </div>
+            )}
+
+            {/* 3) คำแนะนำการดูแลผิว: สีเดียวกับข้อควรทราบ ย่อ 3 บรรทัด กดอ่านต่อได้ */}
+            {result.total > 0 && (
+              <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-4 py-3 text-amber-900 dark:border-amber-500/25 dark:bg-amber-950/30 dark:text-amber-100">
+                <h3 className="mb-1 flex items-center gap-1.5 text-sm font-semibold">
+                  <Lightbulb
+                    className="h-4 w-4 text-amber-600 dark:text-amber-300"
+                    aria-hidden="true"
+                  />
+                  คำแนะนำการดูแลผิว
+                </h3>
+                <p
+                  className={cn(
+                    "text-sm leading-relaxed text-amber-800 dark:text-amber-200",
+                    !showFullAdvice && "line-clamp-3",
+                  )}
+                >
+                  {ACNE_CARE_ADVICE[result.severity] ||
+                    "แนะนำให้ปรึกษาแพทย์ผู้เชี่ยวชาญด้านผิวหนัง"}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowFullAdvice((v) => !v)}
+                  aria-expanded={showFullAdvice}
+                  className="mt-1 cursor-pointer text-xs font-semibold text-amber-700 hover:underline dark:text-amber-300"
+                >
+                  {showFullAdvice ? "ย่อ" : "อ่านต่อ"}
+                </button>
               </div>
             )}
 
