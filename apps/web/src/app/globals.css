@@ -183,3 +183,12 @@
     color: hsl(var(--sidebar-foreground));
   }
 }
+
+/* ตาราง AG Grid: ให้เนื้อหาในช่องหดตามความกว้างคอลัมน์ (ข้อความยาวจะตัดเป็น … แทนการล้นไปทับคอลัมน์ถัดไป) */
+.ag-cell-wrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+.ag-cell-value {
+  min-width: 0;
+}

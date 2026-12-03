@@ -106,28 +106,31 @@ export function ModelTable({ models }: ModelTableProps) {
     const model = props.data;
     if (!model) return null;
     return (
-      <div className="flex h-full items-center gap-3">
+      <div className="flex h-full w-full min-w-0 items-center gap-3 overflow-hidden">
         <div
-          className={`rounded-lg p-2 ${
+          className={`shrink-0 rounded-lg p-1.5 ${
             model.isActive
               ? "bg-primary/10 text-primary"
               : "bg-muted text-muted-foreground"
           }`}
         >
-          <Cpu className="h-5 w-5" />
+          <Cpu className="h-4 w-4" />
         </div>
-        <div className="flex flex-col justify-center leading-tight">
-          <p className="m-0 text-sm font-semibold">
-            {model.name}{" "}
-            <span className="bg-muted ml-1 rounded-full px-2 py-0.5 text-xs font-normal">
+        <div className="flex min-w-0 flex-1 flex-col justify-center leading-tight">
+          <p className="m-0 flex min-w-0 items-center gap-1.5 text-sm font-semibold">
+            <span className="truncate">{model.name}</span>
+            <span className="bg-muted shrink-0 rounded-full px-2 py-0.5 text-xs font-normal">
               v{model.version}
             </span>
           </p>
-          <p className="text-muted-foreground m-0 max-w-[300px] truncate text-xs">
+          <p className="text-muted-foreground m-0 truncate text-xs">
             {model.fileName}
           </p>
           {model.description && (
-            <p className="text-muted-foreground m-0 max-w-[300px] truncate text-xs">
+            <p
+              title={model.description}
+              className="text-muted-foreground m-0 truncate text-xs"
+            >
               {model.description}
             </p>
           )}
@@ -141,28 +144,59 @@ export function ModelTable({ models }: ModelTableProps) {
   ) => {
     const isActive = props.value;
     return (
-      <div className="flex h-full flex-wrap items-center gap-1.5">
-        {isActive ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            ใช้งาน
-          </span>
-        ) : (
-          <span className="bg-muted text-muted-foreground inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium">
-            <Circle className="h-3.5 w-3.5" />
-            ไม่ใช้งาน
-          </span>
-        )}
+      <div className="flex h-full flex-col items-start justify-center gap-1 whitespace-nowrap">
+        <span className="flex gap-1">
+          {isActive ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              ใช้งาน
+            </span>
+          ) : (
+            <span className="bg-muted text-muted-foreground inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium">
+              <Circle className="h-3.5 w-3.5" />
+              ไม่ใช้งาน
+            </span>
+          )}
+          {props.data?.useTta && (
+            <span className="inline-flex items-center rounded-full bg-violet-500/10 px-2 py-0.5 text-xs font-medium text-violet-600 dark:text-violet-400">
+              TTA
+            </span>
+          )}
+        </span>
         {props.data && (
-          <span className="bg-muted text-muted-foreground inline-flex items-center rounded-full px-2 py-1 font-mono text-xs">
+          <span className="bg-muted text-muted-foreground inline-flex items-center rounded-full px-2 py-0.5 text-xs">
             ความมั่นใจ {props.data.confidence.toFixed(2)}
           </span>
         )}
-        {props.data?.useTta && (
-          <span className="inline-flex items-center rounded-full bg-violet-500/10 px-2 py-1 text-xs font-medium text-violet-600 dark:text-violet-400">
-            TTA
+      </div>
+    );
+  };
+
+  // ค่าประเมิน 4 ตัว จัดเป็นตาราง 2×2 (ชื่อค่า | ตัวเลข) ไม่ตัดคำกลางชื่อ
+  const MetricsCellRenderer = (
+    props: CustomCellRendererProps<ModelWithCount>,
+  ) => {
+    const model = props.data;
+    if (!model) return null;
+    const items = MODEL_METRICS.filter(({ key }) => model[key] != null);
+    if (items.length === 0) {
+      return (
+        <div className="text-muted-foreground flex h-full items-center text-xs">
+          ยังไม่กรอก
+        </div>
+      );
+    }
+    return (
+      <div className="grid h-full grid-cols-2 content-center gap-x-3 gap-y-0.5 text-xs leading-tight">
+        {items.map(({ key, label }) => (
+          <span
+            key={key}
+            className="flex justify-between gap-2 whitespace-nowrap"
+          >
+            <span className="text-muted-foreground">{label}</span>
+            <span className="font-semibold tabular-nums">{model[key]}</span>
           </span>
-        )}
+        ))}
       </div>
     );
   };
@@ -204,8 +238,8 @@ export function ModelTable({ models }: ModelTableProps) {
       {
         field: "name",
         headerName: "ชื่อโมเดล / ไฟล์",
-        flex: 2,
-        minWidth: 300,
+        flex: 1,
+        minWidth: 220,
         cellRenderer: NameCellRenderer,
         filter: "agTextColumnFilter",
         filterValueGetter: (params) => {
@@ -220,7 +254,7 @@ export function ModelTable({ models }: ModelTableProps) {
       {
         field: "isActive",
         headerName: "สถานะ",
-        flex: 1,
+        width: 150,
         minWidth: 150,
         cellRenderer: StatusCellRenderer,
         filter: "agTextColumnFilter",
@@ -230,38 +264,36 @@ export function ModelTable({ models }: ModelTableProps) {
       {
         colId: "metrics",
         headerName: "ค่าประเมิน (%)",
-        flex: 1.5,
-        minWidth: 200,
+        width: 224,
+        minWidth: 224,
         sortable: false,
         valueGetter: (params) =>
           MODEL_METRICS.filter(({ key }) => params.data?.[key] != null)
             .map(({ key, label }) => `${label} ${params.data?.[key]}`)
             .join(" · ") || "ยังไม่กรอก",
-        wrapText: true,
-        autoHeight: true,
-        cellClass: "text-xs leading-relaxed py-2",
+        cellRenderer: MetricsCellRenderer,
       },
       {
         field: "sizeMb",
         headerName: "ขนาด",
-        flex: 1,
-        minWidth: 120,
+        width: 90,
+        minWidth: 90,
         valueFormatter: (params) => `${params.value} MB`,
         filter: "agNumberColumnFilter",
       },
       {
         field: "_count.analyses",
-        headerName: "ใช้งานไปแล้ว",
-        flex: 1,
-        minWidth: 120,
+        headerName: "ใช้งาน",
+        width: 90,
+        minWidth: 90,
         valueFormatter: (params) => `${params.value} ครั้ง`,
         filter: "agNumberColumnFilter",
       },
       {
         field: "createdAt",
         headerName: "วันที่อัปโหลด",
-        flex: 1.5,
-        minWidth: 200,
+        width: 125,
+        minWidth: 125,
         cellRenderer: DateCellRenderer,
         filter: "agDateColumnFilter",
         filterParams: {
@@ -297,8 +329,8 @@ export function ModelTable({ models }: ModelTableProps) {
       {
         headerName: "จัดการ",
         field: "id",
-        flex: 1,
-        minWidth: 150,
+        width: 156,
+        minWidth: 156,
         sortable: false,
         filter: false,
         cellRenderer: ActionCellRenderer,
@@ -340,6 +372,7 @@ export function ModelTable({ models }: ModelTableProps) {
         onSelectionChanged={onSelectionChanged}
         quickFilterText={quickFilterText}
         isRowSelectable={(node) => !!node.data && !node.data.isActive}
+        rowHeight={64}
       />
 
       {/* Batch Delete Confirmation Dialog */}
