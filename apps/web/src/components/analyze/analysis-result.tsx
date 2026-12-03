@@ -113,7 +113,7 @@ export function AnalysisResultPanel({
   return (
     <div className="bg-card relative overflow-hidden rounded-xl border shadow-sm">
       {/* หัวการ์ดเป็นแถบสีอ่อน ให้การ์ดไม่ขาวโล่ง */}
-      <div className="bg-muted/70 flex items-center gap-2 border-b px-5 py-3">
+      <div className="bg-muted/70 flex h-12 items-center gap-2 border-b px-5">
         {result ? (
           <ClipboardList className="text-primary h-5 w-5" aria-hidden="true" />
         ) : (

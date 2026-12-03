@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { MissingImage } from "@/components/ui/missing-image";
-import { RefreshCw } from "lucide-react";
+import { ImageIcon, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AnalysisResult, ACNE_COLORS, ACNE_LABELS } from "@/types/analyze";
 import { AcneGroupId, groupOfType } from "@/lib/acne-groups";
@@ -140,11 +140,13 @@ export function ImagePreview({
     if (hit !== hoveredGroup) onHoverGroup(hit);
   };
 
-  return (
+  const imageArea = (
     <div
       className={cn(
-        "bg-card group relative flex h-auto items-center justify-center overflow-hidden rounded-xl border",
-        fit ? "mx-auto w-fit max-w-full" : "min-h-[250px] w-full",
+        "group relative flex h-auto items-center justify-center overflow-hidden",
+        fit
+          ? "bg-card mx-auto w-fit max-w-full rounded-xl border"
+          : "bg-muted/50 min-h-[250px] w-full",
       )}
     >
       {broken ? (
@@ -154,7 +156,7 @@ export function ImagePreview({
           <Image
             src={previewUrl}
             alt="Preview"
-            className="h-auto max-h-[300px] w-auto max-w-full object-contain lg:max-h-[calc(100dvh-19.5rem)]"
+            className="h-auto max-h-[300px] w-auto max-w-full object-contain lg:max-h-[calc(100dvh-25rem)]"
             width={500}
             height={500}
           />
@@ -164,18 +166,71 @@ export function ImagePreview({
           ref={canvasRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={() => onHoverGroup?.(null)}
-          className="h-full max-h-[300px] w-full object-contain p-2 lg:max-h-[calc(100dvh-19.5rem)]"
+          className="h-full max-h-[300px] w-full object-contain p-2 lg:max-h-[calc(100dvh-25rem)]"
         />
       )}
+    </div>
+  );
 
-      {!loading && !readOnly && (
-        <button
-          onClick={onChangeImage}
-          className="bg-background/80 hover:bg-background absolute top-4 right-4 cursor-pointer rounded-full p-2 shadow-sm backdrop-blur-md transition-colors"
-          title="เปลี่ยนรูปภาพ"
-        >
-          <RefreshCw className="h-5 w-5" />
-        </button>
+  // popup ประวัติใช้แค่ตัวรูป ไม่มีหัวการ์ด
+  if (fit) return imageArea;
+
+  // ชนิดสิวที่พบ เรียงตามจำนวน — ใช้เป็นคำอธิบายสีกรอบใต้รูป
+  const foundTypes = result
+    ? Object.entries(result.counts)
+        .filter(([, n]) => n > 0)
+        .sort((a, b) => b[1] - a[1])
+    : [];
+
+  return (
+    <div className="bg-card overflow-hidden rounded-xl border shadow-sm">
+      {/* หัวการ์ดแบบเดียวกับแผงผลวิเคราะห์ */}
+      <div className="bg-muted/70 flex h-12 items-center gap-2 border-b px-5">
+        <ImageIcon className="text-primary h-5 w-5" aria-hidden="true" />
+        <h2 className="flex-1 text-base font-bold">
+          {result ? "ภาพที่วิเคราะห์" : "ภาพที่อัปโหลด"}
+        </h2>
+        {!loading && !readOnly && (
+          <button
+            type="button"
+            onClick={onChangeImage}
+            className="bg-card hover:bg-muted flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors"
+          >
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            เปลี่ยนรูป
+          </button>
+        )}
+      </div>
+      {imageArea}
+      {result && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-5 py-2.5 text-xs">
+          {foundTypes.length > 0 ? (
+            <>
+              <span className="text-muted-foreground">สีกรอบ</span>
+              {foundTypes.map(([type, n]) => (
+                <span
+                  key={type}
+                  onPointerEnter={() => onHoverGroup?.(groupOfType(type))}
+                  onPointerLeave={() => onHoverGroup?.(null)}
+                  className="inline-flex items-center gap-1.5"
+                >
+                  <span
+                    className="h-3 w-3 rounded-sm border-2"
+                    style={{ borderColor: ACNE_COLORS[type] || "#3b82f6" }}
+                    aria-hidden="true"
+                  />
+                  {ACNE_LABELS[type] ?? type}
+                  <span className="font-semibold tabular-nums">{n}</span>
+                </span>
+              ))}
+              <span className="text-muted-foreground ml-auto hidden sm:inline">
+                ชี้ที่กรอบหรือกลุ่มสิวเพื่อดูเฉพาะกลุ่ม
+              </span>
+            </>
+          ) : (
+            <span className="text-muted-foreground">ไม่พบกรอบสิวในภาพนี้</span>
+          )}
+        </div>
       )}
     </div>
   );
