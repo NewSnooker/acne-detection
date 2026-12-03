@@ -30,16 +30,6 @@ export const adminNav = [
   },
 ];
 
-/** ชื่อหน้าที่แสดงในแถบบน — หาจากเมนู (path ที่ยาวที่สุดที่ตรงก่อน) */
-export function pageTitle(pathname: string): string {
-  const match = [...userNav, ...adminNav]
-    .filter(
-      (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
-    )
-    .sort((a, b) => b.href.length - a.href.length)[0];
-  return match?.label ?? "แดชบอร์ด";
-}
-
 export function SidebarContent({
   role,
   onNavigate,

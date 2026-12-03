@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/layout/page-header";
 import { Fragment } from "react";
 import {
   ChevronRight,
@@ -34,7 +35,11 @@ export default async function AnalyzePage() {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* แถบขั้นตอนแบบบาง (ชื่อหน้าอยู่ที่แถบบน) */}
+      <PageHeader
+        title="วิเคราะห์สิวด้วย AI"
+        description="อัปโหลดภาพถ่ายใบหน้า ระบบจะตรวจหาสิว 6 ชนิด บอกระดับความรุนแรง พร้อมคำแนะนำการดูแลผิว"
+      />
+      {/* แถบขั้นตอน */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <ol className="flex flex-wrap items-center gap-1.5 text-sm">
           {STEPS.map((step, i) => (

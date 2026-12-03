@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/layout/page-header";
 import { requireAdminPage } from "@/lib/auth/guards";
 import { getHistory } from "@/server/history";
 import { HistoryGallery } from "@/components/history/history-gallery";
@@ -37,6 +38,10 @@ export default async function AdminHistoryPage({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <PageHeader
+        title="ประวัติการวิเคราะห์ทั้งหมด (All Analysis History)"
+        description="ตรวจสอบประวัติการวิเคราะห์สิวทั้งหมดของผู้ใช้งาน พร้อมรายละเอียดและผลลัพธ์ย้อนหลัง"
+      />
       <HistoryGallery
         items={items}
         totalItems={total}

@@ -198,7 +198,7 @@ export function ImageAnalyzer({
 
       {/* Right: Actions & Results */}
       <motion.div
-        className="scrollbar-thin space-y-4 lg:col-span-2 lg:max-h-[calc(100dvh-9.5rem)] lg:overflow-y-auto"
+        className="scrollbar-thin space-y-4 lg:col-span-2 lg:max-h-[calc(100dvh-13rem)] lg:overflow-y-auto"
         variants={itemVariants}
       >
         <AnalysisResultPanel

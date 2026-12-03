@@ -12,8 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { usePathname } from "next/navigation";
-import { SidebarContent, pageTitle } from "./sidebar";
+import { SidebarContent } from "./sidebar";
 import { AuthUser } from "@/types";
 
 export function Header({
@@ -25,7 +24,6 @@ export function Header({
   environmentName?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
 
   return (
     <header className="bg-card sticky top-0 z-30 flex h-14 w-full shrink-0 items-center justify-between border-b px-4 sm:px-5">
@@ -47,9 +45,6 @@ export function Header({
             />
           </SheetContent>
         </Sheet>
-        <h1 className="truncate text-base font-bold tracking-tight sm:text-lg">
-          {pageTitle(pathname)}
-        </h1>
         {environmentName && (
           <span
             title="ระบบ (environment) ที่กำลังใช้ — แต่ละระบบมีฐานข้อมูลของตัวเอง"

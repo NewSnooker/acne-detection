@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { PersonalStatsChart } from "./personal-stats-chart";
 import { SeverityDonutChart } from "./severity-donut-chart";
 import { AcneTypesChart } from "./acne-types-chart";
+import { PageHeader } from "@/components/layout/page-header";
 import { GlobalFilter } from "./global-filter";
 import { StatCard } from "./stat-card";
 import { ScanFace, Sparkles, Activity } from "lucide-react";
@@ -183,13 +184,12 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
-      {/* ตัวกรองช่วงเวลา (ชื่อหน้าอยู่ที่แถบบน) */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
-        <p className="text-muted-foreground text-sm">
-          สถิติการวิเคราะห์ของคุณ {dateSuffix}
-        </p>
+      <PageHeader
+        title="ภาพรวมของฉัน (My Overview)"
+        description="แสดงภาพรวมผลการวิเคราะห์สิว สถิติการใช้งาน และข้อมูลสรุปของคุณ"
+      >
         <GlobalFilter />
-      </div>
+      </PageHeader>
 
       {/* การ์ดสรุป */}
       <div className="grid shrink-0 grid-cols-1 gap-4 sm:grid-cols-3">

@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/layout/page-header";
 import { getAdminModels } from "@/server/models";
 import { requireAdminPage } from "@/lib/auth/guards";
 import { UploadModelDialog } from "@/components/admin/upload-model-dialog";
@@ -14,12 +15,12 @@ export default async function AdminModelsPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
-      <div className="flex shrink-0 items-center justify-between gap-3">
-        <p className="text-muted-foreground text-sm">
-          อัปโหลดและเลือกโมเดลที่ใช้ตรวจจับสิว (ใช้งานได้ทีละ 1 โมเดล)
-        </p>
+      <PageHeader
+        title="จัดการโมเดล AI (AI Model Management)"
+        description="อัปโหลด จัดการ และกำหนดโมเดล AI ที่ใช้สำหรับตรวจจับและจำแนกชนิดสิว"
+      >
         <UploadModelDialog maxUploadBytes={maxModelUploadBytes()} />
-      </div>
+      </PageHeader>
 
       <div className="flex min-h-0 flex-1 flex-col">
         <ModelTable models={models} />
