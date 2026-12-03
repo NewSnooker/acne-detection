@@ -228,7 +228,7 @@ export function AnalysisResultPanel({
             transition={{ duration: 0.3 }}
             className="space-y-4"
           >
-            {/* 1) สรุป: ระดับ + จำนวน + เหตุผล (แถบสีซ้ายตามระดับ) */}
+            {/* 1) สรุป: ระดับ + จำนวน + เหตุผล + คำแนะนำ (แถบสีซ้ายตามระดับ) */}
             <motion.div
               initial={{ scale: 0.97, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -274,6 +274,35 @@ export function AnalysisResultPanel({
                 <p className="text-muted-foreground mt-1 text-sm">
                   {explanation.reason}
                 </p>
+              )}
+              {/* คำแนะนำการดูแลผิว อยู่ในกล่องเดียวกัน สีเดียวกัน ย่อ 3 บรรทัด */}
+              {result.total > 0 && (
+                <div className="border-foreground/10 mt-3 border-t pt-2.5">
+                  <h3 className="mb-0.5 flex items-center gap-1.5 text-sm font-semibold">
+                    <Lightbulb
+                      className="text-tip-icon h-4 w-4"
+                      aria-hidden="true"
+                    />
+                    คำแนะนำการดูแลผิว
+                  </h3>
+                  <p
+                    className={cn(
+                      "text-muted-foreground text-sm leading-relaxed",
+                      !showFullAdvice && "line-clamp-3",
+                    )}
+                  >
+                    {ACNE_CARE_ADVICE[result.severity] ||
+                      "แนะนำให้ปรึกษาแพทย์ผู้เชี่ยวชาญด้านผิวหนัง"}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setShowFullAdvice((v) => !v)}
+                    aria-expanded={showFullAdvice}
+                    className="text-primary mt-0.5 cursor-pointer text-xs font-semibold hover:underline"
+                  >
+                    {showFullAdvice ? "ย่อ" : "อ่านต่อ"}
+                  </button>
+                </div>
               )}
               {result.total === 0 && (
                 <p className="text-muted-foreground mt-1 text-sm">
@@ -394,36 +423,6 @@ export function AnalysisResultPanel({
                     );
                   })}
                 </motion.ul>
-              </div>
-            )}
-
-            {/* 3) คำแนะนำการดูแลผิว: สีเดียวกับข้อควรทราบ ย่อ 3 บรรทัด กดอ่านต่อได้ */}
-            {result.total > 0 && (
-              <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-4 py-3 text-amber-900 dark:border-amber-500/25 dark:bg-amber-950/30 dark:text-amber-100">
-                <h3 className="mb-1 flex items-center gap-1.5 text-sm font-semibold">
-                  <Lightbulb
-                    className="h-4 w-4 text-amber-600 dark:text-amber-300"
-                    aria-hidden="true"
-                  />
-                  คำแนะนำการดูแลผิว
-                </h3>
-                <p
-                  className={cn(
-                    "text-sm leading-relaxed text-amber-800 dark:text-amber-200",
-                    !showFullAdvice && "line-clamp-3",
-                  )}
-                >
-                  {ACNE_CARE_ADVICE[result.severity] ||
-                    "แนะนำให้ปรึกษาแพทย์ผู้เชี่ยวชาญด้านผิวหนัง"}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setShowFullAdvice((v) => !v)}
-                  aria-expanded={showFullAdvice}
-                  className="mt-1 cursor-pointer text-xs font-semibold text-amber-700 hover:underline dark:text-amber-300"
-                >
-                  {showFullAdvice ? "ย่อ" : "อ่านต่อ"}
-                </button>
               </div>
             )}
 
