@@ -27,7 +27,7 @@ export function DataGridToolbar({
             placeholder={searchPlaceholder}
             value={searchValue}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="bg-background h-10 pl-9"
+            className="bg-card h-9 pl-9"
           />
         </div>
       </div>

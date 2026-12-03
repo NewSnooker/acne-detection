@@ -144,9 +144,7 @@ export function ImagePreview({
     <div
       className={cn(
         "bg-card group relative flex h-auto items-center justify-center overflow-hidden rounded-xl border",
-        fit
-          ? "mx-auto w-fit max-w-full"
-          : "min-h-[250px] w-full lg:min-h-[420px]",
+        fit ? "mx-auto w-fit max-w-full" : "min-h-[250px] w-full",
       )}
     >
       {broken ? (
@@ -156,7 +154,7 @@ export function ImagePreview({
           <Image
             src={previewUrl}
             alt="Preview"
-            className="h-auto max-h-[300px] w-auto max-w-full object-contain md:max-h-[500px]"
+            className="h-auto max-h-[300px] w-auto max-w-full object-contain lg:max-h-[calc(100dvh-19.5rem)]"
             width={500}
             height={500}
           />
@@ -166,7 +164,7 @@ export function ImagePreview({
           ref={canvasRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={() => onHoverGroup?.(null)}
-          className="h-full max-h-[300px] w-full object-contain p-2 md:max-h-[500px]"
+          className="h-full max-h-[300px] w-full object-contain p-2 lg:max-h-[calc(100dvh-19.5rem)]"
         />
       )}
 

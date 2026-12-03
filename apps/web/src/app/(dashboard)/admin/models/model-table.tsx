@@ -308,7 +308,7 @@ export function ModelTable({ models }: ModelTableProps) {
   );
 
   return (
-    <div className="flex h-[600px] flex-col space-y-4">
+    <div className="flex min-h-[420px] flex-1 flex-col gap-3">
       <DataGridToolbar
         searchPlaceholder="ค้นหาโมเดล AI ทั่วทั้งตาราง..."
         searchValue={quickFilterText}

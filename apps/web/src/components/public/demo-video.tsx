@@ -56,7 +56,7 @@ export function DemoVideo({
       playsInline
       preload="none"
       controls={reducedMotion}
-      className="bg-muted aspect-[16/10] w-full rounded-2xl object-cover"
+      className="bg-muted aspect-[16/10] w-full rounded-xl object-cover"
     >
       {visible && video.webm && <source src={video.webm} type="video/webm" />}
       {visible && <source src={video.mp4} type="video/mp4" />}

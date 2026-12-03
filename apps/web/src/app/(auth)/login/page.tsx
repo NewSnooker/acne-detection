@@ -15,7 +15,7 @@ export default async function LoginPage({
   const { error, registered } = await searchParams;
 
   return (
-    <div className="bg-card rounded-2xl border p-8 shadow-lg">
+    <div className="bg-card rounded-xl border p-8 shadow-lg">
       <h2 className="mb-1 text-xl font-semibold">เข้าสู่ระบบ</h2>
       <p className="text-muted-foreground mb-6 text-sm">
         กรุณาเข้าสู่ระบบเพื่อใช้งาน

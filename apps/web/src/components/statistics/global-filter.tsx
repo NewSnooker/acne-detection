@@ -116,7 +116,7 @@ function GlobalFilterInner() {
           <select
             value={preset}
             onChange={handlePresetChange}
-            className="bg-card focus:ring-primary/50 h-9 w-full min-w-[150px] cursor-pointer rounded-lg border px-3 py-1 text-sm shadow focus:ring-2 focus:outline-none"
+            className="bg-card focus:ring-primary/50 h-9 w-full min-w-[150px] cursor-pointer rounded-lg border px-3 py-1 text-sm focus:ring-2 focus:outline-none"
           >
             <option value="all">ทั้งหมด (All Time)</option>
             <option value="todayHourly">วันนี้ (Today)</option>
@@ -126,7 +126,7 @@ function GlobalFilterInner() {
           </select>
           <button
             onClick={() => setCustomModeOverride(true)}
-            className="bg-card hover:bg-muted flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border shadow transition-colors"
+            className="bg-card hover:bg-muted flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors"
             title="ระบุช่วงเวลาเอง"
           >
             <Calendar className="text-muted-foreground h-3.5 w-3.5 cursor-pointer" />
@@ -134,7 +134,7 @@ function GlobalFilterInner() {
         </div>
       ) : (
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <div className="bg-card flex h-9 flex-1 items-center justify-between gap-2 rounded-lg border p-2 shadow sm:flex-initial">
+          <div className="bg-card flex h-9 flex-1 items-center justify-between gap-2 rounded-lg border p-2 sm:flex-initial">
             <input
               type="date"
               value={startDate}
@@ -161,7 +161,7 @@ function GlobalFilterInner() {
               className="w-full border-none bg-transparent px-1 text-xs focus:outline-none sm:w-[110px]"
             />
           </div>
-          <div className="bg-card flex h-9 shrink-0 items-center rounded-lg border px-1 py-1 shadow">
+          <div className="bg-card flex h-9 shrink-0 items-center rounded-lg border px-1 py-1">
             <button
               onClick={handleReset}
               className="hover:bg-muted cursor-pointer rounded-md p-1 transition-colors"

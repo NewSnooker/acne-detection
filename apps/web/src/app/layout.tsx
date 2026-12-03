@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_Thai } from "next/font/google";
+import { IBM_Plex_Sans_Thai } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Toaster } from "@/components/providers/toaster";
 import { siteConfig } from "@/config/site";
-import { PALETTE_INIT_SCRIPT } from "@/lib/theme/palettes";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const notoSansThai = Noto_Sans_Thai({
-  subsets: ["thai"],
+// ฟอนต์เดียวทั้งเว็บ (ไทย + อังกฤษ) ดูเป็นทางการ อ่านง่าย
+const plexSansThai = IBM_Plex_Sans_Thai({
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-thai",
 });
 
@@ -57,15 +53,7 @@ export default function RootLayout({
 }) {
   // ตัวแปรฟอนต์ต้องอยู่ที่ <html> เพราะ --font-sans ของ Tailwind อ่านค่าที่ :root
   return (
-    <html
-      lang="th"
-      className={`${inter.variable} ${notoSansThai.variable}`}
-      suppressHydrationWarning
-    >
-      <head>
-        {/* ใส่ธีมสีที่ผู้ใช้เลือกไว้ก่อนหน้าเว็บแสดง กันสีกะพริบ */}
-        <script dangerouslySetInnerHTML={{ __html: PALETTE_INIT_SCRIPT }} />
-      </head>
+    <html lang="th" className={plexSansThai.variable} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}

@@ -46,7 +46,7 @@ export function ImageUploader({
 
   if (!isModelAvailable) {
     return (
-      <div className="border-destructive/50 bg-card flex min-h-[420px] flex-col items-center justify-center rounded-3xl border-2 border-dashed p-12 text-center transition-colors">
+      <div className="border-destructive/50 bg-card flex min-h-[420px] flex-col items-center justify-center rounded-xl border-2 border-dashed p-12 text-center transition-colors">
         <AlertTriangle className="text-destructive mb-4 h-16 w-16" />
         <h3 className="text-destructive text-xl font-bold">
           ระบบไม่พร้อมใช้งาน
@@ -77,7 +77,7 @@ export function ImageUploader({
       initial="initial"
       animate={isDragging ? "hover" : "initial"}
       className={cn(
-        "bg-card focus-visible:ring-ring flex min-h-[420px] cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed p-8 text-center transition-colors outline-none focus-visible:ring-2 sm:p-12",
+        "bg-card focus-visible:ring-ring flex min-h-[420px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-8 text-center transition-colors outline-none focus-visible:ring-2 sm:p-12",
         isDragging
           ? "border-primary bg-primary/5"
           : "border-primary/25 hover:border-primary/60 hover:bg-primary/[0.03]",

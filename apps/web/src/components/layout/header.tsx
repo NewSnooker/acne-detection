@@ -26,12 +26,15 @@ export function Header({
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="bg-card sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b px-6 backdrop-blur-md sm:h-19">
-      <div className="flex items-center gap-4">
+    <header className="bg-card sticky top-0 z-30 flex h-14 w-full shrink-0 items-center justify-between border-b px-4 sm:px-5">
+      <div className="flex min-w-0 items-center gap-3">
         {/* Mobile Menu */}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <button className="text-muted-foreground hover:bg-accent rounded-lg p-2 transition-colors md:hidden">
+            <button
+              aria-label="เปิดเมนู"
+              className="text-muted-foreground hover:bg-accent rounded-lg p-2 transition-colors md:hidden"
+            >
               <Menu className="h-5 w-5" />
             </button>
           </SheetTrigger>
@@ -42,9 +45,6 @@ export function Header({
             />
           </SheetContent>
         </Sheet>
-        <h2 className="hidden text-lg font-semibold tracking-tight md:block">
-          แดชบอร์ด
-        </h2>
         {environmentName && (
           <span
             title="ระบบ (environment) ที่กำลังใช้ — แต่ละระบบมีฐานข้อมูลของตัวเอง"

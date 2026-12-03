@@ -25,7 +25,7 @@ export default async function DashboardLayout({
             session.user?.role === "ADMIN" ? environmentName() : undefined
           }
         />
-        <main className="flex-1 scrollbar-thin overflow-y-auto p-8">
+        <main className="flex min-h-0 flex-1 scrollbar-thin flex-col overflow-y-auto p-4 sm:p-5">
           {children}
         </main>
       </div>

@@ -13,7 +13,7 @@ export function SeverityLevels({
       {SEVERITY_INFO.map((level) => (
         <article
           key={level.key}
-          className={cn("flex flex-col gap-3 rounded-2xl p-6", level.tone)}
+          className={cn("flex flex-col gap-3 rounded-xl p-6", level.tone)}
         >
           <span className="text-sm font-semibold">{level.en}</span>
           <h3 className="text-foreground text-2xl">

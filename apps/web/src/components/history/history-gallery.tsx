@@ -113,23 +113,23 @@ export function HistoryGallery({
   return (
     <>
       {/* Filters at the top (Search, Date, Sort, Reset) */}
-      <div className="flex w-full flex-col items-start justify-between gap-2 md:flex-row md:items-center">
-        <div className="flex w-full flex-col items-center gap-4 sm:flex-row">
+      <div className="flex w-full shrink-0 flex-col items-start justify-between gap-2 md:flex-row md:items-center">
+        <div className="flex w-full flex-col items-center gap-2 sm:flex-row">
           <ViewToggle viewMode={viewMode} onChange={setViewMode} />
           {/* We will let FilterDropdown handle the Search since it has showSearch={true} by default. But it's inside the dropdown. If we want a global search input next to the toggle, we can add it here. The user requested: "ดันช่องค้นหาไว้แถวเดียวกันกับ tab เลือกการ์ด-ตาราง" */}
-          <div className="flex w-full items-center justify-center gap-4 sm:w-auto sm:justify-between">
+          <div className="flex w-full items-center justify-center gap-2 sm:w-auto sm:justify-between">
             <div className="relative w-full sm:w-80">
               <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
                 placeholder="ค้นหารายการ..."
                 value={localSearch}
                 onChange={(e) => setLocalSearch(e.target.value)}
-                className="bg-background h-10 pl-9"
+                className="bg-card h-9 pl-9"
               />
             </div>
           </div>
         </div>
-        <div className="flex w-full flex-col-reverse items-center gap-4 md:flex-row md:justify-end">
+        <div className="flex w-full flex-col-reverse items-center gap-3 md:flex-row md:justify-end">
           <div className="text-muted-foreground text-sm font-medium whitespace-nowrap">
             พบข้อมูล:{" "}
             <span className="text-foreground mx-1 font-bold">
@@ -169,13 +169,16 @@ export function HistoryGallery({
       ) : (
         <>
           {viewMode === "grid" && (
-            <HistoryGridView
-              items={paginatedItems}
-              isAdminView={isAdminView}
-              onSelect={(idx) =>
-                setSelectedIndex((currentPage - 1) * currentLimit + idx)
-              }
-            />
+            // จอใหญ่: การ์ดเลื่อนในกรอบนี้ หน้าเว็บไม่เลื่อน
+            <div className="scrollbar-thin lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+              <HistoryGridView
+                items={paginatedItems}
+                isAdminView={isAdminView}
+                onSelect={(idx) =>
+                  setSelectedIndex((currentPage - 1) * currentLimit + idx)
+                }
+              />
+            </div>
           )}
 
           {viewMode === "table" && (

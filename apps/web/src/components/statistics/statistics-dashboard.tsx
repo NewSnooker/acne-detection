@@ -7,7 +7,9 @@ import { useSearchParams } from "next/navigation";
 import { PersonalStatsChart } from "./personal-stats-chart";
 import { SeverityDonutChart } from "./severity-donut-chart";
 import { AcneTypesChart } from "./acne-types-chart";
+import { PageHeader } from "@/components/layout/page-header";
 import { GlobalFilter } from "./global-filter";
+import { StatCard } from "./stat-card";
 import { ScanFace, Sparkles, Activity } from "lucide-react";
 import type { Prisma } from "@prisma/client";
 import { SEVERITY_LABELS } from "@/types/analyze";
@@ -181,107 +183,44 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
   const hasData = filteredData.length > 0;
 
   return (
-    <div className="space-y-6">
-      {/* Header and Filter */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-center text-2xl font-bold tracking-tight sm:text-start">
-            ภาพรวมของฉัน <br className="sm:hidden" />
-            (My Overview)
-          </h1>
-          <p className="text-muted-foreground mt-1 text-center sm:text-start">
-            แสดงภาพรวมผลการวิเคราะห์สิว สถิติการใช้งาน และข้อมูลสรุปของคุณ
-          </p>
-        </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <PageHeader
+        title="ภาพรวมของฉัน (My Overview)"
+        description="แสดงภาพรวมผลการวิเคราะห์สิว สถิติการใช้งาน และข้อมูลสรุปของคุณ"
+      >
+        <GlobalFilter />
+      </PageHeader>
 
-        <div className="flex w-full flex-wrap items-center justify-center gap-2 sm:w-auto sm:justify-end">
-          <GlobalFilter />
-        </div>
+      {/* การ์ดสรุป */}
+      <div className="grid shrink-0 grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard
+          icon={ScanFace}
+          label="การสแกนทั้งหมด"
+          value={totalScans}
+          unit="ครั้ง"
+        />
+        <StatCard
+          icon={Sparkles}
+          label="ครั้งที่ไม่พบสิว"
+          value={clearSkinCount}
+          unit="ครั้ง"
+        />
+        <StatCard
+          icon={Activity}
+          label="ระดับความรุนแรงที่พบบ่อย"
+          value={mostFrequentSeverity}
+          valueClassName={severityColor}
+        />
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
-          <div className="absolute top-4 right-4 opacity-10">
-            <ScanFace className="text-primary h-12 w-12" />
+      {/* กราฟ: ยืดเต็มพื้นที่ที่เหลือบนจอใหญ่ หน้าไม่ต้องเลื่อน */}
+      <div className="grid grid-cols-1 gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-3">
+        <section className="bg-card flex min-h-[320px] flex-col gap-2 rounded-xl border p-4 lg:col-span-2 lg:min-h-0">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-base font-semibold">จำนวนสิวต่อครั้ง</h2>
+            <span className="text-muted-foreground text-xs">{dateSuffix}</span>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="bg-primary/10 rounded-lg p-2">
-              <ScanFace className="text-primary h-4 w-4" />
-            </div>
-            <p className="text-muted-foreground text-sm font-medium">
-              การสแกนทั้งหมด
-            </p>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-bold">{totalScans}</span>
-            <span className="text-muted-foreground text-sm">ครั้ง</span>
-          </div>
-          <p className="text-muted-foreground mt-1 text-xs">{dateSuffix}</p>
-        </div>
-
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
-          <div className="absolute top-4 right-4 opacity-10">
-            <Sparkles className="h-12 w-12 text-emerald-500" />
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-emerald-500/10 p-2">
-              <Sparkles className="h-4 w-4 text-emerald-500" />
-            </div>
-            <p className="text-muted-foreground text-sm font-medium">
-              จำนวนครั้งที่หน้าใส
-            </p>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-bold">{clearSkinCount}</span>
-            <span className="text-muted-foreground text-sm">ครั้ง</span>
-          </div>
-          <p className="text-muted-foreground mt-1 text-xs">
-            สแกนแล้วไม่พบสิวเลย {dateSuffix}
-          </p>
-        </div>
-
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
-          <div className="absolute top-4 right-4 opacity-10">
-            <Activity className="text-primary h-12 w-12" />
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="bg-primary/10 rounded-lg p-2">
-              <Activity className="text-primary h-4 w-4" />
-            </div>
-            <p className="text-muted-foreground text-sm font-medium">
-              ระดับความรุนแรงที่พบบ่อย
-            </p>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className={`text-3xl font-bold ${severityColor}`}>
-              {mostFrequentSeverity}
-            </span>
-          </div>
-          <p className="text-muted-foreground mt-1 text-xs">
-            จากประวัติสแกน {dateSuffix}
-          </p>
-        </div>
-      </div>
-
-      {/* Grid Layout Row 1 (3 columns total) */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {/* Main Chart (Spans 2 columns) */}
-        <div className="bg-card flex flex-col rounded-2xl border p-6 shadow-sm lg:col-span-2">
-          <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
-            <div>
-              <h2 className="flex items-center gap-2 text-xl font-semibold">
-                จำนวนสิวทั้งหมด{" "}
-                <span className="text-muted-foreground text-sm font-normal">
-                  (Total Acne Count)
-                </span>
-              </h2>
-              <p className="text-muted-foreground mt-1 text-sm">
-                แสดงจำนวนสิวรวมที่พบจากการสแกนแต่ละครั้ง {dateSuffix}
-              </p>
-            </div>
-          </div>
-          <div className="flex min-h-[350px] flex-1 flex-col">
+          <div className="flex min-h-0 flex-1 flex-col">
             {hasData ? (
               <PersonalStatsChart data={paddedDailyData} />
             ) : (
@@ -291,47 +230,39 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
               />
             )}
           </div>
-        </div>
+        </section>
 
-        {/* Combined Severity & Types Chart (Spans 1 column) */}
-        <div className="bg-card flex flex-col rounded-2xl border p-6 shadow-sm lg:col-span-1">
-          <div className="flex flex-col gap-3">
-            <div>
-              <h2 className="flex items-center gap-2 text-xl font-semibold">
-                ภาพรวมและประเภทสิว
-              </h2>
-              <p className="text-muted-foreground mt-1 text-sm">
-                สัดส่วนระดับความรุนแรงและประเภทสิวที่พบ {dateSuffix}
-              </p>
-            </div>
-
-            {/* Custom Tabs — ซ่อนตอนยังไม่มีข้อมูล ให้กล่องว่างอยู่ระดับเดียวกับฝั่งซ้าย */}
+        <section className="bg-card flex min-h-[320px] flex-col gap-2 rounded-xl border p-4 lg:min-h-0">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-semibold">สัดส่วน</h2>
             {hasData && (
-              <div className="bg-muted mb-4 flex rounded-lg p-1">
+              <div className="bg-muted flex h-8 rounded-lg p-0.5 text-xs">
                 <button
-                  className={`flex-1 cursor-pointer rounded-md py-1.5 text-sm transition-all ${
+                  type="button"
+                  className={`cursor-pointer rounded-md px-3 transition-colors ${
                     activeTab === "severity"
-                      ? "bg-background text-foreground font-medium shadow-sm"
+                      ? "bg-card text-foreground font-medium shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                   onClick={() => setActiveTab("severity")}
                 >
-                  ระดับความรุนแรง
+                  ความรุนแรง
                 </button>
                 <button
-                  className={`flex-1 cursor-pointer rounded-md py-1.5 text-sm transition-all ${
+                  type="button"
+                  className={`cursor-pointer rounded-md px-3 transition-colors ${
                     activeTab === "types"
-                      ? "bg-background text-foreground font-medium shadow-sm"
+                      ? "bg-card text-foreground font-medium shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                   onClick={() => setActiveTab("types")}
                 >
-                  ประเภทสิว
+                  ชนิดสิว
                 </button>
               </div>
             )}
           </div>
-          <div className="flex min-h-[350px] flex-1 flex-col items-center justify-center">
+          <div className="flex min-h-0 flex-1 flex-col">
             {!hasData ? (
               <EmptyState
                 title="ยังไม่มีประวัติการวิเคราะห์"
@@ -343,7 +274,7 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
               <AcneTypesChart data={filteredData} />
             )}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

@@ -30,7 +30,7 @@ export function AcneTypesChart({
 
   if (!mounted) {
     return (
-      <div className="relative z-0 mt-4 flex min-h-[350px] w-full items-center justify-center">
+      <div className="relative z-0 flex h-full min-h-[220px] w-full items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="border-primary/20 border-t-primary h-10 w-10 animate-spin rounded-full border-4" />
           <p className="text-muted-foreground animate-pulse text-sm">
@@ -94,7 +94,7 @@ export function AcneTypesChart({
 
   const options: ApexOptions = {
     chart: {
-      type: "pie",
+      type: "donut",
       background: "transparent",
       fontFamily: "inherit",
       animations: {
@@ -107,7 +107,7 @@ export function AcneTypesChart({
         },
       },
       dropShadow: {
-        enabled: true,
+        enabled: false,
         color: "#000",
         top: 2,
         left: 3,
@@ -117,22 +117,21 @@ export function AcneTypesChart({
     },
     labels: labels,
     colors: colors,
+    plotOptions: {
+      pie: {
+        donut: {
+          size: "68%",
+        },
+      },
+    },
     stroke: {
       show: true,
-      colors: isDark ? ["#020817"] : ["#ffffff"],
+      colors: isDark ? ["#131a23"] : ["#ffffff"],
       width: 3,
     },
     fill: {
-      type: "gradient",
-      gradient: {
-        shade: isDark ? "dark" : "light",
-        type: "vertical",
-        shadeIntensity: 0.5,
-        inverseColors: true,
-        opacityFrom: 1,
-        opacityTo: 0.8,
-        stops: [0, 100],
-      },
+      type: "solid",
+      opacity: 1,
     },
     dataLabels: {
       enabled: true,
@@ -144,7 +143,7 @@ export function AcneTypesChart({
         colors: ["#ffffff"],
       },
       dropShadow: {
-        enabled: true,
+        enabled: false,
         top: 1,
         left: 1,
         blur: 1,
@@ -153,6 +152,8 @@ export function AcneTypesChart({
     },
     legend: {
       position: "bottom",
+      height: 48,
+      fontSize: "12px",
       labels: {
         colors: isDark ? "#e5e7eb" : "#374151",
       },
@@ -182,25 +183,33 @@ export function AcneTypesChart({
     (preAggregated && preAggregated.length === 0)
   ) {
     return (
-      <EmptyState title="ยังไม่มีประวัติการวิเคราะห์" className="h-[350px]" />
+      <EmptyState
+        title="ยังไม่มีประวัติการวิเคราะห์"
+        className="h-full min-h-[220px]"
+      />
     );
   }
 
   if (series.length === 0) {
     return (
-      <EmptyState title="ไม่พบข้อมูลสิวในช่วงเวลานี้" className="h-[350px]" />
+      <EmptyState
+        title="ไม่พบข้อมูลสิวในช่วงเวลานี้"
+        className="h-full min-h-[220px]"
+      />
     );
   }
 
   return (
-    <div className="relative z-0 mt-4 flex h-[350px] w-full items-center justify-center">
-      <Chart
-        options={options}
-        series={series}
-        type="pie"
-        height={350}
-        width="100%"
-      />
+    <div className="relative z-0 h-full min-h-[220px] w-full flex-1">
+      <div className="absolute inset-0">
+        <Chart
+          options={options}
+          series={series}
+          type="donut"
+          height="100%"
+          width="100%"
+        />
+      </div>
     </div>
   );
 }

@@ -445,7 +445,7 @@ export function HistoryTableView({
   }, [isAdminView, ImageCellRenderer, ActionCellRenderer]);
 
   return (
-    <div className="flex h-full flex-col space-y-4">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
       {isAdminView && selectedRowCount > 0 && (
         <div className="flex justify-end">
           <Button
@@ -464,14 +464,13 @@ export function HistoryTableView({
         </div>
       )}
 
-      <div className="h-[600px] w-full cursor-pointer [&_.ag-row]:cursor-pointer">
+      <div className="flex min-h-[420px] w-full flex-1 cursor-pointer flex-col [&_.ag-row]:cursor-pointer">
         <DataGrid
           ref={gridRef}
           rowData={rowData}
           columnDefs={colDefs}
           enableSelection={isAdminView}
           onSelectionChanged={onSelectionChanged}
-          rowHeight={80}
           pagination={true}
           onRowClicked={(
             event: RowClickedEvent<HistoryItemWithOriginalIndex>,

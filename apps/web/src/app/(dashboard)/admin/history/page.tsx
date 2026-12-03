@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/layout/page-header";
 import { requireAdminPage } from "@/lib/auth/guards";
 import { getHistory } from "@/server/history";
 import { HistoryGallery } from "@/components/history/history-gallery";
@@ -36,19 +37,11 @@ export default async function AdminHistoryPage({
   });
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex shrink-0 flex-col items-center justify-between gap-4 sm:flex-row">
-        <div>
-          <h1 className="text-center text-2xl font-bold tracking-tight sm:text-start">
-            ประวัติการวิเคราะห์ทั้งหมด
-            <br className="sm:hidden" /> (All Analysis History)
-          </h1>
-          <p className="text-muted-foreground mt-1 text-center sm:text-start">
-            ตรวจสอบประวัติการวิเคราะห์สิวทั้งหมดของผู้ใช้งาน
-            พร้อมรายละเอียดและผลลัพธ์ย้อนหลัง
-          </p>
-        </div>
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <PageHeader
+        title="ประวัติการวิเคราะห์ทั้งหมด (All Analysis History)"
+        description="ตรวจสอบประวัติการวิเคราะห์สิวทั้งหมดของผู้ใช้งาน พร้อมรายละเอียดและผลลัพธ์ย้อนหลัง"
+      />
       <HistoryGallery
         items={items}
         totalItems={total}

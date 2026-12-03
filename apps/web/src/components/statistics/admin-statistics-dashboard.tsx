@@ -18,6 +18,8 @@ import { AdminTrendChart } from "@/components/statistics/admin-trend-chart";
 import { AdminGrowthChart } from "@/components/statistics/admin-growth-chart";
 import { DetectionResultsChart } from "@/components/statistics/detection-results-chart";
 import { GlobalFilter } from "./global-filter";
+import { PageHeader } from "@/components/layout/page-header";
+import { StatCard } from "./stat-card";
 
 interface AdminStatisticsDashboardProps {
   data: {
@@ -77,93 +79,37 @@ export function AdminStatisticsDashboard({
   }
 
   return (
-    <div className="space-y-6">
-      {/* Top Header and Filter */}
-      <div className="flex shrink-0 flex-col items-center justify-between gap-4 sm:flex-row">
-        <div className="w-full sm:w-auto">
-          <h1 className="text-center text-2xl font-bold tracking-tight sm:text-start">
-            ภาพรวมระบบ <br className="sm:hidden" />
-            (System Overview)
-          </h1>
-          <p className="text-muted-foreground mt-1 text-center sm:text-start">
-            แสดงสถิติการใช้งาน ข้อมูลผู้ใช้ และผลการวิเคราะห์โดยรวมของระบบ
-          </p>
-        </div>
-        <div className="flex w-full justify-center sm:w-auto sm:justify-end">
-          <GlobalFilter />
-        </div>
-      </div>
+    <div className="flex flex-col gap-4">
+      <PageHeader
+        title="ภาพรวมระบบ (System Overview)"
+        description="แสดงสถิติการใช้งาน ข้อมูลผู้ใช้ และผลการวิเคราะห์โดยรวมของระบบ"
+      >
+        <GlobalFilter />
+      </PageHeader>
 
-      {/* Row 1: Overview Cards (1|1|1) */}
+      {/* Row 1: การ์ดตัวเลข */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
-          <div className="absolute top-4 right-4 opacity-10">
-            <Users className="text-primary h-12 w-12" />
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="bg-primary/10 rounded-lg p-2">
-              <Users className="text-primary h-4 w-4" />
-            </div>
-            <p className="text-muted-foreground text-sm font-medium">
-              ผู้ใช้งานหน้าใหม่
-            </p>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-bold">
-              {data.overview.totalUsers}
-            </span>
-            <span className="text-muted-foreground text-sm">บัญชี</span>
-          </div>
-          <p className="text-muted-foreground mt-1 text-xs">
-            บัญชีที่สมัคร {dateSuffix}
-          </p>
-        </div>
-
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
-          <div className="absolute top-4 right-4 opacity-10">
-            <ScanFace className="text-primary h-12 w-12" />
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="bg-primary/10 rounded-lg p-2">
-              <ScanFace className="text-primary h-4 w-4" />
-            </div>
-            <p className="text-muted-foreground text-sm font-medium">
-              การสแกนทั้งหมด
-            </p>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-bold">
-              {data.overview.totalAnalyses}
-            </span>
-            <span className="text-muted-foreground text-sm">ครั้ง</span>
-          </div>
-          <p className="text-muted-foreground mt-1 text-xs">
-            ครั้ง {dateSuffix}
-          </p>
-        </div>
-
-        <div className="bg-card relative flex flex-col justify-center overflow-hidden rounded-2xl border p-5 shadow-sm">
-          <div className="absolute top-4 right-4 opacity-10">
-            <BrainCircuit className="text-primary h-12 w-12" />
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="bg-primary/10 rounded-lg p-2">
-              <BrainCircuit className="text-primary h-4 w-4" />
-            </div>
-            <p className="text-muted-foreground text-sm font-medium">
-              AI Models
-            </p>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-bold">
-              {data.overview.totalModels}
-            </span>
-            <span className="text-muted-foreground text-sm">โมเดล</span>
-          </div>
-          <p className="text-muted-foreground mt-1 text-xs">
-            โมเดลถูกเพิ่ม {dateSuffix}
-          </p>
-        </div>
+        <StatCard
+          icon={Users}
+          label="ผู้ใช้ใหม่"
+          value={data.overview.totalUsers}
+          unit="บัญชี"
+          note={dateSuffix}
+        />
+        <StatCard
+          icon={ScanFace}
+          label="การสแกนทั้งหมด"
+          value={data.overview.totalAnalyses}
+          unit="ครั้ง"
+          note={dateSuffix}
+        />
+        <StatCard
+          icon={BrainCircuit}
+          label="โมเดล AI"
+          value={data.overview.totalModels}
+          unit="โมเดล"
+          note={dateSuffix}
+        />
       </div>
 
       {/* Row 2: Growth & Top Users (2|1) */}
@@ -177,11 +123,11 @@ export function AdminStatisticsDashboard({
                 (User Growth)
               </span>
             </CardTitle>
-            <CardDescription>
-              แสดงยอดผู้ใช้งานสะสมทั้งหมดในระบบ {dateSuffix}
+            <CardDescription className="truncate">
+              ยอดผู้ใช้สะสมในระบบ {dateSuffix}
             </CardDescription>
           </CardHeader>
-          <CardContent className="min-h-[350px] flex-1 pl-2">
+          <CardContent className="h-[350px] pl-2">
             <AdminGrowthChart data={data.growthTrend} />
           </CardContent>
         </Card>
@@ -190,15 +136,14 @@ export function AdminStatisticsDashboard({
         <Card className="col-span-1 flex flex-col">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-xl">
-              <Trophy className="h-5 w-5 text-yellow-500" /> อันดับผู้ใช้งาน
+              <Trophy className="text-chart h-5 w-5" /> อันดับผู้ใช้งาน
             </CardTitle>
-            <CardDescription>
-              รายชื่อ 10 อันดับผู้ใช้งานที่มีการใช้ระบบสแกนสิวบ่อยที่สุด{" "}
-              {dateSuffix}
+            <CardDescription className="truncate">
+              10 คนที่สแกนบ่อยที่สุด {dateSuffix}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex-1">
-            <div className="space-y-6">
+          <CardContent className="h-[350px] scrollbar-thin overflow-y-auto">
+            <div className="space-y-4">
               {data.topUsers.length === 0 ? (
                 <div className="text-muted-foreground py-10 text-center text-sm">
                   ไม่มีข้อมูลผู้ใช้งาน
@@ -253,12 +198,11 @@ export function AdminStatisticsDashboard({
                 (Total Scan Analysis)
               </span>
             </CardTitle>
-            <CardDescription>
-              จำนวนครั้งการสแกนวิเคราะห์สิวของผู้ใช้งานทั้งหมดในระบบ{" "}
-              {dateSuffix}
+            <CardDescription className="truncate">
+              จำนวนการสแกนทั้งระบบ {dateSuffix}
             </CardDescription>
           </CardHeader>
-          <CardContent className="min-h-[350px] flex-1 pl-2">
+          <CardContent className="h-[350px] pl-2">
             <AdminTrendChart data={data.dailyTrend} />
           </CardContent>
         </Card>
@@ -267,12 +211,12 @@ export function AdminStatisticsDashboard({
         <Card className="col-span-1 flex flex-col">
           <CardHeader>
             <CardTitle className="text-xl">การวิเคราะห์ล่าสุด</CardTitle>
-            <CardDescription>
-              รายการการวิเคราะห์สิว 10 รายการล่าสุด {dateSuffix}
+            <CardDescription className="truncate">
+              10 รายการล่าสุด {dateSuffix}
             </CardDescription>
           </CardHeader>
-          <CardContent className="max-h-[400px] min-h-[350px] flex-1 overflow-y-auto">
-            <div className="space-y-6">
+          <CardContent className="h-[350px] scrollbar-thin overflow-y-auto">
+            <div className="space-y-4">
               {data.recentAnalyses.length === 0 ? (
                 <div className="text-muted-foreground py-10 text-center text-sm">
                   ไม่มีข้อมูลการสแกน
@@ -325,11 +269,11 @@ export function AdminStatisticsDashboard({
         <Card className="col-span-1 flex w-full flex-col">
           <CardHeader>
             <CardTitle className="text-xl">สัดส่วนผลการตรวจพบ</CardTitle>
-            <CardDescription>
-              สัดส่วนพบสิว vs หน้าใส {dateSuffix}
+            <CardDescription className="truncate">
+              พบสิว เทียบกับหน้าใส {dateSuffix}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex min-h-[300px] w-full flex-1 items-center justify-center pb-0">
+          <CardContent className="h-[300px]">
             <DetectionResultsChart data={data.detectionResults} />
           </CardContent>
         </Card>
@@ -338,11 +282,11 @@ export function AdminStatisticsDashboard({
         <Card className="col-span-1 flex flex-col">
           <CardHeader>
             <CardTitle className="text-xl">สัดส่วนความรุนแรงรวม</CardTitle>
-            <CardDescription>
-              ภาพรวมระดับความรุนแรงของสิวทั้งระบบ {dateSuffix}
+            <CardDescription className="truncate">
+              ระดับความรุนแรงทั้งระบบ {dateSuffix}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex min-h-[300px] flex-1 items-center justify-center pb-0">
+          <CardContent className="h-[300px]">
             <SeverityDonutChart preAggregated={data.severityDistribution} />
           </CardContent>
         </Card>
@@ -351,11 +295,11 @@ export function AdminStatisticsDashboard({
         <Card className="col-span-1 flex flex-col">
           <CardHeader>
             <CardTitle className="text-xl">ประเภทสิวที่พบมากที่สุด</CardTitle>
-            <CardDescription>
-              ภาพรวมสิวแต่ละประเภททั้งระบบ {dateSuffix}
+            <CardDescription className="truncate">
+              สิวแต่ละชนิดทั้งระบบ {dateSuffix}
             </CardDescription>
           </CardHeader>
-          <CardContent className="min-h-[300px] flex-1">
+          <CardContent className="h-[300px]">
             <AcneTypesChart preAggregated={data.topAcneTypes} />
           </CardContent>
         </Card>

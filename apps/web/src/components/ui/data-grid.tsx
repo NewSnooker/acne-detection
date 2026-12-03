@@ -69,6 +69,9 @@ const AG_GRID_LOCALE_TH = {
   loadingOoo: "กำลังโหลด...",
 };
 
+/** ความสูงแถวตารางและหัวตาราง — เท่ากันทุกตาราง */
+export const TABLE_ROW_HEIGHT = 52;
+
 // Fix Error 239 by explicitly registering the modules globally
 ModuleRegistry.registerModules([
   AllCommunityModule,
@@ -125,8 +128,8 @@ export const DataGrid = forwardRef<AgGridReact, DataGridProps>(
 
     return (
       <div
-        className="w-full flex-1 overflow-hidden rounded-xl border shadow-sm"
-        style={{ height: "100%", minHeight: "500px" }}
+        className="bg-card min-h-0 w-full flex-1 overflow-hidden rounded-xl border"
+        style={{ minHeight: "320px" }}
       >
         <AgGridReact
           ref={ref}
@@ -143,8 +146,8 @@ export const DataGrid = forwardRef<AgGridReact, DataGridProps>(
           paginationPageSizeSelector={
             props.paginationPageSizeSelector ?? [10, 20, 50, 100]
           }
-          rowHeight={props.rowHeight ?? 72}
-          headerHeight={props.headerHeight ?? 72}
+          rowHeight={props.rowHeight ?? TABLE_ROW_HEIGHT}
+          headerHeight={props.headerHeight ?? TABLE_ROW_HEIGHT}
           localeText={AG_GRID_LOCALE_TH}
           enableCellTextSelection={props.enableCellTextSelection ?? true}
           {...props}

@@ -13,13 +13,13 @@ import {
   BrainCircuit,
 } from "lucide-react";
 
-const userNav = [
+export const userNav = [
   { href: "/analyze", label: "วิเคราะห์สิวด้วย AI", icon: ScanFace },
   { href: "/statistics", label: "ภาพรวมของฉัน", icon: Activity },
   { href: "/history", label: "ประวัติการวิเคราะห์", icon: History },
 ];
 
-const adminNav = [
+export const adminNav = [
   { href: "/admin/users", label: "จัดการผู้ใช้", icon: Users },
   { href: "/admin/models", label: "จัดการโมเดล AI", icon: BrainCircuit },
   { href: "/admin/statistics", label: "ภาพรวมระบบ", icon: Activity },
@@ -41,10 +41,10 @@ export function SidebarContent({
   const isAdmin = role === "ADMIN";
 
   return (
-    // sidebar-theme: เมนูข้างสีธีมโทนเข้ม (ค่าสีอยู่ใน globals.css)
+    // sidebar-theme: เมนูข้างสีกรมท่า (ค่าสีอยู่ใน globals.css)
     <div className="sidebar-theme flex h-full flex-col">
       {/* Logo */}
-      <div className="border-b px-6 py-5">
+      <div className="flex h-14 shrink-0 items-center border-b px-5">
         <Link
           href="/"
           onClick={onNavigate}
@@ -56,7 +56,7 @@ export function SidebarContent({
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 space-y-1 overflow-y-auto p-4">
+      <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
         {userNav.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href;
@@ -66,7 +66,7 @@ export function SidebarContent({
               href={item.href}
               onClick={onNavigate}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
                 active
                   ? "bg-accent text-accent-foreground font-semibold"
                   : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
@@ -81,8 +81,8 @@ export function SidebarContent({
 
         {isAdmin && (
           <>
-            <div className="text-muted-foreground mt-6 mb-2 px-3 text-xs font-semibold tracking-wider uppercase">
-              Admin
+            <div className="text-muted-foreground mt-4 mb-1 px-3 text-xs font-semibold">
+              ผู้ดูแลระบบ
             </div>
             {adminNav.map((item) => {
               const Icon = item.icon;
@@ -93,7 +93,7 @@ export function SidebarContent({
                   href={item.href}
                   onClick={onNavigate}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                    "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
                     active
                       ? "bg-accent text-accent-foreground font-semibold"
                       : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
@@ -113,7 +113,7 @@ export function SidebarContent({
 
 export function Sidebar({ role }: { role: string }) {
   return (
-    <aside className="hidden w-64 shrink-0 flex-col md:flex">
+    <aside className="hidden w-60 shrink-0 flex-col md:flex">
       <SidebarContent role={role} />
     </aside>
   );

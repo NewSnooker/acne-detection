@@ -49,16 +49,16 @@ export function HolisticCarePromo({ trigger }: { trigger?: React.ReactNode }) {
         <Dialog.Content
           // ไม่โฟกัสปุ่ม ✕ ทันทีที่เปิด (ดูเหมือนถูกเลือกไว้) ให้โฟกัสที่กล่องแทน
           onOpenAutoFocus={(e) => e.preventDefault()}
-          className="bg-card data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border shadow-2xl"
+          className="bg-card data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border shadow-2xl"
         >
-          <div className="from-primary/15 via-primary/5 relative bg-gradient-to-br to-transparent px-6 pt-8 pb-5">
+          <div className="bg-muted relative border-b px-6 pt-8 pb-5">
             <Dialog.Close
               className="text-muted-foreground hover:bg-background/70 hover:text-foreground focus-visible:ring-ring absolute top-3 right-3 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2"
               aria-label="ปิด"
             >
               <X className="h-5 w-5" />
             </Dialog.Close>
-            <span className="bg-primary text-primary-foreground mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl shadow-sm">
+            <span className="bg-primary text-primary-foreground mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl shadow-sm">
               <Sparkles className="h-6 w-6" aria-hidden="true" />
             </span>
             <p className="text-primary text-sm font-semibold">
@@ -78,7 +78,7 @@ export function HolisticCarePromo({ trigger }: { trigger?: React.ReactNode }) {
               return (
                 <li
                   key={tip.key}
-                  className="bg-muted/50 flex items-center gap-3 rounded-2xl p-3"
+                  className="bg-muted/50 flex items-center gap-3 rounded-xl p-3"
                 >
                   <span className="bg-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                     <Icon className="h-5 w-5" aria-hidden="true" />

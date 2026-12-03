@@ -6,51 +6,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  /* พาเลทสี 60-30-10
-     60% พื้นหลัง = เทาอมสีธีมจาง ๆ   30% โครง = เมนูข้างสีธีมโทนเข้ม (.sidebar-theme) + การ์ดขาว เส้นขอบบาง
-     10% สีธีม (--brand-*) = ปุ่มหลัก ลิงก์ โฟกัส เส้นกราฟ
-     สีรอง (--tip) = กล่องคำแนะนำ   สีระดับความรุนแรง (เขียว/เหลือง/แดง) ใช้เฉพาะผลวิเคราะห์ ไม่ปนกับสีธีม
-     ค่าเริ่มต้น = ฟ้า, ชุดอื่นอยู่ด้านล่าง ([data-palette]) รายชื่ออยู่ใน lib/theme/palettes.ts */
+  /* ธีม "กรมท่า" — สีทึบล้วน ไม่มีสีไล่เฉด (gradient) และไม่มีแสงฟุ้ง (blur glow)
+     พื้นหลัง = เทาอ่อนเป็นกลาง   โครง = เมนูข้างสีกรมท่า + แถบบนขาว + การ์ดขาวเส้นขอบบาง
+     สีหลัก (--primary) = กรมท่า ใช้กับปุ่มหลัก   --chart = ฟ้า ใช้กับเส้นกราฟ ลิงก์ ตัวเลขขั้นตอน
+     สีรอง (--tip) = กล่องคำแนะนำ   สีระดับความรุนแรง (เขียว/เหลือง/แดง) ใช้เฉพาะผลวิเคราะห์ ไม่ปนกับสีหลัก */
   :root {
-    --brand-h: 211;
-    --brand-s: 72%;
-    --brand-l: 44%;
-    --brand-l-dark: 56%;
-
-    --background: var(--brand-h) 18% 95.5%;
-    --foreground: var(--brand-h) 30% 12%;
+    --background: 214 24% 96%;
+    --foreground: 215 49% 11%;
     --card: 0 0% 100%;
-    --card-foreground: var(--brand-h) 30% 12%;
+    --card-foreground: 215 49% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: var(--brand-h) 30% 12%;
-    --primary: var(--brand-h) var(--brand-s) var(--brand-l);
+    --popover-foreground: 215 49% 11%;
+    --primary: 215 59% 16%;
     --primary-foreground: 0 0% 100%;
-    --secondary: var(--brand-h) 16% 93%;
-    --secondary-foreground: var(--brand-h) 30% 16%;
-    --muted: var(--brand-h) 16% 95%;
-    --muted-foreground: var(--brand-h) 10% 40%;
-    /* hover ของเมนู/ปุ่มรอง: สีธีมจาง ๆ พื้นที่เล็ก */
-    --accent: var(--brand-h) 60% 95%;
-    --accent-foreground: var(--brand-h) var(--brand-s) 28%;
-    --destructive: 0 72% 51%;
+    --secondary: 214 24% 94%;
+    --secondary-foreground: 215 49% 14%;
+    --muted: 214 24% 95.5%;
+    --muted-foreground: 214 13% 38%;
+    --accent: 214 50% 94%;
+    --accent-foreground: 215 59% 20%;
+    --destructive: 4 74% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: var(--brand-h) 16% 88%;
-    --input: var(--brand-h) 16% 84%;
-    --ring: var(--brand-h) var(--brand-s) var(--brand-l);
-    --radius: 0.75rem;
+    --border: 214 22% 89%;
+    --input: 214 22% 83%;
+    --ring: 215 72% 44%;
+    --chart: 215 72% 44%;
+    --radius: 0.5rem;
 
     /* สีรอง: กล่องคำแนะนำ (ทราย) */
-    --tip: 40 55% 94%;
-    --tip-foreground: 32 40% 26%;
-    --tip-icon: 36 85% 45%;
+    --tip: 40 70% 96%;
+    --tip-foreground: 38 64% 22%;
+    --tip-icon: 36 85% 42%;
 
-    /* เมนูข้าง (.sidebar-theme) */
-    --sidebar: var(--brand-h) 38% 15%;
-    --sidebar-foreground: var(--brand-h) 25% 96%;
-    --sidebar-muted: var(--brand-h) 15% 74%;
-    --sidebar-active: var(--brand-h) 35% 25%;
-    --sidebar-border: var(--brand-h) 30% 21%;
-    --sidebar-accent: var(--brand-h) 70% 74%;
+    /* เมนูข้างสีกรมท่า (.sidebar-theme) */
+    --sidebar: 215 59% 16%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-muted: 214 33% 83%;
+    --sidebar-active: 215 55% 25%;
+    --sidebar-border: 215 50% 23%;
+    --sidebar-accent: 214 80% 75%;
 
     /* Acne severity colors */
     --mild: 142 76% 36%;
@@ -67,58 +61,34 @@
   }
 
   .dark {
-    --background: var(--brand-h) 16% 9.5%;
-    --foreground: var(--brand-h) 14% 95%;
-    --card: var(--brand-h) 14% 13%;
-    --card-foreground: var(--brand-h) 14% 95%;
-    --popover: var(--brand-h) 14% 14.5%;
-    --popover-foreground: var(--brand-h) 14% 95%;
-    --primary: var(--brand-h) var(--brand-s) var(--brand-l-dark);
-    --primary-foreground: 0 0% 100%;
-    --secondary: var(--brand-h) 12% 18%;
-    --secondary-foreground: var(--brand-h) 14% 95%;
-    --muted: var(--brand-h) 12% 17.5%;
-    --muted-foreground: var(--brand-h) 9% 66%;
-    --accent: var(--brand-h) 30% 20%;
-    --accent-foreground: var(--brand-h) 70% 82%;
+    --background: 216 32% 7%;
+    --foreground: 210 20% 95%;
+    --card: 216 28% 10.5%;
+    --card-foreground: 210 20% 95%;
+    --popover: 216 28% 12%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 213 75% 64%;
+    --primary-foreground: 216 40% 8%;
+    --secondary: 216 22% 16%;
+    --secondary-foreground: 210 20% 95%;
+    --muted: 216 22% 14%;
+    --muted-foreground: 213 12% 66%;
+    --accent: 215 40% 18%;
+    --accent-foreground: 214 80% 84%;
     --destructive: 0 62.8% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: var(--brand-h) 11% 21%;
-    --input: var(--brand-h) 11% 24%;
-    --ring: var(--brand-h) var(--brand-s) var(--brand-l-dark);
+    --border: 216 20% 18%;
+    --input: 216 20% 24%;
+    --ring: 213 75% 64%;
+    --chart: 213 75% 64%;
 
-    --tip: 36 25% 16%;
+    --tip: 36 25% 15%;
     --tip-foreground: 38 45% 84%;
     --tip-icon: 38 85% 55%;
 
-    --sidebar: var(--brand-h) 35% 6.5%;
-    --sidebar-active: var(--brand-h) 30% 16%;
-    --sidebar-border: var(--brand-h) 25% 13%;
-  }
-
-  [data-palette="rose"] {
-    --brand-h: 346;
-    --brand-s: 58%;
-    --brand-l: 50%;
-    --brand-l-dark: 58%;
-  }
-  [data-palette="mint"] {
-    --brand-h: 172;
-    --brand-s: 62%;
-    --brand-l: 31%;
-    --brand-l-dark: 40%;
-  }
-  [data-palette="lavender"] {
-    --brand-h: 258;
-    --brand-s: 46%;
-    --brand-l: 54%;
-    --brand-l-dark: 60%;
-  }
-  [data-palette="peach"] {
-    --brand-h: 20;
-    --brand-s: 72%;
-    --brand-l: 44%;
-    --brand-l-dark: 52%;
+    --sidebar: 216 40% 5%;
+    --sidebar-active: 215 40% 16%;
+    --sidebar-border: 216 30% 12%;
   }
 }
 
@@ -142,13 +112,14 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+  --color-chart: hsl(var(--chart));
   --color-tip: hsl(var(--tip));
   --color-tip-foreground: hsl(var(--tip-foreground));
   --color-tip-icon: hsl(var(--tip-icon));
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
-  --font-sans: var(--font-inter), var(--font-thai), system-ui, sans-serif;
+  --font-sans: var(--font-thai), system-ui, sans-serif;
 }
 
 @layer base {
@@ -160,7 +131,7 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-inter), var(--font-thai), system-ui, sans-serif;
+    font-family: var(--font-thai), system-ui, sans-serif;
   }
 
   h1,
@@ -188,7 +159,7 @@
   }
 }
 
-/* เมนูข้างสีธีมโทนเข้ม: เปลี่ยนตัวแปรสีเฉพาะในเมนู ให้ text-muted-foreground, bg-accent, text-primary ฯลฯ ข้างในใช้สีชุดนี้ */
+/* เมนูข้างสีกรมท่า: เปลี่ยนตัวแปรสีเฉพาะในเมนู ให้ text-muted-foreground, bg-accent, text-primary ฯลฯ ข้างในใช้สีชุดนี้ */
 @layer components {
   .sidebar-theme {
     --foreground: var(--sidebar-foreground);
@@ -197,6 +168,8 @@
     --accent-foreground: 0 0% 100%;
     --primary: var(--sidebar-accent);
     --border: var(--sidebar-border);
+    --muted: var(--sidebar-active);
+    --chart: var(--sidebar-accent);
     /* utility ของ Tailwind อ่าน --color-* ซึ่งคำนวณไว้แล้วที่ :root ต้องตั้งใหม่ในนี้ด้วย */
     --color-foreground: hsl(var(--foreground));
     --color-muted-foreground: hsl(var(--muted-foreground));
@@ -204,6 +177,8 @@
     --color-accent-foreground: hsl(var(--accent-foreground));
     --color-primary: hsl(var(--primary));
     --color-border: hsl(var(--border));
+    --color-muted: hsl(var(--muted));
+    --color-chart: hsl(var(--chart));
     background-color: hsl(var(--sidebar));
     color: hsl(var(--sidebar-foreground));
   }

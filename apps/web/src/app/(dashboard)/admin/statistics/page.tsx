@@ -29,9 +29,5 @@ export default async function AdminStatisticsPage(props: {
     isAll,
   );
 
-  return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <AdminStatisticsDashboard data={statisticsData} />
-    </div>
-  );
+  return <AdminStatisticsDashboard data={statisticsData} />;
 }
