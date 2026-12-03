@@ -193,7 +193,7 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
       </PageHeader>
 
       {/* การ์ดสรุป */}
-      <div className="grid shrink-0 grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid shrink-0 grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4">
         <StatCard
           icon={ScanFace}
           label="การสแกนทั้งหมด"

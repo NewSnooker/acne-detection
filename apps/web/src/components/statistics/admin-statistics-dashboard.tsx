@@ -89,7 +89,7 @@ export function AdminStatisticsDashboard({
       </PageHeader>
 
       {/* Row 1: การ์ดตัวเลข */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 sm:gap-4 md:grid-cols-3">
         <StatCard
           icon={Users}
           label="ผู้ใช้ใหม่"
