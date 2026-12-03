@@ -185,6 +185,7 @@ export function StatisticsDashboard({ data }: StatisticsDashboardProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <PageHeader
+        icon={Activity}
         title="ภาพรวมของฉัน (My Overview)"
         description="แสดงภาพรวมผลการวิเคราะห์สิว สถิติการใช้งาน และข้อมูลสรุปของคุณ"
       >

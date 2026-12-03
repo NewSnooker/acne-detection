@@ -234,7 +234,7 @@ export function AnalysisResultPanel({
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-foreground/70 text-xs font-medium">
                     ระดับความรุนแรง
                   </p>
                   <p
@@ -253,7 +253,9 @@ export function AnalysisResultPanel({
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-muted-foreground text-xs">พบทั้งหมด</p>
+                  <p className="text-foreground/70 text-xs font-medium">
+                    พบทั้งหมด
+                  </p>
                   <p className="text-2xl font-bold tabular-nums">
                     {result.total}{" "}
                     <span className="text-muted-foreground text-sm font-medium">
@@ -263,30 +265,28 @@ export function AnalysisResultPanel({
                 </div>
               </div>
               {result.total > 0 && explanation && (
-                <p className="text-sm leading-relaxed">{explanation.reason}</p>
+                <p className="text-foreground text-sm leading-relaxed">
+                  {explanation.reason}
+                </p>
+              )}
+
+              {/* คำแนะนำการดูแลผิว อยู่ในกล่องเดียวกับระดับความรุนแรง */}
+              {result.total > 0 && (
+                <div className="border-foreground/10 mt-2 border-t pt-3">
+                  <h3 className="text-foreground mb-1.5 flex items-center gap-2 font-semibold">
+                    <Lightbulb
+                      className="text-tip-icon h-4 w-4"
+                      aria-hidden="true"
+                    />
+                    คำแนะนำการดูแลผิว
+                  </h3>
+                  <p className="text-foreground text-sm leading-relaxed">
+                    {ACNE_CARE_ADVICE[result.severity] ||
+                      "แนะนำให้ปรึกษาแพทย์ผู้เชี่ยวชาญด้านผิวหนัง"}
+                  </p>
+                </div>
               )}
             </motion.div>
-
-            {result.total > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="bg-tip text-tip-foreground rounded-xl p-4"
-              >
-                <h3 className="mb-2 flex items-center gap-2 font-semibold">
-                  <Lightbulb
-                    className="text-tip-icon h-4 w-4"
-                    aria-hidden="true"
-                  />
-                  คำแนะนำการดูแลผิว
-                </h3>
-                <p className="text-sm leading-relaxed">
-                  {ACNE_CARE_ADVICE[result.severity] ||
-                    "แนะนำให้ปรึกษาแพทย์ผู้เชี่ยวชาญด้านผิวหนัง"}
-                </p>
-              </motion.div>
-            )}
 
             {result.total === 0 && (
               <div className="bg-muted/60 space-y-1 rounded-xl p-4">

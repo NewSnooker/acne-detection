@@ -6,6 +6,7 @@ import {
   Lightbulb,
   ScanSearch,
   Upload,
+  ScanFace,
 } from "lucide-react";
 import { requireUserPage } from "@/lib/auth/guards";
 import { ImageAnalyzer } from "@/components/analyze/image-analyzer";
@@ -36,6 +37,7 @@ export default async function AnalyzePage() {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
+        icon={ScanFace}
         title="วิเคราะห์สิวด้วย AI"
         description="อัปโหลดภาพถ่ายใบหน้า ระบบจะตรวจหาสิว 6 ชนิด บอกระดับความรุนแรง พร้อมคำแนะนำการดูแลผิว"
       />

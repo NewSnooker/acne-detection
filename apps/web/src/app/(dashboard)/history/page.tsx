@@ -1,3 +1,4 @@
+import { History } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { requireUserPage } from "@/lib/auth/guards";
 import { getHistory } from "@/server/history";
@@ -40,6 +41,7 @@ export default async function HistoryPage({
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <PageHeader
+        icon={History}
         title="ประวัติการวิเคราะห์ (Analysis History)"
         description="ดูประวัติการวิเคราะห์สิวที่ผ่านมา พร้อมรายละเอียดและผลลัพธ์ของแต่ละครั้ง"
       />

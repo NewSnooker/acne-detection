@@ -121,6 +121,35 @@ export function AcneTypesChart({
       pie: {
         donut: {
           size: "68%",
+          // ตรงกลางวงแหวน: แสดงยอดรวม และเปลี่ยนเป็นชนิดที่ชี้อยู่ตอน hover (เหมือนกราฟอื่น)
+          labels: {
+            show: true,
+            name: {
+              show: true,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: isDark ? "#9ca3af" : "#6b7280",
+            },
+            value: {
+              show: true,
+              fontSize: "24px",
+              fontWeight: "bold",
+              color: isDark ? "#f3f4f6" : "#111827",
+              formatter: (val) => `${val} จุด`,
+            },
+            total: {
+              show: true,
+              showAlways: false,
+              label: "ทั้งหมด",
+              fontSize: "14px",
+              color: isDark ? "#9ca3af" : "#6b7280",
+              formatter: (w) =>
+                `${w.globals.seriesTotals.reduce(
+                  (a: number, b: number) => a + b,
+                  0,
+                )} จุด`,
+            },
+          },
         },
       },
     },
