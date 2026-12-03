@@ -298,9 +298,9 @@ export function AnalysisResultPanel({
                     type="button"
                     onClick={() => setShowFullAdvice((v) => !v)}
                     aria-expanded={showFullAdvice}
-                    className="text-primary mt-0.5 cursor-pointer text-xs font-semibold hover:underline"
+                    className="text-primary mt-0.5 cursor-pointer text-xs font-semibold underline underline-offset-2 hover:opacity-80"
                   >
-                    {showFullAdvice ? "ย่อ" : "อ่านต่อ"}
+                    {showFullAdvice ? "ย่อ" : "…อ่านเพิ่มเติม"}
                   </button>
                 </div>
               )}
