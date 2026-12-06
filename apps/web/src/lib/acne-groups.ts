@@ -22,6 +22,21 @@ export function groupOfType(type: string): AcneGroupId | null {
   return GROUP_OF[type] ?? null;
 }
 
+/** กรอบที่ผู้ใช้ชี้อยู่: ชี้ชนิด (แถบสีกรอบ/กรอบในรูป) หรือชี้กลุ่ม (ตารางแยกตามกลุ่ม) */
+export type BoxFilter =
+  { kind: "type"; type: string } | { kind: "group"; group: AcneGroupId };
+
+/** ชนิดสิวนี้อยู่ในสิ่งที่ผู้ใช้ชี้หรือไม่ (null = ไม่ได้ชี้อะไร ถือว่าตรงทั้งหมด) */
+export function matchesBoxFilter(
+  filter: BoxFilter | null,
+  type: string,
+): boolean {
+  if (filter === null) return true;
+  return filter.kind === "type"
+    ? filter.type === type
+    : groupOfType(type) === filter.group;
+}
+
 const RANK: Record<SeverityLevel, number> = { MILD: 0, MODERATE: 1, SEVERE: 2 };
 const GROUP_RANK: Record<AcneGroupId, number> = { deep: 2, shallow: 1, non: 0 };
 

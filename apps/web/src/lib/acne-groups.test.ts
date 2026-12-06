@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { calculateSeverity } from "@/server/analyze";
-import { explainSeverity, groupOfType } from "./acne-groups";
+import { explainSeverity, groupOfType, matchesBoxFilter } from "./acne-groups";
 
 describe("explainSeverity", () => {
   it("ระดับตรงกับ calculateSeverity ทุกกรณี", () => {
@@ -54,5 +54,22 @@ describe("groupOfType", () => {
     expect(groupOfType("pustule")).toBe("shallow");
     expect(groupOfType("whitehead")).toBe("non");
     expect(groupOfType("unknown")).toBeNull();
+  });
+});
+
+describe("matchesBoxFilter", () => {
+  it("ไม่ได้ชี้อะไร = ตรงทุกชนิด", () => {
+    expect(matchesBoxFilter(null, "cyst")).toBe(true);
+  });
+  it("ชี้ชนิด = ตรงเฉพาะชนิดนั้น", () => {
+    const f = { kind: "type", type: "papule" } as const;
+    expect(matchesBoxFilter(f, "papule")).toBe(true);
+    expect(matchesBoxFilter(f, "pustule")).toBe(false);
+  });
+  it("ชี้กลุ่ม = ตรงทุกชนิดในกลุ่ม", () => {
+    const f = { kind: "group", group: "shallow" } as const;
+    expect(matchesBoxFilter(f, "papule")).toBe(true);
+    expect(matchesBoxFilter(f, "pustule")).toBe(true);
+    expect(matchesBoxFilter(f, "cyst")).toBe(false);
   });
 });

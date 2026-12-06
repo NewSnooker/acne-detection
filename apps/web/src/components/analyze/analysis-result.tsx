@@ -18,7 +18,12 @@ import {
 } from "@/types/analyze";
 import { cn } from "@/lib/utils";
 import { MedicalDisclaimer } from "./medical-disclaimer";
-import { AcneGroupId, explainSeverity, SeverityLevel } from "@/lib/acne-groups";
+import {
+  BoxFilter,
+  explainSeverity,
+  matchesBoxFilter,
+  SeverityLevel,
+} from "@/lib/acne-groups";
 
 interface AnalysisResultPanelProps {
   previewUrl: string | null;
@@ -33,9 +38,9 @@ interface AnalysisResultPanelProps {
   /** true = ไม่แสดงข้อควรทราบในแผงนี้ (หน้าที่วางไว้ใต้รูปแทน) */
   hideDisclaimer?: boolean;
   isModelAvailable?: boolean;
-  /** กลุ่มที่ผู้ใช้ชี้อยู่ (ใช้ร่วมกับ ImagePreview) */
-  hoveredGroup?: AcneGroupId | null;
-  onHoverGroup?: (group: AcneGroupId | null) => void;
+  /** ชนิดหรือกลุ่มที่ผู้ใช้ชี้อยู่ (ใช้ร่วมกับ ImagePreview) */
+  boxFilter?: BoxFilter | null;
+  onBoxFilter?: (filter: BoxFilter | null) => void;
 }
 
 // กลุ่มที่มีผลต่อการประเมิน: พื้นสีอ่อน + จุดสีตามระดับ (ไม่ใช้เส้นขอบ ให้การ์ดระดับเด่นที่สุด)
@@ -104,8 +109,8 @@ export function AnalysisResultPanel({
   readOnly = false,
   hideDisclaimer = false,
   isModelAvailable = true,
-  hoveredGroup = null,
-  onHoverGroup,
+  boxFilter = null,
+  onBoxFilter,
 }: AnalysisResultPanelProps) {
   const [showCriteria, setShowCriteria] = useState(false);
   const [showFullAdvice, setShowFullAdvice] = useState(false);
@@ -282,11 +287,6 @@ export function AnalysisResultPanel({
                     </span>
                   </p>
                 </div>
-                {result.total > 0 && explanation && (
-                  <p className="text-muted-foreground mt-1 text-sm">
-                    {explanation.reason}
-                  </p>
-                )}
                 {/* คำแนะนำการดูแลผิว อยู่ในกล่องเดียวกัน สีเดียวกัน ย่อ 3 บรรทัด */}
                 {result.total > 0 && (
                   <div className="border-foreground/10 mt-3 border-t pt-2.5">
@@ -381,23 +381,30 @@ export function AnalysisResultPanel({
                     </li>
                     {explanation.groups.map((g) => {
                       const found = g.types.filter((t) => t.count > 0);
+                      // ชี้ที่แถวกลุ่ม หรือชี้ชนิดที่อยู่ในกลุ่มนี้ (จากรูป/แถบสีกรอบ)
+                      const hasHovered =
+                        boxFilter !== null &&
+                        g.types.some((t) =>
+                          matchesBoxFilter(boxFilter, t.type),
+                        );
                       return (
                         <motion.li
                           key={g.id}
                           variants={listItemVariants}
-                          onPointerEnter={() => onHoverGroup?.(g.id)}
-                          onPointerLeave={() => onHoverGroup?.(null)}
+                          onPointerEnter={() =>
+                            onBoxFilter?.({ kind: "group", group: g.id })
+                          }
+                          onPointerLeave={() => onBoxFilter?.(null)}
                           className={cn(
-                            "flex items-center gap-3 px-3 py-2 transition-[opacity,background-color]",
+                            "flex items-center gap-3 px-3 py-2 transition-colors [&>*]:transition-opacity",
                             g.decisive && DECISIVE_STYLE[g.level],
                             !g.decisive &&
                               (g.count === 0 ? "bg-muted/35" : "bg-card"),
-                            hoveredGroup === g.id &&
-                              !g.decisive &&
-                              "bg-muted/60",
-                            hoveredGroup !== null &&
-                              hoveredGroup !== g.id &&
-                              "opacity-45",
+                            hasHovered && !g.decisive && "bg-muted/60",
+                            // จางที่เนื้อหาในแถว — opacity ของ li ถูก framer-motion ทับด้วย inline style
+                            boxFilter !== null &&
+                              !hasHovered &&
+                              "[&>*]:opacity-45",
                             g.count === 0 && "text-muted-foreground",
                           )}
                         >
