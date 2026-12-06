@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { BoxFilter } from "@/lib/acne-groups";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -33,7 +34,7 @@ export function HistoryModal({
   onNext,
   onPrev,
 }: HistoryModalProps) {
-  const [hoveredType, setHoveredType] = useState<string | null>(null);
+  const [boxFilter, setBoxFilter] = useState<BoxFilter | null>(null);
   if (!selectedItem) return null;
 
   return (
@@ -225,8 +226,8 @@ export function HistoryModal({
                     result={selectedItem as AnalysisResult}
                     loading={false}
                     readOnly={true}
-                    hoveredType={hoveredType}
-                    onHoverType={setHoveredType}
+                    boxFilter={boxFilter}
+                    onBoxFilter={setBoxFilter}
                     showConfidence={isAdminView} // แอดมินเห็น % บนกรอบเสมอ
                   />
                 );
@@ -251,8 +252,8 @@ export function HistoryModal({
                     onUploadNew={() => {}}
                     readOnly={true} // ซ่อนปุ่มอัปโหลดรูปใหม่
                     hideDisclaimer // อยู่ใต้รูปแทน
-                    hoveredType={hoveredType}
-                    onHoverType={setHoveredType}
+                    boxFilter={boxFilter}
+                    onBoxFilter={setBoxFilter}
                   />
                 );
               })()}

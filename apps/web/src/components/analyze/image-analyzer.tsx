@@ -1,5 +1,6 @@
 "use client";
 
+import type { BoxFilter } from "@/lib/acne-groups";
 import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { AnalyzeService } from "@/lib/api-client/analyze-api";
@@ -40,7 +41,7 @@ export function ImageAnalyzer({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [hoveredType, setHoveredType] = useState<string | null>(null);
+  const [boxFilter, setBoxFilter] = useState<BoxFilter | null>(null);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [loadingText, setLoadingText] = useState<string>("กำลังเตรียมการ...");
   const [progress, setProgress] = useState<number>(0);
@@ -185,8 +186,8 @@ export function ImageAnalyzer({
                 result={result}
                 loading={loading}
                 onChangeImage={handleReset}
-                hoveredType={hoveredType}
-                onHoverType={setHoveredType}
+                boxFilter={boxFilter}
+                onBoxFilter={setBoxFilter}
               />
             </motion.div>
           )}
@@ -211,8 +212,8 @@ export function ImageAnalyzer({
           onUploadNew={triggerUpload}
           isModelAvailable={isModelAvailable}
           hideDisclaimer
-          hoveredType={hoveredType}
-          onHoverType={setHoveredType}
+          boxFilter={boxFilter}
+          onBoxFilter={setBoxFilter}
         />
       </motion.div>
     </motion.div>
