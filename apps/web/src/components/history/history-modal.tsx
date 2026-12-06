@@ -13,7 +13,6 @@ import { ImagePreview } from "@/components/analyze/image-preview";
 import { AnalysisResultPanel } from "@/components/analyze/analysis-result";
 import { MedicalDisclaimer } from "@/components/analyze/medical-disclaimer";
 import { HistoryItem } from "./history-gallery";
-import type { AcneGroupId } from "@/lib/acne-groups";
 
 interface HistoryModalProps {
   selectedItem: HistoryItem | null;
@@ -34,7 +33,7 @@ export function HistoryModal({
   onNext,
   onPrev,
 }: HistoryModalProps) {
-  const [hoveredGroup, setHoveredGroup] = useState<AcneGroupId | null>(null);
+  const [hoveredType, setHoveredType] = useState<string | null>(null);
   if (!selectedItem) return null;
 
   return (
@@ -226,8 +225,8 @@ export function HistoryModal({
                     result={selectedItem as AnalysisResult}
                     loading={false}
                     readOnly={true}
-                    hoveredGroup={hoveredGroup}
-                    onHoverGroup={setHoveredGroup}
+                    hoveredType={hoveredType}
+                    onHoverType={setHoveredType}
                     showConfidence={isAdminView} // แอดมินเห็น % บนกรอบเสมอ
                   />
                 );
@@ -252,8 +251,8 @@ export function HistoryModal({
                     onUploadNew={() => {}}
                     readOnly={true} // ซ่อนปุ่มอัปโหลดรูปใหม่
                     hideDisclaimer // อยู่ใต้รูปแทน
-                    hoveredGroup={hoveredGroup}
-                    onHoverGroup={setHoveredGroup}
+                    hoveredType={hoveredType}
+                    onHoverType={setHoveredType}
                   />
                 );
               })()}

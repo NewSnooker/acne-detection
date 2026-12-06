@@ -8,7 +8,6 @@ import { ImagePreview } from "./image-preview";
 import { AnalysisResultPanel } from "./analysis-result";
 import { MedicalDisclaimer } from "./medical-disclaimer";
 import { AnalysisResult } from "@/types/analyze";
-import type { AcneGroupId } from "@/lib/acne-groups";
 import { IMAGE_ACCEPT, validateImageFile } from "@/lib/validation/image-file";
 
 const containerVariants: Variants = {
@@ -41,7 +40,7 @@ export function ImageAnalyzer({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [hoveredGroup, setHoveredGroup] = useState<AcneGroupId | null>(null);
+  const [hoveredType, setHoveredType] = useState<string | null>(null);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [loadingText, setLoadingText] = useState<string>("กำลังเตรียมการ...");
   const [progress, setProgress] = useState<number>(0);
@@ -186,8 +185,8 @@ export function ImageAnalyzer({
                 result={result}
                 loading={loading}
                 onChangeImage={handleReset}
-                hoveredGroup={hoveredGroup}
-                onHoverGroup={setHoveredGroup}
+                hoveredType={hoveredType}
+                onHoverType={setHoveredType}
               />
             </motion.div>
           )}
@@ -212,8 +211,8 @@ export function ImageAnalyzer({
           onUploadNew={triggerUpload}
           isModelAvailable={isModelAvailable}
           hideDisclaimer
-          hoveredGroup={hoveredGroup}
-          onHoverGroup={setHoveredGroup}
+          hoveredType={hoveredType}
+          onHoverType={setHoveredType}
         />
       </motion.div>
     </motion.div>
