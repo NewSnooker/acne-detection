@@ -384,12 +384,15 @@ export function AnalysisResultPanel({
                           key={g.id}
                           variants={listItemVariants}
                           className={cn(
-                            "flex items-center gap-3 px-3 py-2 transition-[opacity,background-color]",
+                            "flex items-center gap-3 px-3 py-2 transition-colors [&>*]:transition-opacity",
                             g.decisive && DECISIVE_STYLE[g.level],
                             !g.decisive &&
                               (g.count === 0 ? "bg-muted/35" : "bg-card"),
                             hasHovered && !g.decisive && "bg-muted/60",
-                            hoveredType !== null && !hasHovered && "opacity-45",
+                            // จางที่เนื้อหาในแถว — opacity ของ li ถูก framer-motion ทับด้วย inline style
+                            hoveredType !== null &&
+                              !hasHovered &&
+                              "[&>*]:opacity-45",
                             g.count === 0 && "text-muted-foreground",
                           )}
                         >
