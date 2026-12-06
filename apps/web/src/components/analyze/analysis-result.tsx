@@ -282,11 +282,6 @@ export function AnalysisResultPanel({
                     </span>
                   </p>
                 </div>
-                {result.total > 0 && explanation && (
-                  <p className="text-muted-foreground mt-1 text-sm">
-                    {explanation.reason}
-                  </p>
-                )}
                 {/* คำแนะนำการดูแลผิว อยู่ในกล่องเดียวกัน สีเดียวกัน ย่อ 3 บรรทัด */}
                 {result.total > 0 && (
                   <div className="border-foreground/10 mt-3 border-t pt-2.5">
