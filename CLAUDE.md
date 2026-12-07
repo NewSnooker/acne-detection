@@ -71,6 +71,7 @@ acne-ai-v1/
 | `dev-docs/data-model.md` | แก้ Prisma schema หรือ query |
 | `dev-docs/ai-service.md` | แก้ FastAPI / YOLO inference |
 | `dev-docs/scope-traceability.md` | เช็คว่าโค้ดตรงกับขอบเขตในเล่ม (บทที่ 1) หรือยัง |
+| `dev-docs/references.md` | ที่มา/อ้างอิงของเกณฑ์ severity และคำแนะนำดูแลผิว — ก่อนแก้ `calculateSeverity()` หรือ `ACNE_CARE_ADVICE` |
 | `dev-docs/refactor-plan.md` | **ก่อนรีแฟกเตอร์** — รายการปัญหาและลำดับที่ควรแก้ |
 | `dev-docs/performance/web.md` | ดูผลวัดความเร็วการวิเคราะห์ (Docker / รันในเครื่อง / Render) ก่อนแก้เรื่องความเร็ว |
 | `dev-docs/performance/tta.md` | ผลวัด Test-Time Augmentation (ปกติ vs TTA) + วิธีทำงาน + ข้อความสำหรับเล่ม — ก่อนแก้เรื่อง TTA |
