@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Brain, FileImage, ImageUp, Moon, Salad } from "lucide-react";
+import { FileImage, ImageUp, Lightbulb, ScanSearch } from "lucide-react";
 import { ACNE_SAMPLES } from "@/components/knowledge/acne-samples";
 import { calculateSeverity } from "@/server/analyze";
 import { ACNE_COLORS, ACNE_LABELS, SEVERITY_LABELS } from "@/types/analyze";
@@ -17,43 +17,6 @@ function Frame({ children }: { children: React.ReactNode }) {
       <div className="bg-primary/5 absolute -bottom-12 -left-8 h-28 w-28 rounded-full" />
       {children}
     </div>
-  );
-}
-
-const GUIDE_TIPS = [
-  { icon: Moon, label: "นอนพอ" },
-  { icon: Brain, label: "ลดเครียด" },
-  { icon: Salad, label: "อาหาร" },
-];
-
-export function GuideVisual() {
-  return (
-    <Frame>
-      <div className="bg-card relative w-56 rounded-lg border p-3 shadow-sm">
-        <div className="flex items-center gap-2">
-          <span className="bg-primary h-2 w-2 rounded-full" />
-          <span className="text-xs font-semibold">ก่อนเริ่มวิเคราะห์</span>
-        </div>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {GUIDE_TIPS.map((tip) => (
-            <div
-              key={tip.label}
-              className="bg-primary/5 flex flex-col items-center gap-1 rounded-md py-2"
-            >
-              <tip.icon className="text-primary h-5 w-5" />
-              <span className="text-[11px]">{tip.label}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 space-y-1.5">
-          <div className="bg-muted h-1.5 w-full rounded-full" />
-          <div className="bg-muted h-1.5 w-4/5 rounded-full" />
-        </div>
-        <div className="bg-primary text-primary-foreground mt-3 rounded-md py-1.5 text-center text-[11px] font-semibold">
-          เข้าใจแล้ว
-        </div>
-      </div>
-    </Frame>
   );
 }
 
@@ -81,6 +44,10 @@ export function UploadVisual() {
           </div>
         </div>
       </div>
+      <span className="bg-card absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-medium shadow-sm">
+        <Lightbulb className="text-tip-icon h-3 w-3" />
+        คำแนะนำก่อนเริ่ม
+      </span>
     </Frame>
   );
 }
@@ -95,6 +62,36 @@ const HERO_SEVERITY = SEVERITY_LABELS[calculateSeverity(HERO_COUNTS)];
 const TOP_COUNTS = Object.entries(HERO_COUNTS)
   .sort((a, b) => b[1] - a[1])
   .slice(0, 3);
+
+export function AnalyzeVisual() {
+  return (
+    <Frame>
+      <div className="bg-card relative w-56 rounded-lg border p-3 shadow-sm">
+        <div className="relative h-20 overflow-hidden rounded-md">
+          <Image
+            src={HERO.src}
+            alt=""
+            fill
+            sizes="224px"
+            className="object-cover"
+          />
+          <div className="bg-primary/10 absolute inset-x-0 top-0 h-1/2 border-b-2 border-chart" />
+        </div>
+        <div className="mt-2 flex items-center gap-2 text-[10px]">
+          <span className="text-muted-foreground">กำลังตรวจหาสิว...</span>
+          <span className="text-muted-foreground ml-auto">50%</span>
+        </div>
+        <div className="bg-muted mt-1 h-1.5 rounded-full">
+          <div className="bg-primary h-1.5 w-1/2 rounded-full" />
+        </div>
+        <div className="bg-primary text-primary-foreground mt-2 flex items-center justify-center gap-1 rounded-md py-1.5 text-[11px] font-semibold">
+          <ScanSearch className="h-3.5 w-3.5" />
+          วิเคราะห์ด้วย AI
+        </div>
+      </div>
+    </Frame>
+  );
+}
 
 export function ResultVisual() {
   return (

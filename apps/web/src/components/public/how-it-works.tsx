@@ -1,20 +1,24 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ClipboardList, ScanSearch, Upload } from "lucide-react";
 import { SectionHeading } from "./public-page";
 import { ThaiText } from "@/components/ui/thai-text";
-import { GuideVisual, ResultVisual, UploadVisual } from "./step-visuals";
+import { AnalyzeVisual, ResultVisual, UploadVisual } from "./step-visuals";
 
+// ชื่อขั้นตอนและไอคอนตรงกับแถบขั้นตอนในหน้าวิเคราะห์ (analyze/page.tsx)
 const STEPS = [
   {
-    visual: GuideVisual,
-    title: "อ่านคำแนะนำก่อนเริ่ม",
-    desc: "รู้วิธีดูแลผิวองค์รวมเบื้องต้น ทั้งการนอน ความเครียด และอาหาร ก่อนเข้าสู่การวิเคราะห์",
-  },
-  {
+    icon: Upload,
     visual: UploadVisual,
     title: "อัปโหลดรูปใบหน้า",
-    desc: "ถ่ายในที่แสงสว่างพอ เห็นผิวชัด ไฟล์ JPEG หรือ PNG ขนาดไม่เกิน 10 MB",
+    desc: "ถ่ายในที่แสงสว่าง เห็นผิวชัด ไฟล์ JPEG หรือ PNG ไม่เกิน 10 MB พร้อมคำแนะนำดูแลผิวก่อนเริ่ม",
   },
   {
+    icon: ScanSearch,
+    visual: AnalyzeVisual,
+    title: "กดวิเคราะห์ด้วย AI",
+    desc: "AI ตรวจหาและแยกชนิดสิวทั้ง 6 แบบบนรูป ใช้เวลาไม่กี่วินาที",
+  },
+  {
+    icon: ClipboardList,
     visual: ResultVisual,
     title: "ดูผลและคำแนะนำ",
     desc: "เห็นกรอบสีแยกชนิดสิวบนรูป ระดับความรุนแรง คำแนะนำ และย้อนดูประวัติกับสถิติของตัวเองได้",
@@ -61,6 +65,10 @@ export function HowItWorks() {
                   <span className="bg-primary text-primary-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
                     {i + 1}
                   </span>
+                  <step.icon
+                    className="text-muted-foreground h-5 w-5 shrink-0"
+                    aria-hidden="true"
+                  />
                   <h3 className="text-xl">{step.title}</h3>
                 </div>
                 <p className="text-muted-foreground">
