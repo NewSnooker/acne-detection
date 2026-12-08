@@ -10,6 +10,7 @@ export function SampleImage({
   alt,
   showLabels = false,
   priority = false,
+  sizes = "(min-width: 1024px) 40vw, 100vw",
   className,
 }: {
   src: string;
@@ -17,6 +18,7 @@ export function SampleImage({
   alt: string;
   showLabels?: boolean;
   priority?: boolean;
+  sizes?: string;
   className?: string;
 }) {
   return (
@@ -31,7 +33,7 @@ export function SampleImage({
         alt={alt}
         fill
         priority={priority}
-        sizes="(min-width: 1024px) 40vw, 100vw"
+        sizes={sizes}
         className="object-cover"
       />
       {boxes.map((b, i) => (
