@@ -1,9 +1,11 @@
+import Image from "next/image";
 import {
   FileImage,
   ImageUp,
   MousePointer2,
   ScanSearch,
 } from "lucide-react";
+import { ACNE_SAMPLES } from "@/components/knowledge/acne-samples";
 import { calculateSeverity } from "@/server/analyze";
 import { ACNE_COLORS, ACNE_LABELS, SEVERITY_LABELS } from "@/types/analyze";
 
@@ -23,72 +25,28 @@ function Frame({ children }: { children: React.ReactNode }) {
   );
 }
 
-// ไอคอนหน้าแบบลายเส้น (ไม่ใช้ภาพคน) — กรอบสิวเป็นพิกัดใน viewBox 120x90
-type GlyphBox = { cls: string; x: number; y: number; s: number };
-const FACE_BOXES: GlyphBox[] = [
-  { cls: "papule", x: 52, y: 22, s: 6 },
-  { cls: "pustule", x: 64, y: 26, s: 6 },
-  { cls: "papule", x: 38, y: 50, s: 6 },
-  { cls: "papule", x: 43, y: 58, s: 5 },
-  { cls: "papule", x: 75, y: 49, s: 6 },
-  { cls: "pustule", x: 72, y: 58, s: 5 },
-  { cls: "whitehead", x: 57, y: 75, s: 5 },
-];
-// นับผลและระดับจากกรอบในไอคอน ด้วยเกณฑ์เดียวกับระบบ
-const FACE_COUNTS = FACE_BOXES.reduce<Record<string, number>>((acc, b) => {
+// ใช้ภาพวาดประกอบเดียวกับหน้าหลัก และนับผล/ระดับจากกรอบจริงด้วยเกณฑ์เดียวกับระบบ
+const HERO = ACNE_SAMPLES.hero;
+const HERO_COUNTS = HERO.boxes.reduce<Record<string, number>>((acc, b) => {
   acc[b.cls] = (acc[b.cls] ?? 0) + 1;
   return acc;
 }, {});
-const FACE_SEVERITY = SEVERITY_LABELS[calculateSeverity(FACE_COUNTS)];
-const TOP_COUNTS = Object.entries(FACE_COUNTS)
+const HERO_SEVERITY = SEVERITY_LABELS[calculateSeverity(HERO_COUNTS)];
+const TOP_COUNTS = Object.entries(HERO_COUNTS)
   .sort((a, b) => b[1] - a[1])
   .slice(0, 3);
-
-function FaceGlyph({ showBoxes = false }: { showBoxes?: boolean }) {
-  return (
-    <div className="bg-primary/10 absolute inset-0">
-      <svg
-        viewBox="0 0 120 90"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="text-primary h-full w-full"
-      >
-        <ellipse cx="60" cy="48" rx="27" ry="33" />
-        <path d="M35 36 C 40 14, 80 14, 85 36" />
-        <path d="M33 46 C 29 46, 29 56, 34 56" />
-        <path d="M87 46 C 91 46, 91 56, 86 56" />
-        <circle cx="50" cy="42" r="1.8" fill="currentColor" />
-        <circle cx="70" cy="42" r="1.8" fill="currentColor" />
-        <path d="M60 46 L 58 55 L 61 55" />
-        <path d="M52 64 Q 60 69 68 64" />
-        {showBoxes &&
-          FACE_BOXES.map((b, i) => (
-            <rect
-              key={i}
-              x={b.x}
-              y={b.y}
-              width={b.s}
-              height={b.s}
-              rx="1"
-              strokeWidth="1.5"
-              stroke={ACNE_COLORS[b.cls]}
-              fill={ACNE_COLORS[b.cls]}
-              fillOpacity="0.25"
-            />
-          ))}
-      </svg>
-    </div>
-  );
-}
 
 function DraggedPhoto({ className }: { className?: string }) {
   return (
     <div className={`bg-card rounded-md border p-1 shadow-lg ${className ?? ""}`}>
       <div className="relative h-12 w-12 overflow-hidden rounded-sm">
-<FaceGlyph />
+        <Image
+          src={HERO.src}
+          alt=""
+          fill
+          sizes="48px"
+          className="object-cover"
+        />
       </div>
       <div className="mt-0.5 flex items-center gap-1 px-0.5 text-[9px]">
         <FileImage className="text-muted-foreground h-2.5 w-2.5" />
@@ -142,7 +100,13 @@ export function AnalyzeVisual() {
     <Frame>
       <div className="bg-card relative w-56 rounded-lg border p-3 shadow-sm">
         <div className="relative h-20 overflow-hidden rounded-md">
-<FaceGlyph />
+          <Image
+            src={HERO.src}
+            alt=""
+            fill
+            sizes="224px"
+            className="object-cover"
+          />
           <div className="bg-primary/10 absolute inset-x-0 top-0 h-1/2 border-b-2 border-chart" />
         </div>
         <div className="mt-2 flex items-center gap-2 text-[10px]">
@@ -166,14 +130,32 @@ export function ResultVisual() {
     <Frame>
       <div className="bg-card relative flex w-64 gap-3 rounded-lg border p-3 shadow-sm">
         <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-md">
-<FaceGlyph showBoxes />
-          
+          <Image
+            src={HERO.src}
+            alt=""
+            fill
+            sizes="128px"
+            className="object-cover"
+          />
+          {HERO.boxes.map((b, i) => (
+            <span
+              key={i}
+              className="absolute rounded-[2px] border"
+              style={{
+                left: `${b.x}%`,
+                top: `${b.y}%`,
+                width: `${b.w}%`,
+                height: `${b.h}%`,
+                borderColor: ACNE_COLORS[b.cls],
+              }}
+            />
+          ))}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <span
-            className={`w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold ${FACE_SEVERITY.bg} ${FACE_SEVERITY.color}`}
+            className={`w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold ${HERO_SEVERITY.bg} ${HERO_SEVERITY.color}`}
           >
-            {FACE_SEVERITY.label}
+            {HERO_SEVERITY.label}
           </span>
           {TOP_COUNTS.map(([cls, n]) => (
             <div key={cls} className="flex items-center gap-1.5 text-[10px]">
