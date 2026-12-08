@@ -36,30 +36,33 @@ const TOP_COUNTS = Object.entries(HERO_COUNTS)
   .sort((a, b) => b[1] - a[1])
   .slice(0, 3);
 
+function DraggedPhoto({ className }: { className?: string }) {
+  return (
+    <div className={`bg-card rounded-md border p-1 shadow-lg ${className ?? ""}`}>
+      <div className="relative h-12 w-12 overflow-hidden rounded-sm">
+        <Image
+          src={HERO.src}
+          alt=""
+          fill
+          sizes="48px"
+          className="object-cover"
+        />
+      </div>
+      <div className="mt-0.5 flex items-center gap-1 px-0.5 text-[9px]">
+        <FileImage className="text-muted-foreground h-2.5 w-2.5" />
+        face.jpg
+      </div>
+    </div>
+  );
+}
+
 export function UploadVisual() {
   return (
     <Frame>
-      <div className="bg-card relative w-56 rounded-lg border p-3 shadow-sm">
-        {/* กล่องอัปโหลดในสถานะ "กำลังลากรูปมาวาง" */}
-        <div className="border-primary bg-primary/10 relative flex h-32 flex-col items-center justify-end gap-0.5 rounded-md border-2 border-dashed pb-2.5">
-          <div className="absolute top-1.5 left-1/2 -translate-x-1/2 rotate-6">
-            <div className="bg-card rounded-md border p-1 shadow-lg">
-              <div className="relative h-12 w-12 overflow-hidden rounded-sm">
-                <Image
-                  src={HERO.src}
-                  alt=""
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="mt-0.5 flex items-center gap-1 px-0.5 text-[9px]">
-                <FileImage className="text-muted-foreground h-2.5 w-2.5" />
-                face.jpg
-              </div>
-            </div>
-            <MousePointer2 className="fill-foreground text-card absolute top-7 -right-5 h-6 w-6 -rotate-6 drop-shadow" />
-          </div>
+      {/* กล่องอัปโหลดในสถานะ "กำลังลากรูปมาวาง" ขยับไปซ้ายเพื่อเว้นที่ให้รูปที่ลากมาจากด้านขวา */}
+      <div className="bg-card relative mr-16 w-48 rounded-lg border p-3 shadow-sm">
+        <div className="border-primary bg-primary/10 flex h-28 flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed">
+          <ImageUp className="text-primary h-7 w-7" />
           <span className="text-primary text-[11px] font-semibold">
             ปล่อยรูปเพื่ออัปโหลด
           </span>
@@ -67,10 +70,26 @@ export function UploadVisual() {
             JPEG / PNG ไม่เกิน 10 MB
           </span>
         </div>
-        <div className="text-muted-foreground mt-2 flex items-center gap-1.5 text-[10px]">
-          <ImageUp className="h-3.5 w-3.5" />
-          หรือกดเลือกไฟล์จากเครื่อง
-        </div>
+      </div>
+      {/* เส้นทางลาก: จากขอบขวาโค้งเข้าหากล่อง */}
+      <svg
+        viewBox="0 0 120 80"
+        fill="none"
+        className="text-primary/40 absolute right-8 bottom-8 h-20 w-28"
+      >
+        <path
+          d="M100 72 C 105 40, 80 15, 40 8"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeDasharray="4 4"
+          strokeLinecap="round"
+        />
+      </svg>
+      {/* ร่องรอยรูประหว่างทาง + รูปที่กำลังลาก */}
+      <DraggedPhoto className="absolute right-2 bottom-3 rotate-[18deg] opacity-25" />
+      <div className="absolute top-4 right-[4.25rem] -rotate-[10deg]">
+        <DraggedPhoto />
+        <MousePointer2 className="fill-foreground text-card absolute -right-2 -bottom-3 h-6 w-6 drop-shadow" />
       </div>
     </Frame>
   );
