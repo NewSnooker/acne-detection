@@ -1,5 +1,6 @@
 import { BookOpen, ClipboardList, Upload } from "lucide-react";
 import { SectionHeading } from "./public-page";
+import { ThaiText } from "@/components/ui/thai-text";
 
 const STEPS = [
   {
@@ -29,8 +30,8 @@ const FAQ = [
     a: "ถ่ายหน้าตรงในที่แสงธรรมชาติ ไม่ใช้ฟิลเตอร์ ไม่แต่งหน้า และให้ผิวอยู่ในโฟกัส",
   },
   {
-    q: "รูปของฉันถูกเก็บไว้อย่างไร",
-    a: "รูปผูกกับบัญชีของคุณ เปิดดูได้เฉพาะเจ้าของรูปและผู้ดูแลระบบ และลบประวัติเองได้",
+    q: "รูปของฉันปลอดภัยไหม",
+    a: "รูปใช้เพื่อวิเคราะห์ผิวของคุณเท่านั้น และไม่เปิดเผยต่อสาธารณะ",
   },
   {
     q: "ต้องสมัครสมาชิกก่อนไหม",
@@ -62,7 +63,9 @@ export function HowItWorks() {
                 </span>
               </div>
               <h3 className="text-xl">{step.title}</h3>
-              <p className="text-muted-foreground">{step.desc}</p>
+              <p className="text-muted-foreground">
+                <ThaiText text={step.desc} />
+              </p>
             </li>
           ))}
         </ol>
@@ -101,7 +104,9 @@ export function Faq() {
                 </span>
               </span>
             </summary>
-            <p className="text-muted-foreground mt-3">{item.a}</p>
+            <p className="text-muted-foreground mt-3">
+              <ThaiText text={item.a} />
+            </p>
           </details>
         ))}
       </div>

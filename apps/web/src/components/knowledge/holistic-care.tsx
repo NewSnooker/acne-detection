@@ -1,5 +1,6 @@
 import { Apple, Brain, Moon } from "lucide-react";
 import { HOLISTIC_TIPS } from "./content";
+import { ThaiText } from "@/components/ui/thai-text";
 
 const ICONS = { sleep: Moon, stress: Brain, food: Apple };
 
@@ -21,7 +22,9 @@ export function HolisticCare() {
             <h3 className="text-xl">{tip.title}</h3>
             <ul className="text-muted-foreground flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed">
               {tip.points.map((p) => (
-                <li key={p}>{p}</li>
+                <li key={p}>
+                  <ThaiText text={p} />
+                </li>
               ))}
             </ul>
           </article>

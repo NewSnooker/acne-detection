@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { ACNE_GROUPS, ACNE_TYPE_INFO } from "./content";
 import { ACNE_SAMPLES } from "./acne-samples";
 import { SampleImage } from "./sample-image";
+import { ThaiText } from "@/components/ui/thai-text";
 
 // การ์ดสิว 6 ชนิด แบ่งตามกลุ่มการอักเสบ — detailed = แสดงวิธีดูแลด้วย (หน้าความรู้)
 export function AcneTypeGrid({ detailed = false }: { detailed?: boolean }) {
@@ -22,7 +23,7 @@ export function AcneTypeGrid({ detailed = false }: { detailed?: boolean }) {
                 src={sample.src}
                 alt={`ตัวอย่างภาพ${ACNE_LABELS[type]}`}
                 sizes="144px"
-                className="h-28 w-28 shrink-0 rounded-lg sm:h-36 sm:w-36"
+                className="h-20 w-20 shrink-0 rounded-lg sm:h-36 sm:w-36"
               />
               <div className="flex min-w-0 flex-col gap-2">
                 <span
@@ -40,12 +41,12 @@ export function AcneTypeGrid({ detailed = false }: { detailed?: boolean }) {
                   </span>
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  {info.desc}
+                  <ThaiText text={info.desc} />
                 </p>
                 {detailed && (
                   <p className="text-sm leading-relaxed">
-                    <span className="font-semibold">การดูแล: </span>
-                    {info.care}
+                    <span className="block font-semibold">การดูแล</span>
+                    <ThaiText text={info.care} />
                   </p>
                 )}
               </div>

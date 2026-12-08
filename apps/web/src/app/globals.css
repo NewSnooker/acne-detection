@@ -123,6 +123,18 @@
 }
 
 @layer base {
+  /* ไม่ให้เหลือคำเดียวโดด ๆ บรรทัดสุดท้าย — ข้อความไทยใช้ <ThaiText> ร่วมด้วย (components/ui/thai-text.tsx) */
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
   * {
     border-color: hsl(var(--border));
     /* Apply smooth color transitions for theme changes globally */
@@ -202,5 +214,13 @@
       transparent 1px
     );
     background-size: 22px 22px;
+  }
+}
+
+/* วลีภาษาไทยหนึ่งช่วง (ระหว่างเว้นวรรค) ห้ามตัดกลางวลี ถ้ายาวเกินบรรทัดจริง ๆ ค่อยตัดภายใน */
+@layer components {
+  .thai-phrase {
+    display: inline-block;
+    max-width: 100%;
   }
 }

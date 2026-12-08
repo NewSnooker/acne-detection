@@ -9,6 +9,7 @@ import {
 import { AcneTypeGrid } from "@/components/knowledge/acne-type-grid";
 import { HolisticCare } from "@/components/knowledge/holistic-care";
 import { siteConfig } from "@/config/site";
+import { ThaiText } from "@/components/ui/thai-text";
 
 export const metadata: Metadata = { title: "ความรู้เรื่องสิว" };
 
@@ -41,7 +42,9 @@ export default function KnowledgePage() {
                     className="text-primary mt-0.5 h-5 w-5 shrink-0"
                     aria-hidden="true"
                   />
-                  {t}
+                  <span>
+                    <ThaiText text={t} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -55,7 +58,9 @@ export default function KnowledgePage() {
                   className="bg-card flex flex-col gap-1 rounded-xl border p-4"
                 >
                   <p className="font-semibold">{c.title}</p>
-                  <p className="text-muted-foreground text-sm">{c.desc}</p>
+                  <p className="text-muted-foreground text-sm">
+                    <ThaiText text={c.desc} />
+                  </p>
                 </div>
               ))}
             </div>
@@ -70,7 +75,9 @@ export default function KnowledgePage() {
             <h3 className="text-2xl md:text-3xl">เมื่อไรควรพบแพทย์ผิวหนัง</h3>
             <ul className="text-foreground/85 flex list-disc flex-col gap-1.5 pl-5">
               {SEE_DOCTOR_SIGNS.map((t) => (
-                <li key={t}>{t}</li>
+                <li key={t}>
+                  <ThaiText text={t} />
+                </li>
               ))}
             </ul>
           </div>
