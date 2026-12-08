@@ -244,6 +244,15 @@ export function ImagePreview({
   );
 }
 
+const SCAN_PINGS = [
+  { x: 32, y: 30 },
+  { x: 68, y: 44 },
+  { x: 40, y: 62 },
+  { x: 60, y: 22 },
+  { x: 28, y: 52 },
+  { x: 72, y: 68 },
+];
+
 const SCAN_CORNERS = [
   "top-2 left-2 border-t-[3px] border-l-[3px] rounded-tl-md",
   "top-2 right-2 border-t-[3px] border-r-[3px] rounded-tr-md",
@@ -260,6 +269,20 @@ function ScanOverlay() {
       className="pointer-events-none absolute inset-0 overflow-hidden rounded-sm"
     >
       <div className="bg-chart/10 absolute inset-0" />
+      {/* ตารางจุดจางๆ ให้ดูเป็นการสแกนทั้งภาพ */}
+      <div className="scan-grid absolute inset-0" />
+      {/* จุดวงกระเพื่อมสลับกัน (ตกแต่ง ไม่ใช่ตำแหน่งสิวจริง) */}
+      {SCAN_PINGS.map((p, i) => (
+        <span
+          key={i}
+          className="scan-ping absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white"
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            animationDelay: `${i * 0.55}s`,
+          }}
+        />
+      ))}
       <div className="scan-line absolute inset-x-0">
         <div className="bg-chart/20 absolute inset-x-0 -top-6 h-12" />
         <div className="bg-chart absolute inset-x-0 top-0 h-0.5 shadow-[0_0_12px_2px_hsl(var(--chart))]" />
