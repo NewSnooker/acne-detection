@@ -65,7 +65,7 @@ export default async function PublicLayout({
           <div className="text-muted-foreground flex flex-col gap-2">
             <p>ไม่ใช่เครื่องมือทางการแพทย์ ผลเป็นการประเมินเบื้องต้นเท่านั้น</p>
             <p>
-              ภาพตัวอย่างจากชุดข้อมูล{" "}
+              ภาพสิว 6 ชนิดจากชุดข้อมูล{" "}
               <a
                 href="https://universe.roboflow.com/-mqoyk/acne-ygqhs-w99jc"
                 target="_blank"
@@ -74,16 +74,8 @@ export default async function PublicLayout({
               >
                 acne
               </a>{" "}
-              และ{" "}
-              <a
-                href="https://universe.roboflow.com/s-workspace-fmu4q/acne-dataset-6-classes-ubwa5"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                Acne14k
-              </a>{" "}
               (Roboflow Universe) สัญญาอนุญาต CC BY 4.0
+              ภาพใบหน้าเป็นภาพวาดประกอบ
             </p>
             <p>
               © {new Date().getFullYear()} {siteConfig.name} · โครงงานนักศึกษา

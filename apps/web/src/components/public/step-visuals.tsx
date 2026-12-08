@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Brain, FileImage, ImageUp, Moon, Salad } from "lucide-react";
-import { ACNE_COLORS, ACNE_LABELS } from "@/types/analyze";
+import { ACNE_SAMPLES } from "@/components/knowledge/acne-samples";
+import { calculateSeverity } from "@/server/analyze";
+import { ACNE_COLORS, ACNE_LABELS, SEVERITY_LABELS } from "@/types/analyze";
 
 // ภาพประกอบ 3 ขั้นตอน: อินโฟกราฟิกผสมหน้าจอจำลอง (วาดด้วย JSX ไม่ใช่ภาพหน้าจอจริง)
 // ทุกชิ้นเป็นภาพตกแต่ง จึงซ่อนจาก screen reader (ข้อความจริงอยู่ในการ์ดขั้นตอน)
@@ -83,58 +85,57 @@ export function UploadVisual() {
   );
 }
 
-// กรอบตัวอย่างวางทับรูป (ตำแหน่งเป็น % ของรูป)
-const SAMPLE_BOXES = [
-  { cls: "papule", top: 18, left: 22, size: 16 },
-  { cls: "papule", top: 52, left: 58, size: 14 },
-  { cls: "pustule", top: 30, left: 62, size: 15 },
-  { cls: "blackhead", top: 66, left: 20, size: 11 },
-];
-
-const SAMPLE_COUNTS = [
-  { cls: "papule", n: 6 },
-  { cls: "pustule", n: 3 },
-  { cls: "blackhead", n: 2 },
-];
+// ใช้ภาพวาดประกอบเดียวกับหน้าหลัก และนับผล/ระดับจากกรอบจริงด้วยเกณฑ์เดียวกับระบบ
+const HERO = ACNE_SAMPLES.hero;
+const HERO_COUNTS = HERO.boxes.reduce<Record<string, number>>((acc, b) => {
+  acc[b.cls] = (acc[b.cls] ?? 0) + 1;
+  return acc;
+}, {});
+const HERO_SEVERITY = SEVERITY_LABELS[calculateSeverity(HERO_COUNTS)];
+const TOP_COUNTS = Object.entries(HERO_COUNTS)
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 3);
 
 export function ResultVisual() {
   return (
     <Frame>
-      <div className="bg-card relative flex w-60 gap-3 rounded-lg border p-3 shadow-sm">
-        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-md">
+      <div className="bg-card relative flex w-64 gap-3 rounded-lg border p-3 shadow-sm">
+        <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-md">
           <Image
-            src="/landing/papule.jpg"
+            src={HERO.src}
             alt=""
             fill
-            sizes="96px"
+            sizes="128px"
             className="object-cover"
           />
-          {SAMPLE_BOXES.map((b, i) => (
+          {HERO.boxes.map((b, i) => (
             <span
               key={i}
-              className="absolute rounded-sm border-2"
+              className="absolute rounded-[2px] border"
               style={{
-                top: `${b.top}%`,
-                left: `${b.left}%`,
-                width: `${b.size}%`,
-                height: `${b.size}%`,
+                left: `${b.x}%`,
+                top: `${b.y}%`,
+                width: `${b.w}%`,
+                height: `${b.h}%`,
                 borderColor: ACNE_COLORS[b.cls],
               }}
             />
           ))}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <span className="w-fit rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-600">
-            ปานกลาง
+          <span
+            className={`w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold ${HERO_SEVERITY.bg} ${HERO_SEVERITY.color}`}
+          >
+            {HERO_SEVERITY.label}
           </span>
-          {SAMPLE_COUNTS.map((c) => (
-            <div key={c.cls} className="flex items-center gap-1.5 text-[10px]">
+          {TOP_COUNTS.map(([cls, n]) => (
+            <div key={cls} className="flex items-center gap-1.5 text-[10px]">
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
-                style={{ backgroundColor: ACNE_COLORS[c.cls] }}
+                style={{ backgroundColor: ACNE_COLORS[cls] }}
               />
-              <span className="truncate">{ACNE_LABELS[c.cls]}</span>
-              <span className="text-muted-foreground ml-auto">{c.n}</span>
+              <span className="truncate">{ACNE_LABELS[cls]}</span>
+              <span className="text-muted-foreground ml-auto">{n}</span>
             </div>
           ))}
           <div className="bg-tip mt-auto space-y-1 rounded-md p-1.5">
