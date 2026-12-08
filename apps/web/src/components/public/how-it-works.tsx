@@ -1,20 +1,21 @@
-import { BookOpen, ClipboardList, Upload } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { SectionHeading } from "./public-page";
 import { ThaiText } from "@/components/ui/thai-text";
+import { GuideVisual, ResultVisual, UploadVisual } from "./step-visuals";
 
 const STEPS = [
   {
-    icon: BookOpen,
+    visual: GuideVisual,
     title: "อ่านคำแนะนำก่อนเริ่ม",
     desc: "รู้วิธีดูแลผิวองค์รวมเบื้องต้น ทั้งการนอน ความเครียด และอาหาร ก่อนเข้าสู่การวิเคราะห์",
   },
   {
-    icon: Upload,
+    visual: UploadVisual,
     title: "อัปโหลดรูปใบหน้า",
     desc: "ถ่ายในที่แสงสว่างพอ เห็นผิวชัด ไฟล์ JPEG หรือ PNG ขนาดไม่เกิน 10 MB",
   },
   {
-    icon: ClipboardList,
+    visual: ResultVisual,
     title: "ดูผลและคำแนะนำ",
     desc: "เห็นกรอบสีแยกชนิดสิวบนรูป ระดับความรุนแรง คำแนะนำ และย้อนดูประวัติกับสถิติของตัวเองได้",
   },
@@ -52,20 +53,28 @@ export function HowItWorks() {
           {STEPS.map((step, i) => (
             <li
               key={step.title}
-              className="bg-background flex flex-col gap-3 rounded-xl border p-6"
+              className="bg-background relative flex flex-col gap-4 rounded-xl border p-4"
             >
-              <div className="flex items-center gap-3">
-                <span className="bg-primary/10 text-primary flex h-11 w-11 items-center justify-center rounded-xl">
-                  <step.icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="text-muted-foreground text-sm font-semibold">
-                  ขั้นที่ {i + 1}
-                </span>
+              <step.visual />
+              <div className="flex flex-col gap-2 px-2 pb-2">
+                <div className="flex items-center gap-3">
+                  <span className="bg-primary text-primary-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
+                    {i + 1}
+                  </span>
+                  <h3 className="text-xl">{step.title}</h3>
+                </div>
+                <p className="text-muted-foreground">
+                  <ThaiText text={step.desc} />
+                </p>
               </div>
-              <h3 className="text-xl">{step.title}</h3>
-              <p className="text-muted-foreground">
-                <ThaiText text={step.desc} />
-              </p>
+              {i < STEPS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="bg-card text-primary absolute top-24 -right-7 z-10 hidden h-8 w-8 items-center justify-center rounded-full border md:flex"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </span>
+              )}
             </li>
           ))}
         </ol>
