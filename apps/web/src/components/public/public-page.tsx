@@ -8,14 +8,21 @@ export function SectionHeading({
   title,
   desc,
   as: Tag = "h2",
+  center = false,
 }: {
   eyebrow: string;
   title: string;
   desc?: string;
   as?: "h1" | "h2";
+  center?: boolean;
 }) {
   return (
-    <div className="flex max-w-2xl flex-col gap-2">
+    <div
+      className={cn(
+        "flex max-w-2xl flex-col gap-2",
+        center && "mx-auto items-center text-center",
+      )}
+    >
       <span className="text-primary text-sm font-semibold">{eyebrow}</span>
       <Tag
         className={cn(

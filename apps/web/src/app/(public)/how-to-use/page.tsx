@@ -68,10 +68,14 @@ export default function HowToUsePage() {
         ))}
       </ol>
 
-      <section id="faq" className="flex max-w-3xl scroll-mt-28 flex-col gap-6">
+      <section
+        id="faq"
+        className="mx-auto flex w-full max-w-3xl scroll-mt-28 flex-col gap-6"
+      >
         <SectionHeading
           eyebrow="คำถามที่พบบ่อย"
           title="สงสัยตรงไหน ดูคำตอบได้ที่นี่"
+          center
         />
         <div className="flex flex-col gap-3">
           {FAQ.map((item, i) => (
