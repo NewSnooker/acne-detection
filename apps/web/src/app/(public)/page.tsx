@@ -51,7 +51,7 @@ export default function HomePage() {
               variant="outline"
               className="h-12 rounded-full px-7 text-base"
             >
-              <Link href="/acne-types">ดูสิว 6 ชนิด</Link>
+              <Link href="/knowledge#types">ดูสิว 6 ชนิด</Link>
             </Button>
           </div>
           <ul className="text-muted-foreground flex flex-wrap gap-x-6 gap-y-2 text-sm">

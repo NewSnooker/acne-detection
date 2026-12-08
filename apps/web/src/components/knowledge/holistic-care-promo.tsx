@@ -94,7 +94,7 @@ export function HolisticCarePromo({ trigger }: { trigger?: React.ReactNode }) {
 
           <div className="px-6 pb-6">
             <Link
-              href="/skincare"
+              href="/knowledge#care"
               onClick={() => handleOpenChange(false)}
               className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-11 w-full items-center justify-center gap-1 rounded-full text-sm font-semibold shadow-sm transition-colors"
             >
