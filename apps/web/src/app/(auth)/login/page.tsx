@@ -15,9 +15,9 @@ export default async function LoginPage({
   const { error, registered } = await searchParams;
 
   return (
-    <div className="bg-card rounded-xl border p-8 shadow-lg">
-      <h2 className="mb-1 text-xl font-semibold">เข้าสู่ระบบ</h2>
-      <p className="text-muted-foreground mb-6 text-sm">
+    <>
+      <h1 className="mb-1 text-center text-xl font-semibold">เข้าสู่ระบบ</h1>
+      <p className="text-muted-foreground mb-6 text-center text-sm">
         กรุณาเข้าสู่ระบบเพื่อใช้งาน
       </p>
 
@@ -26,6 +26,6 @@ export default async function LoginPage({
         errorCode={error}
         registered={registered === "true"}
       />
-    </div>
+    </>
   );
 }

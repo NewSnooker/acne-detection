@@ -1,8 +1,6 @@
-// เมนูของหน้าสาธารณะ (ใช้ทั้ง header และ footer) — ทุกหัวข้ออยู่ในหน้าแรก
+// เมนูของหน้าสาธารณะ (ใช้ทั้ง header และ footer) — หัวข้อที่เกี่ยวกันรวมอยู่หน้าเดียวกัน
 export const PUBLIC_NAV = [
-  { href: "/#how", label: "วิธีใช้งาน" },
-  { href: "/#care", label: "ดูแลผิว" },
-  { href: "/#types", label: "ชนิดของสิว" },
-  { href: "/#accuracy", label: "ความแม่นยำ" },
-  { href: "/#faq", label: "คำถามที่พบบ่อย" },
-];
+  { href: "/", label: "หน้าหลัก" }, // + วิธีใช้งาน (#how) + คำถามที่พบบ่อย (#faq)
+  { href: "/knowledge", label: "ความรู้เรื่องสิว" }, // ชนิดของสิว (#types) + ดูแลผิว (#care)
+  { href: "/accuracy", label: "ความแม่นยำ" }, // + เกณฑ์ความรุนแรง
+] as const;

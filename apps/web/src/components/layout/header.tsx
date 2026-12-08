@@ -15,14 +15,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { SidebarContent } from "./sidebar";
 import { AuthUser } from "@/types";
 
-export function Header({
-  user,
-  environmentName,
-}: {
-  user: AuthUser;
-  /** ชื่อ environment ที่แสดงเฉพาะแอดมิน — ดูแวบเดียวรู้ว่ากำลังแก้ข้อมูลของระบบไหน */
-  environmentName?: string;
-}) {
+export function Header({ user }: { user: AuthUser }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -45,14 +38,6 @@ export function Header({
             />
           </SheetContent>
         </Sheet>
-        {environmentName && (
-          <span
-            title="ระบบ (environment) ที่กำลังใช้ — แต่ละระบบมีฐานข้อมูลของตัวเอง"
-            className="bg-muted text-muted-foreground rounded-md border px-2 py-0.5 font-mono text-xs font-semibold tracking-wide"
-          >
-            {environmentName}
-          </span>
-        )}
       </div>
 
       <div className="flex items-center gap-3">

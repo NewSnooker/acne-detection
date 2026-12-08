@@ -192,3 +192,15 @@
 .ag-cell-value {
   min-width: 0;
 }
+
+/* พื้นหลังหน้าเข้าสู่ระบบ/สมัครสมาชิก — กรมท่าลายจุดจาง ๆ */
+@layer components {
+  .auth-bg {
+    background-color: hsl(var(--sidebar));
+    background-image: radial-gradient(
+      hsl(var(--sidebar-border)) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+}

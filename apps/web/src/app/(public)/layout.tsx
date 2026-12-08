@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 import { PublicNav } from "@/components/public/public-nav";
 import { PUBLIC_NAV } from "@/components/public/nav-items";
 
-// หน้าสาธารณะ (หน้าแรก, หน้าความรู้) — คนที่ยังไม่เข้าสู่ระบบเปิดได้
+// หน้าสาธารณะ (หน้าแรก + หน้าเมนู 5 หน้า) — คนที่ยังไม่เข้าสู่ระบบเปิดได้
 export default async function PublicLayout({
   children,
 }: {
@@ -19,7 +19,7 @@ export default async function PublicLayout({
     <div className="flex min-h-[100dvh] flex-col">
       {/* แถบบนสีกรมท่า (ใช้ชุดสีเดียวกับเมนูข้างในแดชบอร์ด) */}
       <header className="sidebar-theme sticky top-0 z-50 border-b">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
           <Link href="/" aria-label={`${siteConfig.name} หน้าแรก`}>
             <BrandLogo size="md" showTagline={false} />
           </Link>

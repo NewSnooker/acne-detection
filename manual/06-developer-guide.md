@@ -86,7 +86,7 @@ copy .env.example .env
 | `STORAGE_PATH` | เว้นว่างไว้เพื่อใช้โฟลเดอร์ `apps/images` หรือใส่ path แบบเต็มของโฟลเดอร์ที่ต้องการ |
 | `IMAGE_STORAGE` | `local` (เก็บรูปลงโฟลเดอร์) |
 | `MODEL_STORAGE` | `file` + `MODEL_STORAGE_PATH=../model-files` (ไม่จำกัดขนาด เก็บที่ `apps/model-files`) หรือ `mongodb` (เก็บในฐานข้อมูล ≤ 15 MB) |
-| `ENV_NAME` | `dev` (ป้ายบนหัวหน้าแอดมิน) |
+| `ENV_NAME` | `dev` (ชื่อ environment ใน log ตอนเว็บเริ่ม) |
 
 **ห้ามใช้ `DATABASE_URL` ของเว็บจริง (Atlas)** ตอนรันในเครื่อง — รูปและไฟล์โมเดลจะอยู่ในเครื่องนี้ แต่เว็บจริงเห็นแค่ข้อมูลในฐานข้อมูล จึงเปิดไฟล์ไม่ได้ ระบบจะไม่ยอมเริ่มถ้าตั้งแบบนี้ (รายละเอียด `dev-docs/environments.md`)
 
