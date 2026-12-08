@@ -95,28 +95,73 @@ export function UploadVisual() {
   );
 }
 
+// ขั้นที่ 2: สแกนไปแล้วถึงเส้นนี้ (ร้อยละจากบน) กรอบสิวเหนือเส้นจะโผล่แล้ว
+const SCAN_AT = 62;
+const SCANNED_BOXES = HERO.boxes.filter((b) => b.y + b.h <= SCAN_AT);
+const CORNERS = [
+  "top-1.5 left-1.5 border-t-2 border-l-2 rounded-tl",
+  "top-1.5 right-1.5 border-t-2 border-r-2 rounded-tr",
+  "bottom-1.5 left-1.5 border-b-2 border-l-2 rounded-bl",
+  "bottom-1.5 right-1.5 border-b-2 border-r-2 rounded-br",
+];
+
 export function AnalyzeVisual() {
   return (
     <Frame>
-      <div className="bg-card relative w-56 rounded-lg border p-3 shadow-sm">
-        <div className="relative h-20 overflow-hidden rounded-md">
-          <Image
-            src={HERO.src}
-            alt=""
-            fill
-            sizes="224px"
-            className="object-cover"
-          />
-          <div className="bg-primary/10 absolute inset-x-0 top-0 h-1/2 border-b-2 border-chart" />
+      <div className="bg-card relative w-60 rounded-lg border p-3 shadow-sm">
+        <div className="flex gap-3">
+          <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-md">
+            <Image
+              src={HERO.src}
+              alt=""
+              fill
+              sizes="128px"
+              className="object-cover"
+            />
+            {/* ส่วนที่สแกนผ่านแล้ว + เส้นสแกน */}
+            <div
+              className="bg-chart/15 absolute inset-x-0 top-0"
+              style={{ height: `${SCAN_AT}%` }}
+            />
+            <div
+              className="bg-chart absolute inset-x-0 h-0.5 shadow-[0_0_6px_1px_hsl(var(--chart))]"
+              style={{ top: `${SCAN_AT}%` }}
+            />
+            {SCANNED_BOXES.map((b, i) => (
+              <span
+                key={i}
+                className="absolute rounded-[2px] border"
+                style={{
+                  left: `${b.x}%`,
+                  top: `${b.y}%`,
+                  width: `${b.w}%`,
+                  height: `${b.h}%`,
+                  borderColor: ACNE_COLORS[b.cls],
+                }}
+              />
+            ))}
+            {/* กรอบเล็งสี่มุม */}
+            {CORNERS.map((c) => (
+              <span key={c} className={`absolute h-3 w-3 border-white ${c}`} />
+            ))}
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 text-[10px]">
+            <span className="text-chart inline-flex items-center gap-1 font-semibold">
+              <ScanSearch className="h-3.5 w-3.5" />
+              กำลังสแกน
+            </span>
+            <div className="bg-muted h-1.5 rounded-full">
+              <div
+                className="bg-chart h-1.5 rounded-full"
+                style={{ width: `${SCAN_AT}%` }}
+              />
+            </div>
+            <span className="text-muted-foreground">
+              พบแล้ว {SCANNED_BOXES.length} จุด
+            </span>
+          </div>
         </div>
-        <div className="mt-2 flex items-center gap-2 text-[10px]">
-          <span className="text-muted-foreground">กำลังตรวจหาสิว...</span>
-          <span className="text-muted-foreground ml-auto">50%</span>
-        </div>
-        <div className="bg-muted mt-1 h-1.5 rounded-full">
-          <div className="bg-primary h-1.5 w-1/2 rounded-full" />
-        </div>
-        <div className="bg-primary text-primary-foreground mt-2 flex items-center justify-center gap-1 rounded-md py-1.5 text-[11px] font-semibold">
+        <div className="bg-primary text-primary-foreground mt-3 flex items-center justify-center gap-1 rounded-md py-1.5 text-[11px] font-semibold">
           <ScanSearch className="h-3.5 w-3.5" />
           วิเคราะห์ด้วย AI
         </div>
