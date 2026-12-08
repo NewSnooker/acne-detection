@@ -224,3 +224,36 @@
     max-width: 100%;
   }
 }
+
+/* หน้าวิเคราะห์: เส้นสแกนวิ่งขึ้นลงบนรูประหว่าง AI ทำงาน */
+@keyframes scan-sweep {
+  from {
+    top: 0%;
+  }
+  to {
+    top: 100%;
+  }
+}
+@keyframes scan-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.scan-line {
+  top: 0%;
+  animation: scan-sweep 2.4s ease-in-out infinite alternate;
+}
+.scan-corner,
+.scan-dot {
+  animation: scan-pulse 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-line {
+    top: 50%;
+    animation: none;
+  }
+  .scan-corner,
+  .scan-dot {
+    animation: none;
+  }
+}

@@ -154,13 +154,17 @@ export function ImagePreview({
         <MissingImage className="aspect-[4/3] w-[40rem] max-w-full" />
       ) : !result ? (
         <div className="relative flex h-full w-full justify-center p-2">
-          <Image
-            src={previewUrl}
-            alt="Preview"
-            className="h-auto max-h-[300px] w-auto max-w-full object-contain lg:max-h-[calc(100dvh-25rem)]"
-            width={500}
-            height={500}
-          />
+          {/* กรอบรอบรูปพอดีตัวรูป เพื่อให้เอฟเฟกต์สแกนทับเฉพาะรูป */}
+          <div className="relative">
+            <Image
+              src={previewUrl}
+              alt="Preview"
+              className="block h-auto max-h-[300px] w-auto max-w-full object-contain lg:max-h-[calc(100dvh-25rem)]"
+              width={500}
+              height={500}
+            />
+            {loading && <ScanOverlay />}
+          </div>
         </div>
       ) : (
         <canvas
@@ -236,6 +240,40 @@ export function ImagePreview({
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+const SCAN_CORNERS = [
+  "top-2 left-2 border-t-[3px] border-l-[3px] rounded-tl-md",
+  "top-2 right-2 border-t-[3px] border-r-[3px] rounded-tr-md",
+  "bottom-2 left-2 border-b-[3px] border-l-[3px] rounded-bl-md",
+  "bottom-2 right-2 border-b-[3px] border-r-[3px] rounded-br-md",
+];
+
+// เอฟเฟกต์ตอน AI กำลังวิเคราะห์: ม่านฟ้าจาง + เส้นสแกนวิ่งขึ้นลง + กรอบเล็งสี่มุม
+// ถ้าผู้ใช้ตั้งลดการเคลื่อนไหว เส้นจะหยุดนิ่งกลางรูป (ดู .scan-line ใน globals.css)
+function ScanOverlay() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-sm"
+    >
+      <div className="bg-chart/10 absolute inset-0" />
+      <div className="scan-line absolute inset-x-0">
+        <div className="bg-chart/20 absolute inset-x-0 -top-6 h-12" />
+        <div className="bg-chart absolute inset-x-0 top-0 h-0.5 shadow-[0_0_12px_2px_hsl(var(--chart))]" />
+      </div>
+      {SCAN_CORNERS.map((c) => (
+        <span
+          key={c}
+          className={`scan-corner absolute h-7 w-7 border-white ${c}`}
+        />
+      ))}
+      <span className="bg-primary/85 absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap text-white">
+        <span className="scan-dot h-1.5 w-1.5 rounded-full bg-white" />
+        AI กำลังสแกนผิว
+      </span>
     </div>
   );
 }
