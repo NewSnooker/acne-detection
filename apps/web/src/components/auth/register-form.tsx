@@ -10,6 +10,7 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import {
   Form,
   FormControl,
@@ -70,11 +71,7 @@ export function RegisterForm() {
               <FormItem>
                 <FormLabel>ชื่อ - นามสกุล</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder="สมชาย ใจดี"
-                    disabled={isPending}
-                    {...field}
-                  />
+                  <Input autoComplete="name" disabled={isPending} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -88,8 +85,8 @@ export function RegisterForm() {
                 <FormLabel>อีเมล</FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="user@example.com"
                     type="email"
+                    autoComplete="email"
                     disabled={isPending}
                     {...field}
                   />
@@ -105,9 +102,8 @@ export function RegisterForm() {
               <FormItem>
                 <FormLabel>รหัสผ่าน</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder="••••••••"
-                    type="password"
+                  <PasswordInput
+                    autoComplete="new-password"
                     disabled={isPending}
                     {...field}
                   />
@@ -123,9 +119,8 @@ export function RegisterForm() {
               <FormItem>
                 <FormLabel>ยืนยันรหัสผ่าน</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder="••••••••"
-                    type="password"
+                  <PasswordInput
+                    autoComplete="new-password"
                     disabled={isPending}
                     {...field}
                   />

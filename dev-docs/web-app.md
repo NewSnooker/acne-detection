@@ -8,8 +8,18 @@ alias: `@/*` → `src/*`
 
 | Path | ไฟล์ | สิทธิ์ | ทำอะไร |
 |---|---|---|---|
-| `/` | `app/(public)/page.tsx` | public | หน้าเดียวรวมทุกอย่าง: hero (การ์ดตัวอย่างผล+คำแนะนำ), 3 ขั้นตอน (#how), ดูแลผิว (#care ข้อ 1.3.3.4), สิว 6 ชนิด (#types), ความแม่นยำโมเดล+เกณฑ์ (#accuracy ข้อ 1.3.3.3), พบแพทย์, FAQ (#faq), disclaimer — `/knowledge`, `/accuracy` redirect มาที่หัวข้อในหน้านี้ (`next.config.ts`) |
-| `/login` | `app/(auth)/login/page.tsx` → `components/auth/login-form.tsx` | public | Credentials + Google |
+| `/` | `app/(public)/page.tsx` | public | หน้าแรก: hero (การ์ดตัวอย่างผล), disclaimer, ปุ่มเริ่มวิเคราะห์ |
+| `/how-to-use` | `app/(public)/how-to-use/page.tsx` | public | 3 ขั้นตอนการใช้งาน |
+| `/skincare` | `app/(public)/skincare/page.tsx` | public | ดูแลผิวองค์รวม (ข้อ 1.3.3.4), ดูแลผิวพื้นฐาน, สาเหตุสิว, เมื่อไรควรพบแพทย์ — `/knowledge` redirect มาที่นี่ (`next.config.ts`) |
+| `/acne-types` | `app/(public)/acne-types/page.tsx` | public | สิว 6 ชนิด |
+| `/accuracy` | `app/(public)/accuracy/page.tsx` | public | ความแม่นยำโมเดลที่ใช้งานอยู่ (ข้อ 1.3.3.3) + เกณฑ์ความรุนแรง |
+| `/faq` | `app/(public)/faq/page.tsx` | public | คำถามที่พบบ่อย |
+
+หน้าเมนูสาธารณะใช้โครง `components/public/public-page.tsx` (หัวหน้า + เนื้อหา + disclaimer + ปุ่มเริ่ม) รายการเมนูอยู่ที่ `components/public/nav-items.ts` ที่เดียว ถ้าเพิ่มหน้าใหม่ต้องเพิ่มใน `PUBLIC_PAGES` ของ `lib/auth/route-access.ts` ด้วย ไม่งั้นคนที่ยังไม่เข้าสู่ระบบจะถูกพาไปหน้า login
+
+| Path | ไฟล์ | สิทธิ์ | ทำอะไร |
+|---|---|---|---|
+| `/login` | `app/(auth)/login/page.tsx` → `components/auth/login-form.tsx` | public | Credentials + Google (โลโก้อยู่ในกล่องฟอร์ม `app/(auth)/layout.tsx`, ช่องรหัสผ่านใช้ `components/ui/password-input.tsx` มีปุ่มรูปตา, ไม่มี placeholder มีแค่ป้ายชื่อช่อง) |
 | `/register` | `app/(auth)/register/page.tsx` → `register-form.tsx` | public | สมัครสมาชิก |
 | `/analyze` | `app/(dashboard)/analyze/page.tsx` → `components/analyze/*` | login | อัปโหลด + ดูผล |
 | `/history` | `app/(dashboard)/history/page.tsx` → `components/history/*` | login | ประวัติของตัวเอง (grid/table) |

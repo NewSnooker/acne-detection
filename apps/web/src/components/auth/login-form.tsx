@@ -15,6 +15,7 @@ import * as z from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import {
   Form,
   FormControl,
@@ -112,8 +113,8 @@ export function LoginForm({
                 <FormLabel>อีเมล</FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="admin@example.com"
                     type="email"
+                    autoComplete="email"
                     disabled={isPending}
                     {...field}
                   />
@@ -129,9 +130,8 @@ export function LoginForm({
               <FormItem>
                 <FormLabel>รหัสผ่าน</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder="••••••••"
-                    type="password"
+                  <PasswordInput
+                    autoComplete="current-password"
                     disabled={isPending}
                     {...field}
                   />

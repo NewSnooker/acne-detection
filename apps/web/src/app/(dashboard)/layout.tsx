@@ -1,7 +1,6 @@
 import { requireUserPage } from "@/lib/auth/guards";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
-import { environmentName } from "@/lib/storage/config";
 
 export default async function DashboardLayout({
   children,
@@ -21,9 +20,6 @@ export default async function DashboardLayout({
             image: session.user?.image,
             role: session.user?.role as string,
           }}
-          environmentName={
-            session.user?.role === "ADMIN" ? environmentName() : undefined
-          }
         />
         <main className="flex min-h-0 flex-1 scrollbar-thin flex-col overflow-y-auto p-4 sm:p-5">
           {children}

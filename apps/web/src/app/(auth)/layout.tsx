@@ -7,16 +7,17 @@ export const metadata: Metadata = {
   title: "เข้าสู่ระบบ",
 };
 
+// พื้นกรมท่าลายจุด (สีเดียวกับแถบเมนู) + กล่องฟอร์มที่มีโลโก้อยู่ข้างใน
 export default function AuthLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-background relative flex min-h-screen items-center justify-center p-4">
-      <ThemeControls className="absolute top-4 right-4" />
-      <div className="w-full max-w-md">
-        <div className="mb-8 flex justify-center">
+    <div className="auth-bg relative flex min-h-screen items-center justify-center p-4">
+      <ThemeControls className="sidebar-theme absolute top-4 right-4 rounded-lg" />
+      <div className="bg-card text-card-foreground w-full max-w-md rounded-xl border p-8 shadow-xl">
+        <div className="mb-6 flex justify-center">
           <Link
             href="/"
             aria-label="กลับหน้าแรก"

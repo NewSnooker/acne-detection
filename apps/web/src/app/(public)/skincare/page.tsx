@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import { CircleCheck, Stethoscope } from "lucide-react";
+import { PublicPage } from "@/components/public/public-page";
+import {
+  ACNE_CAUSES,
+  SEE_DOCTOR_SIGNS,
+  SKINCARE_BASICS,
+} from "@/components/knowledge/content";
+import { HolisticCare } from "@/components/knowledge/holistic-care";
+
+export const metadata: Metadata = { title: "ดูแลผิว" };
+
+// ดูแลผิวแบบองค์รวม (ข้อ 1.3.3.4) + เมื่อไรควรพบแพทย์
+export default function SkincarePage() {
+  return (
+    <PublicPage
+      eyebrow="ดูแลผิวแบบองค์รวม"
+      title="ผิวดีเริ่มจากชีวิตประจำวัน"
+      desc="สิวไม่ได้เกิดจากผิวอย่างเดียว การนอน ความเครียด และอาหารมีผลด้วย"
+    >
+      <HolisticCare />
+
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div className="flex flex-col gap-4">
+          <h2 className="text-2xl">ดูแลผิวพื้นฐาน</h2>
+          <ul className="flex flex-col gap-2">
+            {SKINCARE_BASICS.map((t) => (
+              <li
+                key={t}
+                className="bg-card flex items-start gap-3 rounded-xl border p-4"
+              >
+                <CircleCheck
+                  className="text-primary mt-0.5 h-5 w-5 shrink-0"
+                  aria-hidden="true"
+                />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-4">
+          <h2 className="text-2xl">สาเหตุของสิว</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {ACNE_CAUSES.map((c) => (
+              <div
+                key={c.title}
+                className="bg-card flex flex-col gap-1 rounded-xl border p-4"
+              >
+                <p className="font-semibold">{c.title}</p>
+                <p className="text-muted-foreground text-sm">{c.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-accent/40 flex flex-col gap-6 rounded-xl border p-6 md:flex-row md:items-start md:gap-10 md:p-8">
+        <span className="bg-primary text-primary-foreground flex h-14 w-14 shrink-0 items-center justify-center rounded-xl">
+          <Stethoscope className="h-7 w-7" aria-hidden="true" />
+        </span>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-2xl md:text-3xl">เมื่อไรควรพบแพทย์ผิวหนัง</h2>
+          <ul className="text-foreground/85 flex list-disc flex-col gap-1.5 pl-5">
+            {SEE_DOCTOR_SIGNS.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </PublicPage>
+  );
+}

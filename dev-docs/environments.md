@@ -31,7 +31,7 @@
 |---|---|---|
 | `IMAGE_STORAGE` | `local` (โฟลเดอร์ `STORAGE_PATH`) · `vercel-blob` · `azure-blob` | `APP_ENV=hosted` → `vercel-blob` อื่น ๆ → `local` |
 | `MODEL_STORAGE` | `file` (โฟลเดอร์ `MODEL_STORAGE_PATH`) · `mongodb` (`AiModel.modelData` ≤ 15 MB) · `azure-blob` | มี `MODEL_STORAGE_PATH` → `file` อื่น ๆ → `mongodb` |
-| `ENV_NAME` | ชื่อที่แสดงบนหัวหน้าแอดมิน เช่น `docker`, `vercel`, `azure` | เดาจาก `VERCEL` / `APP_ENV` |
+| `ENV_NAME` | ชื่อ environment ที่พิมพ์ใน log ตอนเว็บเริ่ม (`web start: env=AZURE ...`) เช่น `docker`, `vercel`, `azure` | เดาจาก `VERCEL` / `APP_ENV` |
 | `AZURE_STORAGE_CONNECTION_STRING` | connection string ของ storage account (ต้องมีเมื่อใช้ `azure-blob`) | — |
 | `AZURE_STORAGE_IMAGE_CONTAINER` / `AZURE_STORAGE_MODEL_CONTAINER` | ชื่อ container | `images` / `models` |
 | `ALLOW_SHARED_DB` | `true` = ยอมให้ที่เก็บบนดิสก์ใช้คู่กับ Atlas | ไม่ยอม |
@@ -47,7 +47,7 @@
 | จุด | ทำอะไร |
 |---|---|
 | `src/instrumentation.ts` | ตอนเซิร์ฟเวอร์เริ่ม: `DATABASE_URL` เป็น `mongodb+srv://` (Atlas) แต่ `IMAGE_STORAGE=local` หรือ `MODEL_STORAGE=file` → **ไม่ยอมเริ่ม** พร้อมข้อความบอกวิธีแก้ · ใช้ `azure-blob` แต่ไม่มี `AZURE_STORAGE_CONNECTION_STRING` ก็ไม่ยอมเริ่ม · ค่าตัวแปรสะกดผิดก็แจ้งตั้งแต่เริ่ม |
-| หัวหน้าแดชบอร์ด (แอดมิน) | ป้ายชื่อ environment เช่น `DOCKER` `VERCEL` — รู้ว่ากำลังแก้ข้อมูลของระบบไหน |
+| log ตอนเว็บเริ่ม | บรรทัด `web start: env=DOCKER commit ... image=... model=...` — รู้ว่าเครื่องนี้เป็นระบบไหน (เดิมเป็นป้ายบนหัวหน้าแอดมิน เอาออกจากหน้าเว็บแล้วเมื่อ 2026-12-08) |
 | `npm run db:cleanup` | ล้างข้อมูลที่เคยปนใน Atlas (ประวัติที่รูปอยู่บนดิสก์เครื่องอื่น, โมเดล `file`/`chunks`, collection `AiModelChunk`) ค่าเริ่มต้นแค่แสดงรายการ ลบจริงต้อง `--apply` ไม่ยอมรันกับฐานข้อมูลที่ไม่ใช่ Atlas |
 
 ## ตั้งค่าแต่ละชุด

@@ -14,6 +14,7 @@ describe("resolveRedirect", () => {
       "/statistics",
       "/admin/users",
       "/knowledge/x",
+      "/faq/x",
       "/api/analyze",
       "/api/images/a.jpg",
       "/api/users",
@@ -23,6 +24,11 @@ describe("resolveRedirect", () => {
 
     it.each([
       "/",
+      "/how-to-use",
+      "/skincare",
+      "/acne-types",
+      "/accuracy",
+      "/faq",
       "/login",
       "/register",
       "/api/auth/callback/google",
