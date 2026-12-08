@@ -9,7 +9,7 @@ const STEPS = [
     icon: Upload,
     visual: UploadVisual,
     title: "อัปโหลดรูปใบหน้า",
-    desc: "ถ่ายในที่แสงสว่าง เห็นผิวชัด ไฟล์ JPEG หรือ PNG ไม่เกิน 10 MB พร้อมคำแนะนำดูแลผิวก่อนเริ่ม",
+    desc: "ถ่ายในที่แสงสว่างพอ เห็นผิวชัด ไฟล์ JPEG หรือ PNG ขนาดไม่เกิน 10 MB",
   },
   {
     icon: ScanSearch,

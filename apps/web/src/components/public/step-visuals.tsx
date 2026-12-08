@@ -1,5 +1,10 @@
 import Image from "next/image";
-import { FileImage, ImageUp, Lightbulb, ScanSearch } from "lucide-react";
+import {
+  FileImage,
+  ImageUp,
+  MousePointer2,
+  ScanSearch,
+} from "lucide-react";
 import { ACNE_SAMPLES } from "@/components/knowledge/acne-samples";
 import { calculateSeverity } from "@/server/analyze";
 import { ACNE_COLORS, ACNE_LABELS, SEVERITY_LABELS } from "@/types/analyze";
@@ -20,38 +25,6 @@ function Frame({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function UploadVisual() {
-  return (
-    <Frame>
-      <div className="bg-card relative w-56 rounded-lg border p-3 shadow-sm">
-        <div className="border-primary/40 bg-primary/5 flex flex-col items-center gap-1 rounded-md border-2 border-dashed py-4">
-          <ImageUp className="text-primary h-7 w-7" />
-          <span className="text-[11px] font-semibold">ลากรูปมาวาง</span>
-          <span className="text-muted-foreground text-[10px]">
-            JPEG / PNG ไม่เกิน 10 MB
-          </span>
-        </div>
-        <div className="mt-3 flex items-center gap-2">
-          <FileImage className="text-muted-foreground h-4 w-4 shrink-0" />
-          <div className="flex-1">
-            <div className="flex justify-between text-[10px]">
-              <span>face.jpg</span>
-              <span className="text-muted-foreground">2.1 MB</span>
-            </div>
-            <div className="bg-muted mt-1 h-1.5 rounded-full">
-              <div className="bg-primary h-1.5 w-3/4 rounded-full" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <span className="bg-card absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-medium shadow-sm">
-        <Lightbulb className="text-tip-icon h-3 w-3" />
-        คำแนะนำก่อนเริ่ม
-      </span>
-    </Frame>
-  );
-}
-
 // ใช้ภาพวาดประกอบเดียวกับหน้าหลัก และนับผล/ระดับจากกรอบจริงด้วยเกณฑ์เดียวกับระบบ
 const HERO = ACNE_SAMPLES.hero;
 const HERO_COUNTS = HERO.boxes.reduce<Record<string, number>>((acc, b) => {
@@ -62,6 +35,46 @@ const HERO_SEVERITY = SEVERITY_LABELS[calculateSeverity(HERO_COUNTS)];
 const TOP_COUNTS = Object.entries(HERO_COUNTS)
   .sort((a, b) => b[1] - a[1])
   .slice(0, 3);
+
+export function UploadVisual() {
+  return (
+    <Frame>
+      <div className="bg-card relative w-56 rounded-lg border p-3 shadow-sm">
+        {/* กล่องอัปโหลดในสถานะ "กำลังลากรูปมาวาง" */}
+        <div className="border-primary bg-primary/10 relative flex h-32 flex-col items-center justify-end gap-0.5 rounded-md border-2 border-dashed pb-2.5">
+          <div className="absolute top-1.5 left-1/2 -translate-x-1/2 rotate-6">
+            <div className="bg-card rounded-md border p-1 shadow-lg">
+              <div className="relative h-12 w-12 overflow-hidden rounded-sm">
+                <Image
+                  src={HERO.src}
+                  alt=""
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="mt-0.5 flex items-center gap-1 px-0.5 text-[9px]">
+                <FileImage className="text-muted-foreground h-2.5 w-2.5" />
+                face.jpg
+              </div>
+            </div>
+            <MousePointer2 className="fill-foreground text-card absolute top-7 -right-5 h-6 w-6 -rotate-6 drop-shadow" />
+          </div>
+          <span className="text-primary text-[11px] font-semibold">
+            ปล่อยรูปเพื่ออัปโหลด
+          </span>
+          <span className="text-muted-foreground text-[10px]">
+            JPEG / PNG ไม่เกิน 10 MB
+          </span>
+        </div>
+        <div className="text-muted-foreground mt-2 flex items-center gap-1.5 text-[10px]">
+          <ImageUp className="h-3.5 w-3.5" />
+          หรือกดเลือกไฟล์จากเครื่อง
+        </div>
+      </div>
+    </Frame>
+  );
+}
 
 export function AnalyzeVisual() {
   return (
