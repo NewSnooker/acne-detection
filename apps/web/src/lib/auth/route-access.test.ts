@@ -24,7 +24,6 @@ describe("resolveRedirect", () => {
 
     it.each([
       "/",
-      "/how-to-use",
       "/knowledge",
       "/accuracy",
       "/login",

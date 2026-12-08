@@ -1,8 +1,5 @@
-import type { Metadata } from "next";
 import { BookOpen, ClipboardList, Upload } from "lucide-react";
-import { PublicPage, SectionHeading } from "@/components/public/public-page";
-
-export const metadata: Metadata = { title: "วิธีใช้งาน" };
+import { SectionHeading } from "./public-page";
 
 const STEPS = [
   {
@@ -41,65 +38,73 @@ const FAQ = [
   },
 ];
 
-// วิธีใช้งาน 3 ขั้นตอน + คำถามที่พบบ่อย (รวมไว้หน้าเดียว)
-export default function HowToUsePage() {
+// วิธีใช้งาน 3 ขั้นตอน (อยู่ในหน้าหลัก #how)
+export function HowItWorks() {
   return (
-    <PublicPage
-      eyebrow="ใช้งานง่าย 3 ขั้นตอน"
-      title="จากรูปถ่าย สู่คำแนะนำดูแลผิว"
-    >
-      <ol className="grid gap-6 md:grid-cols-3">
-        {STEPS.map((step, i) => (
-          <li
-            key={step.title}
-            className="bg-card flex flex-col gap-3 rounded-xl border p-6"
-          >
-            <div className="flex items-center gap-3">
-              <span className="bg-primary/10 text-primary flex h-11 w-11 items-center justify-center rounded-xl">
-                <step.icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="text-muted-foreground text-sm font-semibold">
-                ขั้นที่ {i + 1}
-              </span>
-            </div>
-            <h2 className="text-xl">{step.title}</h2>
-            <p className="text-muted-foreground">{step.desc}</p>
-          </li>
-        ))}
-      </ol>
-
-      <section
-        id="faq"
-        className="mx-auto flex w-full max-w-3xl scroll-mt-28 flex-col gap-6"
-      >
+    <section id="how" className="bg-card scroll-mt-28 border-y">
+      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-16">
         <SectionHeading
-          eyebrow="คำถามที่พบบ่อย"
-          title="สงสัยตรงไหน ดูคำตอบได้ที่นี่"
-          center
+          eyebrow="ใช้งานง่าย 3 ขั้นตอน"
+          title="จากรูปถ่าย สู่คำแนะนำดูแลผิว"
         />
-        <div className="flex flex-col gap-3">
-          {FAQ.map((item, i) => (
-            <details
-              key={item.q}
-              open={i === 0}
-              className="group bg-card rounded-xl border px-5 py-4"
+        <ol className="grid gap-6 md:grid-cols-3">
+          {STEPS.map((step, i) => (
+            <li
+              key={step.title}
+              className="bg-background flex flex-col gap-3 rounded-xl border p-6"
             >
-              <summary className="cursor-pointer list-none text-lg font-semibold marker:hidden">
-                <span className="flex items-center justify-between gap-4">
-                  {item.q}
-                  <span
-                    aria-hidden="true"
-                    className="text-muted-foreground transition-transform group-open:rotate-45"
-                  >
-                    +
-                  </span>
+              <div className="flex items-center gap-3">
+                <span className="bg-primary/10 text-primary flex h-11 w-11 items-center justify-center rounded-xl">
+                  <step.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-              </summary>
-              <p className="text-muted-foreground mt-3">{item.a}</p>
-            </details>
+                <span className="text-muted-foreground text-sm font-semibold">
+                  ขั้นที่ {i + 1}
+                </span>
+              </div>
+              <h3 className="text-xl">{step.title}</h3>
+              <p className="text-muted-foreground">{step.desc}</p>
+            </li>
           ))}
-        </div>
-      </section>
-    </PublicPage>
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+// คำถามที่พบบ่อย (อยู่ในหน้าหลัก #faq)
+export function Faq() {
+  return (
+    <section
+      id="faq"
+      className="mx-auto flex w-full max-w-3xl scroll-mt-28 flex-col gap-6 px-4 py-16"
+    >
+      <SectionHeading
+        eyebrow="คำถามที่พบบ่อย"
+        title="สงสัยตรงไหน ดูคำตอบได้ที่นี่"
+        center
+      />
+      <div className="flex flex-col gap-3">
+        {FAQ.map((item, i) => (
+          <details
+            key={item.q}
+            open={i === 0}
+            className="group bg-card rounded-xl border px-5 py-4"
+          >
+            <summary className="cursor-pointer list-none text-lg font-semibold marker:hidden">
+              <span className="flex items-center justify-between gap-4">
+                {item.q}
+                <span
+                  aria-hidden="true"
+                  className="text-muted-foreground transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </span>
+            </summary>
+            <p className="text-muted-foreground mt-3">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
   );
 }

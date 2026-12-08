@@ -8,8 +8,7 @@ alias: `@/*` → `src/*`
 
 | Path | ไฟล์ | สิทธิ์ | ทำอะไร |
 |---|---|---|---|
-| `/` | `app/(public)/page.tsx` | public | หน้าแรก: hero (การ์ดตัวอย่างผล), disclaimer, ปุ่มเริ่มวิเคราะห์ |
-| `/how-to-use` | `app/(public)/how-to-use/page.tsx` | public | 3 ขั้นตอนการใช้งาน + คำถามที่พบบ่อย (`#faq`) |
+| `/` | `app/(public)/page.tsx` | public | หน้าหลัก: hero (การ์ดตัวอย่างผล), วิธีใช้งาน 3 ขั้นตอน (`#how`), คำถามที่พบบ่อย (`#faq`) จาก `components/public/how-it-works.tsx`, disclaimer, ปุ่มเริ่มวิเคราะห์ |
 | `/knowledge` | `app/(public)/knowledge/page.tsx` | public | สิว 6 ชนิด (`#types`) + ดูแลผิวองค์รวม ข้อ 1.3.3.4, ดูแลผิวพื้นฐาน, สาเหตุสิว, พบแพทย์ (`#care`) — ป๊อปอัปก่อนวิเคราะห์ลิงก์มาที่ `/knowledge#care` |
 | `/accuracy` | `app/(public)/accuracy/page.tsx` | public | ความแม่นยำโมเดลที่ใช้งานอยู่ (ข้อ 1.3.3.3) + เกณฑ์ความรุนแรง |
 

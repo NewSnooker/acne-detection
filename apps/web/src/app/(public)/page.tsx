@@ -8,6 +8,7 @@ import { SampleImage } from "@/components/knowledge/sample-image";
 import { ACNE_SAMPLES } from "@/components/knowledge/acne-samples";
 import { StartCta } from "@/components/public/start-cta";
 import { SectionHeading } from "@/components/public/public-page";
+import { Faq, HowItWorks } from "@/components/public/how-it-works";
 import { HeroResult } from "@/components/public/hero-result";
 import { siteConfig } from "@/config/site";
 
@@ -122,6 +123,9 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      <HowItWorks />
+      <Faq />
 
       {/* Disclaimer (ข้อ 1.4.1) + CTA */}
       <section className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-16">
