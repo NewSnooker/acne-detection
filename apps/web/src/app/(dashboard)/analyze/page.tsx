@@ -27,27 +27,22 @@ export default async function AnalyzePage() {
         title="วิเคราะห์สิวด้วย AI"
         description="อัปโหลดภาพถ่ายใบหน้า ระบบจะตรวจหาสิว 6 ชนิด บอกระดับความรุนแรง พร้อมคำแนะนำการดูแลผิว"
       />
-      {/* แถบขั้นตอนอยู่ใน ImageAnalyzer เพื่อขยับตามสถานะ ปุ่มคำแนะนำส่งเข้าไปวางข้างแถบ */}
-      <ImageAnalyzer
-        isModelAvailable={isModelAvailable}
-        // ข้อ 1.3.3.4: คำแนะนำองค์รวมก่อนเข้าสู่การประมวลผลภาพ
-        toolbarEnd={
-          <HolisticCarePromo
-            trigger={
-              <button
-                type="button"
-                className="bg-card hover:bg-muted inline-flex h-9 w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors sm:w-auto"
-              >
-                <Lightbulb
-                  className="text-tip-icon h-4 w-4"
-                  aria-hidden="true"
-                />
-                คำแนะนำก่อนเริ่ม
-              </button>
-            }
-          />
-        }
-      />
+      {/* ข้อ 1.3.3.4: คำแนะนำองค์รวมก่อนเข้าสู่การประมวลผลภาพ — สถานะแต่ละขั้นอยู่ในแผงขวาของ ImageAnalyzer */}
+      <div className="flex shrink-0 justify-end">
+        <HolisticCarePromo
+          trigger={
+            <button
+              type="button"
+              className="bg-card hover:bg-muted inline-flex h-9 w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors sm:w-auto"
+            >
+              <Lightbulb className="text-tip-icon h-4 w-4" aria-hidden="true" />
+              คำแนะนำก่อนเริ่ม
+            </button>
+          }
+        />
+      </div>
+
+      <ImageAnalyzer isModelAvailable={isModelAvailable} />
     </div>
   );
 }
