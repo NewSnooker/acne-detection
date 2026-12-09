@@ -25,7 +25,7 @@ export function SeverityLevels({
           </p>
           {showAdvice && (
             <p className="text-foreground/80 text-sm leading-relaxed">
-              {ACNE_CARE_ADVICE[level.key].replace("⚠️ ", "")}
+              {ACNE_CARE_ADVICE[level.key]}
             </p>
           )}
         </article>
