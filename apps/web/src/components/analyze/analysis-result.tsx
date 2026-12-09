@@ -6,6 +6,7 @@ import {
   Focus,
   Sun,
   WandSparkles,
+  X,
   Gauge,
   History,
   ClipboardList,
@@ -82,10 +83,22 @@ const SEVERITY_CRITERIA: { level: SeverityLevel; text: string }[] = [
   },
 ];
 
+// ไม้กายสิทธิ์ (ฟิลเตอร์) + ป้ายกากบาทแดงมุมขวาล่าง = "ไม่ใช้ฟิลเตอร์"
+function NoFilterIcon({ className }: { className?: string }) {
+  return (
+    <span className={cn("relative inline-flex", className)}>
+      <WandSparkles className="h-full w-full" />
+      <span className="absolute -right-1 -bottom-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-red-600 text-white">
+        <X className="h-2 w-2" strokeWidth={4} />
+      </span>
+    </span>
+  );
+}
+
 // ไอคอนบอกเรื่องของแต่ละข้อ (ไม่ใช้ติ๊ก เพื่อไม่ให้สับสนกับสถานะ)
 const PHOTO_TIPS = [
   { icon: Sun, label: "ถ่ายหน้าตรงในที่แสงสว่างพอ" },
-  { icon: WandSparkles, label: "ไม่ใช้ฟิลเตอร์ และไม่แต่งหน้า" },
+  { icon: NoFilterIcon, label: "ไม่ใช้ฟิลเตอร์ และไม่แต่งหน้า" },
   { icon: Focus, label: "ให้ผิวอยู่ในโฟกัส เห็นชัด ไม่เบลอ" },
 ];
 
