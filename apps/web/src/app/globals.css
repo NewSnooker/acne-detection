@@ -254,10 +254,11 @@
   );
   background-size: 18px 18px;
 }
+/* เส้นสแกนเป็นตัวบอกว่ากำลังโหลด จึงยังวิ่งแม้ผู้ใช้ปิดภาพเคลื่อนไหวในระบบ (Snooker 2026-12-09)
+   แต่ช้าลงให้นุ่มขึ้น ส่วนมุมกระพริบหยุดไว้ */
 @media (prefers-reduced-motion: reduce) {
   .scan-line {
-    top: 50%;
-    animation: none;
+    animation-duration: 4s;
   }
   .scan-corner,
   .scan-dot {

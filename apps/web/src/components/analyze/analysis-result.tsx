@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   AlertCircle,
   Circle,
+  Check,
   CircleCheck,
   Gauge,
   History,
@@ -143,10 +144,12 @@ function AnalyzeProgressList({
             )}
           >
             {done ? (
-              <CircleCheck
-                className="h-4 w-4 shrink-0 text-emerald-600"
+              <span
+                className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white"
                 aria-hidden="true"
-              />
+              >
+                <Check className="h-3 w-3" strokeWidth={3.5} />
+              </span>
             ) : current ? (
               <Loader2
                 className="text-chart h-4 w-4 shrink-0 animate-spin"
