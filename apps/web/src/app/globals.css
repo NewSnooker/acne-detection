@@ -254,6 +254,18 @@
   );
   background-size: 18px 18px;
 }
+/* แถบวิ่งใต้แถวสถานะที่กำลังทำ (หน้าวิเคราะห์) — เป็นตัวบอกว่ากำลังโหลด จึงวิ่งเสมอ */
+@keyframes stage-running {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.stage-running {
+  animation: stage-running 1.4s ease-in-out infinite;
+}
 /* เส้นสแกนเป็นตัวบอกว่ากำลังโหลด จึงยังวิ่งแม้ผู้ใช้ปิดภาพเคลื่อนไหวในระบบ (Snooker 2026-12-09)
    แต่ช้าลงให้นุ่มขึ้น ส่วนมุมกระพริบหยุดไว้ */
 @media (prefers-reduced-motion: reduce) {
