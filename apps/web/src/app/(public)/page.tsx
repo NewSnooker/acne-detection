@@ -57,9 +57,9 @@ export default function HomePage() {
           </div>
           <ul className="text-muted-foreground flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {[
-              "รองรับไฟล์ JPEG และ PNG",
+              "แยกสิวได้ 6 ชนิด",
               "รู้ผลภายในไม่กี่วินาที",
-              "เข้าสู่ระบบด้วย Google ได้",
+              "มีคำแนะนำดูแลผิวตามผล",
             ].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <CircleCheck

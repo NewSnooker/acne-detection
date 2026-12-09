@@ -1,7 +1,10 @@
 import { useState } from "react";
 import {
   AlertCircle,
+  Circle,
   CircleCheck,
+  Gauge,
+  History,
   ClipboardList,
   ScanSearch,
   Info,
@@ -97,6 +100,70 @@ const listItemVariants: Variants = {
   show: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 100 } },
 };
 
+const WHAT_YOU_GET = [
+  { icon: ScanSearch, label: "แยกสิว 6 ชนิด" },
+  { icon: Gauge, label: "ระดับความรุนแรง" },
+  { icon: Lightbulb, label: "คำแนะนำดูแลผิว" },
+  { icon: History, label: "เก็บประวัติไว้ติดตาม" },
+];
+
+// 3 ขั้นตามที่เซิร์ฟเวอร์ทำจริง (คำนวณความรุนแรง + คำแนะนำ + บันทึก เร็วมากจึงรวมเป็นขั้นเดียว)
+// % เป็นการจำลองตามเวลา (image-analyzer.tsx) — ขั้นสุดท้ายติ๊กเมื่อได้ผลจริงเท่านั้น
+const ANALYZE_STAGES = [
+  { label: "อัปโหลดรูปภาพ", until: 30 },
+  { label: "AI ประมวลผลภาพ", until: 100 },
+  { label: "สรุปผลและคำแนะนำ", until: Infinity },
+];
+
+function stageIndex(progress: number) {
+  if (progress >= 100) return ANALYZE_STAGES.length;
+  return ANALYZE_STAGES.findIndex((s) => progress < s.until);
+}
+
+// รายการสถานะทีละขั้น: เสร็จ = ติ๊กเขียว, กำลังทำ = ขอบไฮไลท์ + ไอคอนหมุน, ยังไม่ถึง = จาง
+// activeIndex = -1 คือยังไม่เริ่ม (แสดงทุกขั้นเป็นจาง เพื่อบอกว่าจะเกิดอะไรขึ้น)
+function AnalyzeProgressList({ activeIndex }: { activeIndex: number }) {
+  return (
+    <ol className="flex flex-col gap-2 text-sm">
+      {ANALYZE_STAGES.map((stage, i) => {
+        const done = activeIndex > i;
+        const current = activeIndex === i;
+        return (
+          <li
+            key={stage.label}
+            aria-current={current ? "step" : undefined}
+            className={cn(
+              "flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition-colors",
+              current &&
+                "border-chart bg-chart/10 ring-chart font-semibold ring-1",
+              !done && !current && "text-muted-foreground border-dashed",
+            )}
+          >
+            {done ? (
+              <CircleCheck
+                className="h-4 w-4 shrink-0 text-emerald-600"
+                aria-hidden="true"
+              />
+            ) : current ? (
+              <Loader2
+                className="text-chart h-4 w-4 shrink-0 animate-spin"
+                aria-hidden="true"
+              />
+            ) : (
+              <Circle
+                className="h-4 w-4 shrink-0 opacity-50"
+                aria-hidden="true"
+              />
+            )}
+            {stage.label}
+            {done && <span className="sr-only">(เสร็จแล้ว)</span>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export function AnalysisResultPanel({
   previewUrl,
   result,
@@ -169,6 +236,25 @@ export function AnalysisResultPanel({
                       </li>
                     ))}
                   </ul>
+                  <div className="border-t pt-4">
+                    <p className="mb-2 text-sm font-semibold">
+                      สิ่งที่คุณจะได้รับ
+                    </p>
+                    <ul className="grid grid-cols-2 gap-2 text-sm">
+                      {WHAT_YOU_GET.map((item) => (
+                        <li
+                          key={item.label}
+                          className="flex items-center gap-2 rounded-xl border px-3 py-2.5"
+                        >
+                          <item.icon
+                            className="text-chart h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          {item.label}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               ) : (
                 <div className="bg-destructive/10 text-destructive flex gap-3 rounded-lg p-4">
@@ -188,52 +274,38 @@ export function AnalysisResultPanel({
               className="space-y-4"
             >
               {!error && (
-                <p className="text-muted-foreground mb-4 text-sm">
-                  ระบบพร้อมทำการวิเคราะห์รูปภาพของคุณแล้ว
+                <p className="text-muted-foreground text-sm">
+                  {loading
+                    ? "AI กำลังทำงาน รอสักครู่ ไม่ต้องปิดหน้านี้"
+                    : "ระบบพร้อมวิเคราะห์รูปของคุณแล้ว กดปุ่มด้านล่างเพื่อเริ่ม"}
                 </p>
               )}
-              <motion.div className="space-y-4">
-                <motion.button
-                  whileTap={!loading ? { scale: 0.98 } : {}}
-                  onClick={onAnalyze}
-                  className={cn(
-                    "relative flex h-14 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl font-bold transition-all",
-                    loading
-                      ? "bg-secondary text-foreground cursor-not-allowed"
-                      : "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm disabled:opacity-50",
-                  )}
-                  disabled={loading}
-                >
-                  {/* แถบความคืบหน้าในปุ่ม (สีทึบ ไม่ไล่เฉด) */}
-                  {loading && (
+              <AnalyzeProgressList
+                activeIndex={loading ? stageIndex(progress) : -1}
+              />
+              {loading ? (
+                <div className="flex items-center gap-3" aria-live="polite">
+                  <div className="bg-muted h-2 flex-1 overflow-hidden rounded-full">
                     <div
-                      className="bg-primary absolute top-0 bottom-0 left-0 overflow-hidden transition-all duration-300 ease-out"
+                      className="bg-chart h-2 rounded-full transition-all duration-300 ease-out"
                       style={{ width: `${progress}%` }}
-                    ></div>
-                  )}
-
-                  <div
-                    className={cn(
-                      "relative z-10 flex items-center justify-center font-medium drop-shadow-sm",
-                      loading ? "text-base text-white" : "text-lg",
-                    )}
-                  >
-                    {loading ? (
-                      <>
-                        <Loader2 className="mr-2 h-5 w-5 animate-spin text-white/90" />
-                        <span className="min-w-[140px] text-left">
-                          {loadingText}
-                        </span>
-                        <span className="ml-1 font-bold">
-                          {Math.round(progress)}%
-                        </span>
-                      </>
-                    ) : (
-                      "วิเคราะห์รูปภาพ"
-                    )}
+                    />
                   </div>
+                  <span className="w-10 text-right text-sm font-semibold tabular-nums">
+                    {Math.round(progress)}%
+                  </span>
+                  <span className="sr-only">{loadingText}</span>
+                </div>
+              ) : (
+                <motion.button
+                  whileTap={{ scale: 0.98 }}
+                  onClick={onAnalyze}
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-xl text-lg font-medium shadow-sm transition-colors"
+                >
+                  <ScanSearch className="h-5 w-5" aria-hidden="true" />
+                  วิเคราะห์รูปภาพ
                 </motion.button>
-              </motion.div>
+              )}
             </motion.div>
           )}
 

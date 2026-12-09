@@ -1,19 +1,25 @@
-import { BookOpen, ClipboardList, Upload } from "lucide-react";
+import { ChevronRight, ClipboardList, ScanSearch, Upload } from "lucide-react";
 import { SectionHeading } from "./public-page";
+import { ThaiText } from "@/components/ui/thai-text";
+import { AnalyzeVisual, ResultVisual, UploadVisual } from "./step-visuals";
 
+// ชื่อขั้นตอนและไอคอนตรงกับแถบขั้นตอนในหน้าวิเคราะห์ (analyze/page.tsx)
 const STEPS = [
   {
-    icon: BookOpen,
-    title: "อ่านคำแนะนำก่อนเริ่ม",
-    desc: "รู้วิธีดูแลผิวองค์รวมเบื้องต้น ทั้งการนอน ความเครียด และอาหาร ก่อนเข้าสู่การวิเคราะห์",
-  },
-  {
     icon: Upload,
+    visual: UploadVisual,
     title: "อัปโหลดรูปใบหน้า",
     desc: "ถ่ายในที่แสงสว่างพอ เห็นผิวชัด ไฟล์ JPEG หรือ PNG ขนาดไม่เกิน 10 MB",
   },
   {
+    icon: ScanSearch,
+    visual: AnalyzeVisual,
+    title: "กดวิเคราะห์ด้วย AI",
+    desc: "AI ตรวจหาและแยกชนิดสิวทั้ง 6 แบบบนรูป ใช้เวลาไม่กี่วินาที",
+  },
+  {
     icon: ClipboardList,
+    visual: ResultVisual,
     title: "ดูผลและคำแนะนำ",
     desc: "เห็นกรอบสีแยกชนิดสิวบนรูป ระดับความรุนแรง คำแนะนำ และย้อนดูประวัติกับสถิติของตัวเองได้",
   },
@@ -29,8 +35,8 @@ const FAQ = [
     a: "ถ่ายหน้าตรงในที่แสงธรรมชาติ ไม่ใช้ฟิลเตอร์ ไม่แต่งหน้า และให้ผิวอยู่ในโฟกัส",
   },
   {
-    q: "รูปของฉันถูกเก็บไว้อย่างไร",
-    a: "รูปผูกกับบัญชีของคุณ เปิดดูได้เฉพาะเจ้าของรูปและผู้ดูแลระบบ และลบประวัติเองได้",
+    q: "รูปของฉันปลอดภัยไหม",
+    a: "รูปใช้เพื่อวิเคราะห์ผิวของคุณเท่านั้น และไม่เปิดเผยต่อสาธารณะ",
   },
   {
     q: "ต้องสมัครสมาชิกก่อนไหม",
@@ -51,18 +57,32 @@ export function HowItWorks() {
           {STEPS.map((step, i) => (
             <li
               key={step.title}
-              className="bg-background flex flex-col gap-3 rounded-xl border p-6"
+              className="bg-background relative flex flex-col gap-4 rounded-xl border p-4"
             >
-              <div className="flex items-center gap-3">
-                <span className="bg-primary/10 text-primary flex h-11 w-11 items-center justify-center rounded-xl">
-                  <step.icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="text-muted-foreground text-sm font-semibold">
-                  ขั้นที่ {i + 1}
-                </span>
+              <step.visual />
+              <div className="flex flex-col gap-2 px-2 pb-2">
+                <div className="flex items-center gap-3">
+                  <span className="bg-primary text-primary-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
+                    {i + 1}
+                  </span>
+                  <step.icon
+                    className="text-muted-foreground h-5 w-5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-xl">{step.title}</h3>
+                </div>
+                <p className="text-muted-foreground">
+                  <ThaiText text={step.desc} />
+                </p>
               </div>
-              <h3 className="text-xl">{step.title}</h3>
-              <p className="text-muted-foreground">{step.desc}</p>
+              {i < STEPS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="bg-card text-primary absolute top-24 -right-7 z-10 hidden h-8 w-8 items-center justify-center rounded-full border md:flex"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </span>
+              )}
             </li>
           ))}
         </ol>
@@ -101,7 +121,9 @@ export function Faq() {
                 </span>
               </span>
             </summary>
-            <p className="text-muted-foreground mt-3">{item.a}</p>
+            <p className="text-muted-foreground mt-3">
+              <ThaiText text={item.a} />
+            </p>
           </details>
         ))}
       </div>
