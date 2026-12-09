@@ -3,7 +3,10 @@ import {
   AlertCircle,
   Circle,
   Check,
-  CircleCheck,
+  Focus,
+  Sun,
+  WandSparkles,
+  X,
   Gauge,
   History,
   ClipboardList,
@@ -80,10 +83,23 @@ const SEVERITY_CRITERIA: { level: SeverityLevel; text: string }[] = [
   },
 ];
 
+// ไม้กายสิทธิ์ (ฟิลเตอร์) + ป้ายกากบาทแดงมุมขวาล่าง = "ไม่ใช้ฟิลเตอร์"
+function NoFilterIcon({ className }: { className?: string }) {
+  return (
+    <span className={cn("relative inline-flex", className)}>
+      <WandSparkles className="h-full w-full" />
+      <span className="absolute -right-1 -bottom-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-red-600 text-white">
+        <X className="h-2 w-2" strokeWidth={4} />
+      </span>
+    </span>
+  );
+}
+
+// ไอคอนบอกเรื่องของแต่ละข้อ (ไม่ใช้ติ๊ก เพื่อไม่ให้สับสนกับสถานะ)
 const PHOTO_TIPS = [
-  "ถ่ายหน้าตรงในที่แสงสว่างพอ",
-  "ไม่ใช้ฟิลเตอร์ และไม่แต่งหน้า",
-  "ให้ผิวอยู่ในโฟกัส เห็นชัด ไม่เบลอ",
+  { icon: Sun, label: "ถ่ายหน้าตรงในที่แสงสว่างพอ" },
+  { icon: Focus, label: "ให้ผิวอยู่ในโฟกัส เห็นชัด ไม่เบลอ" },
+  { icon: NoFilterIcon, label: "ไม่ใช้ฟิลเตอร์ และไม่แต่งหน้า" },
 ];
 
 const listContainerVariants: Variants = {
@@ -119,7 +135,41 @@ function doneStageCount(loading: boolean, progress: number) {
   return progress >= 100 ? ANALYZE_STAGES.length : 1;
 }
 
-// รายการสถานะทีละขั้น: เสร็จ = ติ๊กเขียว, กำลังทำ = ขอบไฮไลท์ + ไอคอนหมุน, ยังไม่ถึง = จาง
+// รายการสถานะทีละขั้น: เสร็จ = ติ๊กเขียว, กำลังทำ = ขอบไฮไลท์ + ไอคอนหมุน + แถบวิ่งใต้แถว, ยังไม่ถึง = จาง
+// ตอนเปลี่ยนสถานะ: ไอคอนเด้งเข้า (scale) และแถวที่เพิ่งถึงคิวขยายแว๊บนึง ให้เห็นว่าขยับไปขั้นถัดไป
+type StageState = "done" | "current" | "pending";
+
+const STAGE_ICON_POP = {
+  initial: { scale: 0, rotate: -90, opacity: 0 },
+  animate: { scale: 1, rotate: 0, opacity: 1 },
+  exit: { scale: 0, opacity: 0 },
+  transition: { type: "spring", stiffness: 500, damping: 22 },
+} as const;
+
+function StageIcon({ state }: { state: StageState }) {
+  return (
+    <span className="relative flex h-4 w-4 shrink-0" aria-hidden="true">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={state}
+          {...STAGE_ICON_POP}
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          {state === "done" ? (
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-white">
+              <Check className="h-3 w-3" strokeWidth={3.5} />
+            </span>
+          ) : state === "current" ? (
+            <Loader2 className="text-chart h-4 w-4 animate-spin" />
+          ) : (
+            <Circle className="h-4 w-4 opacity-50" />
+          )}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
 function AnalyzeProgressList({
   doneCount,
   running,
@@ -130,40 +180,37 @@ function AnalyzeProgressList({
   return (
     <ol className="flex flex-col gap-2 text-sm">
       {ANALYZE_STAGES.map((stage, i) => {
-        const done = i < doneCount;
-        const current = running && i === doneCount;
+        const state: StageState =
+          i < doneCount
+            ? "done"
+            : running && i === doneCount
+              ? "current"
+              : "pending";
         return (
-          <li
+          <motion.li
             key={stage}
-            aria-current={current ? "step" : undefined}
+            aria-current={state === "current" ? "step" : undefined}
+            animate={
+              state === "current" ? { scale: [1, 1.03, 1] } : { scale: 1 }
+            }
+            transition={{ duration: 0.35, ease: "easeOut" }}
             className={cn(
-              "flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition-colors",
-              current &&
+              "relative flex items-center gap-2.5 overflow-hidden rounded-xl border px-3 py-2.5 transition-colors duration-300",
+              state === "current" &&
                 "border-chart bg-chart/10 ring-chart font-semibold ring-1",
-              !done && !current && "text-muted-foreground border-dashed",
+              state === "pending" && "text-muted-foreground border-dashed",
             )}
           >
-            {done ? (
+            <StageIcon state={state} />
+            {stage}
+            {state === "done" && <span className="sr-only">(เสร็จแล้ว)</span>}
+            {state === "current" && (
               <span
-                className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white"
-                aria-hidden="true"
-              >
-                <Check className="h-3 w-3" strokeWidth={3.5} />
-              </span>
-            ) : current ? (
-              <Loader2
-                className="text-chart h-4 w-4 shrink-0 animate-spin"
-                aria-hidden="true"
-              />
-            ) : (
-              <Circle
-                className="h-4 w-4 shrink-0 opacity-50"
+                className="stage-running bg-chart absolute bottom-0 left-0 h-0.5 w-1/3"
                 aria-hidden="true"
               />
             )}
-            {stage}
-            {done && <span className="sr-only">(เสร็จแล้ว)</span>}
-          </li>
+          </motion.li>
         );
       })}
     </ol>
@@ -231,14 +278,14 @@ export function AnalysisResultPanel({
                   <ul className="flex flex-col gap-2 text-sm">
                     {PHOTO_TIPS.map((tip) => (
                       <li
-                        key={tip}
-                        className="bg-muted/50 flex items-start gap-2 rounded-xl px-3 py-2.5"
+                        key={tip.label}
+                        className="bg-muted/50 flex items-center gap-2 rounded-xl px-3 py-2.5"
                       >
-                        <CircleCheck
-                          className="text-primary mt-0.5 h-4 w-4 shrink-0"
+                        <tip.icon
+                          className="text-chart h-4 w-4 shrink-0"
                           aria-hidden="true"
                         />
-                        {tip}
+                        {tip.label}
                       </li>
                     ))}
                   </ul>
