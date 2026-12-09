@@ -111,7 +111,7 @@ const WHAT_YOU_GET = [
 // % เป็นการจำลองตามเวลา (image-analyzer.tsx) — ขั้นสุดท้ายติ๊กเมื่อได้ผลจริงเท่านั้น
 const ANALYZE_STAGES = [
   { label: "อัปโหลดรูปภาพ", until: 30 },
-  { label: "AI วิเคราะห์ผิว", until: 100 },
+  { label: "AI ประมวลผลภาพ", until: 100 },
   { label: "สรุปผลและคำแนะนำ", until: Infinity },
 ];
 
