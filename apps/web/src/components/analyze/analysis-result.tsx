@@ -98,8 +98,8 @@ function NoFilterIcon({ className }: { className?: string }) {
 // ไอคอนบอกเรื่องของแต่ละข้อ (ไม่ใช้ติ๊ก เพื่อไม่ให้สับสนกับสถานะ)
 const PHOTO_TIPS = [
   { icon: Sun, label: "ถ่ายหน้าตรงในที่แสงสว่างพอ" },
-  { icon: NoFilterIcon, label: "ไม่ใช้ฟิลเตอร์ และไม่แต่งหน้า" },
   { icon: Focus, label: "ให้ผิวอยู่ในโฟกัส เห็นชัด ไม่เบลอ" },
+  { icon: NoFilterIcon, label: "ไม่ใช้ฟิลเตอร์ และไม่แต่งหน้า" },
 ];
 
 const listContainerVariants: Variants = {
