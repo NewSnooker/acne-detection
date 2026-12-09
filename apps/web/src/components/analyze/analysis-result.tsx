@@ -3,6 +3,9 @@ import {
   AlertCircle,
   Circle,
   Check,
+  Focus,
+  Sun,
+  WandSparkles,
   Gauge,
   History,
   ClipboardList,
@@ -79,10 +82,11 @@ const SEVERITY_CRITERIA: { level: SeverityLevel; text: string }[] = [
   },
 ];
 
+// ไอคอนบอกเรื่องของแต่ละข้อ (ไม่ใช้ติ๊ก เพื่อไม่ให้สับสนกับสถานะ)
 const PHOTO_TIPS = [
-  "ถ่ายหน้าตรงในที่แสงสว่างพอ",
-  "ไม่ใช้ฟิลเตอร์ และไม่แต่งหน้า",
-  "ให้ผิวอยู่ในโฟกัส เห็นชัด ไม่เบลอ",
+  { icon: Sun, label: "ถ่ายหน้าตรงในที่แสงสว่างพอ" },
+  { icon: WandSparkles, label: "ไม่ใช้ฟิลเตอร์ และไม่แต่งหน้า" },
+  { icon: Focus, label: "ให้ผิวอยู่ในโฟกัส เห็นชัด ไม่เบลอ" },
 ];
 
 const listContainerVariants: Variants = {
@@ -261,10 +265,14 @@ export function AnalysisResultPanel({
                   <ul className="flex flex-col gap-2 text-sm">
                     {PHOTO_TIPS.map((tip) => (
                       <li
-                        key={tip}
-                        className="bg-muted/50 rounded-xl px-3 py-2.5"
+                        key={tip.label}
+                        className="bg-muted/50 flex items-center gap-2 rounded-xl px-3 py-2.5"
                       >
-                        {tip}
+                        <tip.icon
+                          className="text-chart h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                        {tip.label}
                       </li>
                     ))}
                   </ul>
