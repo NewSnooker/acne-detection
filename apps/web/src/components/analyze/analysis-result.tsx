@@ -135,7 +135,7 @@ function doneStageCount(loading: boolean, progress: number) {
   return progress >= 100 ? ANALYZE_STAGES.length : 1;
 }
 
-// รายการสถานะทีละขั้น: เสร็จ = ติ๊กเขียว, กำลังทำ = ขอบไฮไลท์ + ไอคอนหมุน + แถบวิ่งใต้แถว, ยังไม่ถึง = จาง
+// รายการสถานะทีละขั้น: เสร็จ = ติ๊กเขียว, กำลังทำ = ขอบไฮไลท์ + ไอคอนหมุน, ยังไม่ถึง = จาง
 // ตอนเปลี่ยนสถานะ: ไอคอนเด้งเข้า (scale) และแถวที่เพิ่งถึงคิวขยายแว๊บนึง ให้เห็นว่าขยับไปขั้นถัดไป
 type StageState = "done" | "current" | "pending";
 
@@ -204,12 +204,6 @@ function AnalyzeProgressList({
             <StageIcon state={state} />
             {stage}
             {state === "done" && <span className="sr-only">(เสร็จแล้ว)</span>}
-            {state === "current" && (
-              <span
-                className="stage-running bg-chart absolute bottom-0 left-0 h-0.5 w-1/3"
-                aria-hidden="true"
-              />
-            )}
           </motion.li>
         );
       })}
