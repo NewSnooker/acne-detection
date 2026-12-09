@@ -107,30 +107,33 @@ const WHAT_YOU_GET = [
   { icon: History, label: "เก็บประวัติไว้ติดตาม" },
 ];
 
-// 3 ขั้นตามที่เซิร์ฟเวอร์ทำจริง (คำนวณความรุนแรง + คำแนะนำ + บันทึก เร็วมากจึงรวมเป็นขั้นเดียว)
-// % เป็นการจำลองตามเวลา (image-analyzer.tsx) — ขั้นสุดท้ายติ๊กเมื่อได้ผลจริงเท่านั้น
-const ANALYZE_STAGES = [
-  { label: "อัปโหลดรูปภาพ", until: 30 },
-  { label: "AI ประมวลผลภาพ", until: 100 },
-  { label: "สรุปผลและคำแนะนำ", until: Infinity },
-];
+// 3 ขั้นผูกกับเหตุการณ์จริง ไม่ได้ดูจาก % (% เป็นการจำลองตามเวลาใน image-analyzer.tsx)
+// 1 อัปโหลดรูปภาพ = ติ๊กทันทีที่เลือกรูปแล้ว (รูปแสดงบนหน้า พร้อมส่ง)
+// 2 AI ประมวลผลภาพ = ตั้งแต่กดปุ่มจนเซิร์ฟเวอร์ตอบกลับ (ส่งไฟล์ + YOLO อยู่ใน request เดียวกัน)
+// 3 สรุปผลและคำแนะนำ = ติ๊กเมื่อได้ผลกลับมา (ความรุนแรง + คำแนะนำคำนวณที่เซิร์ฟเวอร์เสร็จแล้ว)
+const ANALYZE_STAGES = ["อัปโหลดรูปภาพ", "AI ประมวลผลภาพ", "สรุปผลและคำแนะนำ"];
 
-function stageIndex(progress: number) {
-  if (progress >= 100) return ANALYZE_STAGES.length;
-  return ANALYZE_STAGES.findIndex((s) => progress < s.until);
+function doneStageCount(loading: boolean, progress: number) {
+  if (!loading) return 1;
+  return progress >= 100 ? ANALYZE_STAGES.length : 1;
 }
 
 // รายการสถานะทีละขั้น: เสร็จ = ติ๊กเขียว, กำลังทำ = ขอบไฮไลท์ + ไอคอนหมุน, ยังไม่ถึง = จาง
-// activeIndex = -1 คือยังไม่เริ่ม (แสดงทุกขั้นเป็นจาง เพื่อบอกว่าจะเกิดอะไรขึ้น)
-function AnalyzeProgressList({ activeIndex }: { activeIndex: number }) {
+function AnalyzeProgressList({
+  doneCount,
+  running,
+}: {
+  doneCount: number;
+  running: boolean;
+}) {
   return (
     <ol className="flex flex-col gap-2 text-sm">
       {ANALYZE_STAGES.map((stage, i) => {
-        const done = activeIndex > i;
-        const current = activeIndex === i;
+        const done = i < doneCount;
+        const current = running && i === doneCount;
         return (
           <li
-            key={stage.label}
+            key={stage}
             aria-current={current ? "step" : undefined}
             className={cn(
               "flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition-colors",
@@ -155,7 +158,7 @@ function AnalyzeProgressList({ activeIndex }: { activeIndex: number }) {
                 aria-hidden="true"
               />
             )}
-            {stage.label}
+            {stage}
             {done && <span className="sr-only">(เสร็จแล้ว)</span>}
           </li>
         );
@@ -281,7 +284,8 @@ export function AnalysisResultPanel({
                 </p>
               )}
               <AnalyzeProgressList
-                activeIndex={loading ? stageIndex(progress) : -1}
+                doneCount={doneStageCount(loading, progress)}
+                running={loading}
               />
               {loading ? (
                 <div className="flex items-center gap-3" aria-live="polite">
