@@ -254,23 +254,6 @@
   );
   background-size: 18px 18px;
 }
-@keyframes scan-ping {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.4);
-  }
-  20% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(2.6);
-  }
-}
-.scan-ping {
-  opacity: 0;
-  animation: scan-ping 3.3s ease-out infinite;
-}
 @media (prefers-reduced-motion: reduce) {
   .scan-line {
     top: 50%;
@@ -279,8 +262,5 @@
   .scan-corner,
   .scan-dot {
     animation: none;
-  }
-  .scan-ping {
-    display: none;
   }
 }
